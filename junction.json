@@ -1,0 +1,33 @@
+{
+ "place":"札幌市北区 拓北7条2・3丁目／6条2・3丁目",
+ "center":[43.156854,141.380439],
+ "bearing":6.3,
+ "arms":[
+  {"name":"北","edges":[-4.83,4.27],"back":[-7.58,7.21],"start":12.9,"end":20.8,"cross":[10.58,4.07,-0.3,9],"stop":[14.08,3.14],"center":0.06,"drive":[]},
+  {"name":"東","edges":[-4.48,4.55],"back":[-7.16,7.62],"start":12.8,"end":19.5,"cross":[9.19,4.12,0.03,10],"stop":[13.22,3.08],"center":0.02,"drive":[[1,16.8,20.5]]},
+  {"name":"南","edges":[-4.28,4.85],"back":[-7.18,7.71],"start":13.1,"end":21.1,"cross":[10.98,4.1,0.36,9],"stop":[15.02,3.3],"center":0.25,"drive":[]},
+  {"name":"西","edges":[-4.44,4.62],"back":[-7.42,7.28],"start":12.95,"end":19.65,"cross":[9.21,4.16,0.02,10],"stop":[13.24,3.12],"center":-0.01,"drive":[]}
+ ],
+ "corners":[
+  {"name":"北東","handles":[5.18,4.51],"cut":[16.2,15.65]},
+  {"name":"南東","handles":[4.31,5.14],"cut":[15.56,16.42]},
+  {"name":"南西","handles":[4.85,4.21],"cut":[15.96,16.55]},
+  {"name":"北西","handles":[4.55,4.95],"cut":[16.65,16.05]}
+ ],
+ "markings":{"stripe":0.45,"pitch":0.90,"stopWidth":0.45,"centerWidth":0.15},
+ "repairs":[[-1.6,-5.3,4.8,0.85],[-2.5,-4.9,2.4,0.3],[1,-0.4,1.5,0.74],[1.28,4.22,1.25,1.29],[-0.11,4.71,3.1,0.42],[-0.2,5.28,0.38,1.44],[-0.13,-10.85,2.56,1.01],[-0.36,10.95,0.81,4.02],[-1.55,10.33,3.16,0.65]],
+ "covers":[[-3.42,8.12,0.31],[2.95,8.53,0.32],[-1.68,8.71,0.24],[-10.8,2.76,0.3]],
+ "slope":0.015,
+ "extension":{"meters":100},
+ "curb":{"height":0.18,"walk":0.17,"width":0.26,"length":0.8,"bevel":0.03,"joint":0.01,"low":0.02,"transition":1.5,"chips":36,"grass":32,"walkGrass":23,"poleGrass":65,"grassKind":0,"grassDensity":100,"grassHeight":100,"pattern":8},
+ "drains":{"type":6,"finish":0,"slotPitch":0.044,"width":0.47,"length":0.52,"thickness":0.05,"pitch":0.03,"axis":0,"offset":0.02,"interval":5,"auto":false,
+ "points":[[3,1,15.45],[3,-1,14.74],[1,-1,14.96],[2,-1,14.66]]},
+ "street":{"operation":0,"luminosity":1},
+ "sign":{"retro":18,"gloss":1,"surfaceRoughness":0.32},
+ "display":{"normals":true,"normal":1,"roughness":1,"reflection":0.18,"wetReflection":0.25,"wetRoughness":0.82,"headBobAmount":1,"scale":1,"ao":true,"shadow":true,"grid":false,"wire":false},
+ "clock":{"date":"2026-09-09","time":"14:30","rate":60,"live":false,"paused":true},
+ "weather":{"preset":1,"coverage":0.32,"density":0.75,"base":1100,"depth":430,"speed":1,"wind":245,"velocity":4,"kind":0,"simple":false},
+ "signals":{"green":27,"blink":5,"amber":3,"clear":2,"mode":0,"buttons":false,"pedLayouts":["split","paired","paired","paired"]},
+ "accuracy":{"outline":"地理院地図と航空写真を目視照合した概算","curb":"高さと断面は推定","drains":"航空写真の暗部に基づく推定","markings":"白線の幅、摩耗と細部は推定"}
+}
+

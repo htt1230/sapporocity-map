@@ -1,0 +1,181 @@
+{
+  "id": "takuhoku-6-7",
+  "name": "拓北6条2・3丁目／7条2・3丁目交差点",
+  "coordinates": [
+    43.156854,
+    141.380439
+  ],
+  "aerial": {
+    "url": "https://maps.gsi.go.jp/#18/43.156854/141.380439/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+    "layer": "seamlessphoto",
+    "captureDate": null,
+    "accessedDate": null,
+    "tiles": [
+      [
+        18,
+        234021,
+        96168
+      ],
+      [
+        18,
+        234022,
+        96168
+      ]
+    ]
+  },
+  "streetView": [
+    {
+      "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=D3qxtp4rs6urhx-9Q8zamQ&heading=176.21",
+      "captureDate": "2024-06",
+      "headingDegrees": 176.21,
+      "position": [
+        43.1568574,
+        141.3804101
+      ]
+    },
+    {
+      "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=M6VJ4urdAxBdYY7bYAJAbw&heading=6",
+      "captureDate": "2024-06",
+      "headingDegrees": 6,
+      "position": [
+        43.1569302,
+        141.3804475
+      ]
+    }
+  ],
+  "storedImages": [],
+  "address": "札幌市北区 拓北6条2・3丁目／7条2・3丁目",
+  "coordinateMethod": "既存モデルの基準点",
+  "confirmed": [
+    "四方向の横断歩道、停止線、中央線、信号柱と地名板"
+  ],
+  "estimated": [
+    "道路幅・切り下げ寸法・桝の型・信号周期・架線支持高"
+  ],
+  "measurements": {
+    "unit": "m",
+    "status": "estimated",
+    "approaches": [
+      {
+        "approach": "北",
+        "carriageway": 9.1,
+        "sidewalkLeft": 2.75,
+        "sidewalkRight": 2.94,
+        "crosswalk": [
+          10.58,
+          4.07,
+          -0.3,
+          9
+        ],
+        "stopLine": [
+          14.08,
+          3.14
+        ]
+      },
+      {
+        "approach": "東",
+        "carriageway": 9.03,
+        "sidewalkLeft": 2.68,
+        "sidewalkRight": 3.07,
+        "crosswalk": [
+          9.19,
+          4.12,
+          0.03,
+          10
+        ],
+        "stopLine": [
+          13.22,
+          3.08
+        ]
+      },
+      {
+        "approach": "南",
+        "carriageway": 9.13,
+        "sidewalkLeft": 2.9,
+        "sidewalkRight": 2.86,
+        "crosswalk": [
+          10.98,
+          4.1,
+          0.36,
+          9
+        ],
+        "stopLine": [
+          15.02,
+          3.3
+        ]
+      },
+      {
+        "approach": "西",
+        "carriageway": 9.06,
+        "sidewalkLeft": 2.98,
+        "sidewalkRight": 2.66,
+        "crosswalk": [
+          9.21,
+          4.16,
+          0.02,
+          10
+        ],
+        "stopLine": [
+          13.24,
+          3.12
+        ]
+      }
+    ],
+    "curb": {
+      "height": 0.18,
+      "width": 0.26,
+      "crossingHeight": 0.02
+    },
+    "drains": {
+      "positions": [
+        [
+          3,
+          1,
+          15.45
+        ],
+        [
+          3,
+          -1,
+          14.74
+        ],
+        [
+          1,
+          -1,
+          14.96
+        ],
+        [
+          2,
+          -1,
+          14.66
+        ]
+      ],
+      "modelType": "鋳鉄・長穴3列"
+    },
+    "signalsXZ": [
+      [
+        -5.36,
+        -12.7
+      ],
+      [
+        11.65,
+        -5.05
+      ],
+      [
+        4.92,
+        13.15
+      ],
+      [
+        -11.55,
+        5.27
+      ]
+    ]
+  },
+  "model": {
+    "status": "modeled",
+    "files": [
+      "junction.json",
+      "fixtures.js",
+      "README.md"
+    ]
+  }
+}

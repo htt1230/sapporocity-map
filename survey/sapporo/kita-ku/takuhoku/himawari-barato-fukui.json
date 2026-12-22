@@ -1,0 +1,72 @@
+{
+  "id": "himawari-barato-fukui",
+  "name": "ひまわり通・茨戸福移通",
+  "coordinates": [
+    43.1596524,
+    141.3808894
+  ],
+  "aerial": {
+    "url": "https://maps.gsi.go.jp/#18/43.1596524/141.3808894/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+    "layer": "seamlessphoto",
+    "captureDate": null,
+    "accessedDate": null,
+    "tiles": [
+      [
+        18,
+        234022,
+        96165
+      ]
+    ]
+  },
+  "streetView": [
+    {
+      "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=xggle56UG5uMHxzWHAvEaw&heading=190.92",
+      "captureDate": "2024-06",
+      "headingDegrees": 190.92,
+      "position": [
+        43.1595208,
+        141.3809167
+      ],
+      "accessedDate": "2026-12-21"
+    }
+  ],
+  "storedImages": [],
+  "address": "札幌市北区 拓北8条2丁目／篠路町拓北付近",
+  "coordinateMethod": "写真上の概算",
+  "confirmed": [
+    "T字路、3方向の横断歩道、分離帯、配電・通信線、車両用信号"
+  ],
+  "estimated": [
+    "停止線の位置・幅、縁石寸法、柱や変圧器の位置",
+    "T字路の3方向に縦型3灯と支持アームを配置。位置・型式・周期は推定",
+    "T字路の両側約100 mで北側の配電柱を仮配置し、高圧・低圧・通信に見立てた架線を既存の配電柱に接続。柱数・機器・径間・線の用途は推定",
+    "モデルの3横断歩道の両端に歩行者用信号6基を仮配置。現物の有無・位置・型式・周期は未確認"
+  ],
+  "unknown": [
+    "排水設備の型と位置",
+    "信号周期"
+  ],
+  "measurements": {
+    "file": "north-extension.json",
+    "fields": [
+      "sections",
+      "terminalOutline",
+      "terminalCrossings",
+      "terminalStopLines",
+      "utilities"
+    ]
+  },
+  "model": {
+    "files": [
+      "north-extension.json",
+      "north-extension.js",
+      "fixtures.js",
+      "barato-fukui-fixtures.js"
+    ],
+    "status": "partial",
+    "remaining": [
+      "信号機の実際の位置・型式・制御相、歩行者用灯器の照合",
+      "茨戸福移通の架線ルートと電柱配置の照合"
+    ]
+  }
+}

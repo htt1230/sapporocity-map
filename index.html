@@ -1,0 +1,134 @@
+﻿<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>拓北・茨戸福移通 | 道路モデルビューア</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body data-area="01102160702">
+    <header>
+      <div class="title">
+        <svg
+          viewBox="0 0 32 32"
+          width="33"
+          height="33"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.3"
+          stroke-linejoin="round"
+        >
+          <path d="M16 2 30 10 16 18 2 10Z M2 16 16 24 30 16 M2 22 16 30 30 22" /></svg
+        ><strong>拓北・茨戸福移通</strong><span>札幌市北区</span>
+      </div>
+      <div class="mode">
+        <button id="orbit" aria-pressed="true" data-icon="box">モデル観察</button
+        ><button id="walk" data-icon="walk" aria-pressed="false">歩行</button>
+      </div>
+      <div class="actions"><a href="editor.html" class="edit-link">設備編集 ↗</a>
+        <button
+          id="grid"
+          data-icon="grid"
+          aria-label="グリッド表示"
+          title="グリッド表示"
+          aria-pressed="true"
+        ></button
+        ><button id="open" data-icon="settings" aria-expanded="false">設定</button>
+      </div>
+    </header>
+    <main>
+      <div id="loading" aria-label="モデルの読み込み">
+        <div class="loading-card">
+          <strong>拓北・茨戸福移通を読み込み中</strong>
+          <div class="loading-row">
+            <span id="loading-stage" role="status">描画プログラムを読み込んでいます…</span>
+            <span id="loading-percent">0%</span>
+          </div>
+          <progress id="loading-progress" max="100" value="0" aria-label="読み込み進捗"></progress>
+          <div class="loading-row loading-meta">
+            <span id="loading-note">進捗は完了した工程の目安です</span>
+            <span id="loading-elapsed">0秒</span>
+          </div>
+          <button id="loading-retry" hidden>再読み込み</button>
+        </div>
+      </div>
+    </main>
+    <canvas id="axis" width="224" height="224" aria-label="座標軸"></canvas>
+    <div id="conditions">
+      <select id="preset" aria-label="天候">
+        <option>快晴</option><option>晴れ</option><option>薄曇り</option>
+        <option>曇り</option><option>雨</option><option>霧</option>
+      </select>
+      <input aria-label="日付（日本時間）" type="date" id="date" min="1900-01-01" max="2099-12-31">
+      <input aria-label="時刻（日本時間）" type="time" id="time">
+      <button id="play" aria-label="時間を進める">▶</button>
+    </div>
+    <aside hidden>
+      <div class="row">
+        <strong>モデル設定</strong><button id="close" data-icon="close" aria-label="閉じる"></button>
+      </div>
+      <div id="fields"></div>
+      <div class="row settings-actions">
+        <button id="reset" data-icon="reset">初期値に戻す</button>
+        <button id="export-settings">プロファイルを出力</button>
+      </div>
+      <div id="settings-status" role="status"></div>
+    </aside>
+    <nav aria-label="観察位置">
+      <button data-icon="box" aria-pressed="true">交差点</button>
+      <button data-icon="top">真上</button>
+      <button data-icon="side">側面</button>
+      <button data-icon="curb">縁石</button>
+      <button data-icon="drain">排水蓋</button>
+      <button data-icon="signal" title="京三 VLA型">信号</button>
+      <button data-icon="walk" title="京三 PLA型前期">歩灯</button>
+      <button data-icon="top" title="100m延伸を含む全域">周辺</button>
+      <button data-icon="guide" title="西側の仮設青看板">青看板</button>
+      <button data-icon="lamp" title="南西側の電柱共架灯">街灯</button>
+      <button data-icon="top" title="地理院地図と同じ北向きで延伸区間を俯瞰">延伸区間</button>
+      <button data-icon="top" title="茨戸福移通からあいの里循環通までを俯瞰">あいの里方面</button>
+      <button data-icon="top" title="茨戸福移通から国道231号までを俯瞰">茨戸方面</button>
+      <button data-icon="box" title="拓北7条2丁目と周辺道路">拓北7-2</button>
+      <button data-icon="top" title="拓北7条2丁目を真上から見る">街区俯瞰</button>
+    </nav>
+    <footer>
+      <div id="help">
+        <span>中ドラッグ <b>回転</b></span
+        ><span>Shift ＋ 中ドラッグ <b>移動</b></span
+        ><span>ホイール <b>ズーム</b></span
+        ><span>ダブルクリック <b>注視</b></span>
+      </div>
+      <div id="keys">WASD　移動　 Shift　ダッシュ　 F　<span id="speed-mode">超速 OFF</span>　 Space　ジャンプ　 ホイール　ズーム　 Esc　観察に戻る</div>
+      <a href="docs/DISTRICT.md" target="_blank" rel="noopener">国土地理院・Geoshape・JARTIC・© OSM contributors ↗</a>
+    </footer>
+    <script type="module">
+      const loading = document.getElementById('loading')
+      const start = performance.now()
+      const retry = document.getElementById('loading-retry')
+      retry.onclick = () => location.reload()
+      const timer = setInterval(() => {
+        const seconds = Math.floor((performance.now() - start) / 1000)
+        document.getElementById('loading-elapsed').textContent = seconds + '秒'
+        if (seconds >= 20) {
+          document.getElementById('loading-note').textContent = '読み込みに時間がかかっています'
+          retry.hidden = false
+        }
+      }, 1000)
+      try {
+        await import('./main.js')
+      } catch (error) {
+        console.error(error)
+        loading.querySelector('strong').textContent = '読み込みに失敗しました'
+        const stage = document.getElementById('loading-stage')
+        stage.textContent += ' — エラー'
+        document.getElementById('loading-note').textContent =
+          error.message || error.target?.src || 'ファイルの取得または描画に失敗しました。'
+        loading.classList.add('loading-error')
+        retry.hidden = false
+      } finally {
+        clearInterval(timer)
+      }
+    </script>
+  </body>
+</html>

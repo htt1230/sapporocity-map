@@ -1,0 +1,36 @@
+{
+  "id": "barato-231",
+  "name": "茨戸福移通・国道231号交差点",
+  "coordinates": [
+    43.1587054,
+    141.3530374
+  ],
+  "aerial": {
+    "url": "https://maps.gsi.go.jp/#18/43.1587054/141.3530374/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+    "layer": "seamlessphoto",
+    "captureDate": null,
+    "accessedDate": "2026-12-21",
+    "tiles": [[17,117001,48083]]
+  },
+  "streetView": [],
+  "storedImages": [],
+  "address": "札幌市北区 東茨戸1条1丁目付近",
+  "coordinateMethod": "地理院航空写真ズーム17から読み取った交差点中心の概算",
+  "confirmed": [
+    "国道231号と茨戸福移通の交差",
+    "屯田・茨戸通への接続"
+  ],
+  "sources": [
+    "https://www.city.sapporo.jp/zaisei/keiyaku-kanri/oshirase/documents/250201012028.pdf#page=2",
+    "https://randonneurssapporo.net/wp-content/uploads/2025/07/2025BRM721伊達紋別200キューシートV1.2.pdf#page=2"
+  ],
+  "estimated": ["2025年の走行資料で信号付き交差点と記載。供用後の柱位置、灯器数、向き、制御相は未確認でモデルは仮配置"],
+  "unknown": [
+    "竣工後の断面と信号・標示・排水設備の位置"
+  ],
+  "model": {
+    "status": "partial",
+    "files": ["arterial.js","barato-fukui-fixtures.js","barato-fukui-signal-plan.js","survey/sapporo/kita-ku/barato/barato-fukui-west-sections.json"],
+    "remaining": ["供用後の国道231号接続形状を照合","停止線・信号・配電・排水の個別配置","橋の縦断勾配と高さ"]
+  }
+}

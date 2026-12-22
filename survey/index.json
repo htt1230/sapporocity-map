@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "coordinateOrder": [
+    "latitude",
+    "longitude"
+  ],
+  "crs": "WGS84",
+  "alignment": {"file":"vector.json","rebuild":"extract_vector.py","coordinates":"local X,Z metres","source":"国土地理院 地理院地図Vector（試験公開）を加工して作成"},
+  "sites": [
+    {
+      "id": "takuhoku-6-7",
+      "name": "拓北6条2・3丁目／7条2・3丁目交差点",
+      "coordinates": [
+        43.156854,
+        141.380439
+      ],
+      "file": "sapporo/kita-ku/takuhoku/takuhoku-6-7.json"
+    },
+    {
+      "id": "himawari-mid",
+      "name": "ひまわり通・中間交差点",
+      "coordinates": [
+        43.1584354,
+        141.3806802
+      ],
+      "file": "sapporo/kita-ku/takuhoku/himawari-mid.json"
+    },
+    {
+      "id": "himawari-barato-fukui",
+      "name": "ひまわり通・茨戸福移通",
+      "coordinates": [
+        43.1596524,
+        141.3808894
+      ],
+      "file": "sapporo/kita-ku/takuhoku/himawari-barato-fukui.json"
+    },
+    {
+      "id": "barato-231",
+      "name": "茨戸福移通・国道231号交差点",
+      "coordinates": [
+        43.1587054,
+        141.3530374
+      ],
+      "file": "sapporo/kita-ku/barato/barato-231.json"
+    },
+    {
+      "id": "ainosato-loop-west",
+      "name": "茨戸福移通・あいの里循環通交差点",
+      "coordinates": [
+        43.159175,
+        141.3863128
+      ],
+      "file": "sapporo/kita-ku/ainosato/ainosato-loop-west.json"
+    }
+  ]
+}

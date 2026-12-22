@@ -1,0 +1,62 @@
+{
+  "id": "himawari-mid",
+  "name": "ひまわり通・中間交差点",
+  "coordinates": [
+    43.1584354,
+    141.3806802
+  ],
+  "aerial": {
+    "url": "https://maps.gsi.go.jp/#18/43.1584354/141.3806802/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+    "layer": "seamlessphoto",
+    "captureDate": null,
+    "accessedDate": null,
+    "tiles": [
+      [
+        18,
+        234021,
+        96166
+      ],
+      [
+        18,
+        234022,
+        96166
+      ]
+    ]
+  },
+  "streetView": [],
+  "storedImages": [],
+  "address": "札幌市北区 拓北7条2・3丁目付近",
+  "coordinateMethod": "写真上の概算",
+  "confirmed": [
+    "食い違う両側の枝道",
+    "枝道の停止線",
+    "優先道路を通る破線",
+    "横断架線"
+  ],
+  "estimated": [
+    "隅切り・縁石切り下げの寸法",
+    "電柱の位置",
+    "破線5m・空白5m"
+  ],
+  "unknown": [
+    "排水設備の型と位置"
+  ],
+  "measurements": {
+    "file": "north-extension.json",
+    "fields": [
+      "sections",
+      "branches",
+      "driveways",
+      "utilities",
+      "marking"
+    ]
+  },
+  "model": {
+    "files": [
+      "north-extension.json",
+      "north-extension.js",
+      "fixtures.js"
+    ],
+    "status": "modeled"
+  }
+}

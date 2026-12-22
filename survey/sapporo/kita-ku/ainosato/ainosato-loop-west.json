@@ -1,0 +1,43 @@
+{
+  "id": "ainosato-loop-west",
+  "name": "茨戸福移通・あいの里循環通交差点",
+  "coordinates": [
+    43.159175,
+    141.3863128
+  ],
+  "aerial": {
+    "url": "https://maps.gsi.go.jp/#18/43.159175/141.3863128/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+    "layer": "seamlessphoto",
+    "captureDate": null,
+    "accessedDate": "2026-12-21",
+    "tiles": [[18,234026,96165],[18,234026,96166]]
+  },
+  "streetView": [
+    {
+      "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=OEqCaME9vTpL-V5Tu-JrQQ&heading=97",
+      "position": [43.1591955,141.3861586],
+      "headingDegrees": 97,
+      "accessedDate": "2026-12-21",
+      "captureDate": null
+    }
+  ],
+  "storedImages": [],
+  "address": "札幌市北区 あいの里2条1丁目／拓北方面",
+  "coordinateMethod": "沿道の給油所を目印に航空写真ズーム18で照合した中心の概算",
+  "confirmed": [
+    "茨戸福移通とあいの里循環通の四差路",
+    "交差点各方向の横断歩道"
+  ],
+  "estimated": ["車両用信号とモデルの4横断歩道の両端に歩行者用信号8基を仮配置。実際の信号の有無、本数、柱位置、向き、制御相は未確認"],
+  "sources": [
+    "https://ainosato-jibika.jp/access2.html"
+  ],
+  "unknown": [
+    "中心座標の精測、車道・歩道幅員、信号・排水設備"
+  ],
+  "model": {
+    "status": "partial",
+    "files": ["arterial.js","barato-fukui-fixtures.js","barato-fukui-signal-plan.js","survey/sapporo/kita-ku/ainosato/barato-fukui-east-sections.json"],
+    "remaining": ["停止線や信号・配電・排水の個別配置","地上写真で縁石・歩道を照合"]
+  }
+}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拓北7条2丁目｜道路設備エディタ</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/leaflet/leaflet.css"><link rel="stylesheet" href="src/editor/editor.css">
+<script src="assets/leaflet/leaflet.js"></script></head>
+<body>
+<header><strong><b>▱</b> 拓北7条2丁目</strong><small>道路設備エディタ</small>
+<button id="undo" title="取り消し Ctrl+Z">↶ 取り消し</button><button id="redo" title="やり直し Ctrl+Y">↷ やり直し</button>
+<span id="state" role="status">地区を読み込み中</span>
+<button id="save">保存</button><button id="open3" class="accent">3D 表示 ↗</button></header>
+<aside id="left">
+<h2>表示レイヤー</h2><div id="layers"></div>
+<h2>設備一覧 <span id="count"></span></h2>
+<input id="search" placeholder="設備名・ID で検索" aria-label="設備検索">
+<div id="list"></div>
+<details><summary>入出力・再生成</summary><div class="row"><button id="json">JSON</button><button id="geojson">GeoJSON</button><button id="import">読込</button></div>
+<input hidden type="file" id="file" accept=".json,.geojson"><button id="reload">補正を保持して再生成</button>
+<a href="docs/DISTRICT.md" target="_blank">操作方法・出典</a></details></aside>
+<main>
+<div id="map"></div>
+<div id="tools"><button id="fit" title="全域に戻る">⊙ 全域</button><button id="border">境界補正</button><select id="addKind" aria-label="追加する設備"></select><button class="accent" id="add">＋ 追加</button></div>
+<div id="hint">道路・交差点・設備をクリックして編集</div>
+</main>
+<aside id="right"><div id="inspector"></div></aside>
+<script type="module" src="src/editor/editor.js"></script></body></html>

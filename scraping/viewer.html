@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>札幌市北区 地理院タイル確認ビューアー</title>
+  <style>
+    :root {
+      --bg-main: #f8f9fa;
+      --surface: #ffffff;
+      --border: #e5e7eb;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-active: #dbeafe;
+      --primary-tint: #eff6ff;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --viewer-bg: #525659;
+      --missing-bg: rgba(239, 68, 68, 0.22);
+      --missing-border: rgba(239, 68, 68, 0.7);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", sans-serif;
+      color: var(--text-main);
+      background: var(--bg-main);
+    }
+
+    /* サイドバー */
+    .sidebar {
+      width: 360px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    .sidebar-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-header h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .sidebar-header p {
+      margin: 4px 0 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .sidebar-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin: 0 0 8px;
+      color: var(--text-main);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-main);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--primary-tint);
+      border-color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .layer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .layer-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.15s ease;
+      border: 1px solid transparent;
+    }
+
+    .layer-item:hover {
+      background: var(--primary-tint);
+    }
+
+    .layer-item.active {
+      background: var(--primary-active);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--bg-main);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .layer-item.active .badge {
+      background: #ffffff;
+      color: var(--primary);
+      border-color: #bfdbfe;
+    }
+
+    .control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+    }
+
+    .control-row:last-child {
+      margin-bottom: 0;
+    }
+
+    select {
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      background: var(--surface);
+      color: var(--text-main);
+      outline: none;
+    }
+
+    select:focus {
+      border-color: var(--primary);
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--primary);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .stat-value.ok { color: #15803d; }
+    .stat-value.missing { color: #dc2626; }
+
+    .missing-list {
+      max-height: 180px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      color: var(--text-main);
+      background: var(--bg-main);
+    }
+
+    .missing-item {
+      padding: 3px 6px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .missing-item:hover {
+      background: var(--primary-tint);
+      color: var(--primary);
+    }
+
+    /* メインエリア */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .topbar {
+      height: 52px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-muted);
+    }
+
+    .coord-pill {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--text-main);
+    }
+
+    .viewer-area {
+      flex: 1;
+      background: var(--viewer-bg);
+      overflow: auto;
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 24px;
+    }
+
+    .empty-state {
+      margin: auto;
+      text-align: center;
+      color: #e5e7eb;
+      max-width: 380px;
+      line-height: 1.6;
+      font-size: 0.9rem;
+    }
+
+    .tile-grid-wrapper {
+      position: relative;
+      transform-origin: top left;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      background: #2f3136;
+    }
+
+    .tile-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: grid;
+    }
+
+    .tile-cell {
+      width: 128px;
+      height: 128px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tile-cell img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      image-rendering: auto;
+    }
+
+    .tile-cell.missing {
+      background: var(--missing-bg);
+      border: 1px dashed var(--missing-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fecaca;
+      font-size: 0.65rem;
+      font-family: ui-monospace, monospace;
+      text-align: center;
+      padding: 2px;
+    }
+
+    .tile-cell.show-grid {
+      outline: 1px solid rgba(255, 255, 255, 0.35);
+      outline-offset: -1px;
+    }
+
+    .tile-label {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      font-size: 9px;
+      padding: 1px 3px;
+      border-radius: 2px;
+      font-family: ui-monospace, monospace;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 左サイドバー -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h1>北区 地理院タイル確認ビューアー</h1>
+      <p>ダウンロード済みタイルの欠損・重なりを確認</p>
+    </div>
+
+    <div class="sidebar-scroll">
+      <div class="card">
+        <div class="section-title">1. フォルダを読み込む</div>
+        <label for="folderInput" class="btn btn-primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+          gsi_kitaku_dataset_z18 を選択
+        </label>
+        <input type="file" id="folderInput" webkitdirectory directory multiple>
+        <p style="margin:8px 0 0; font-size:0.78rem; color:var(--text-muted);" id="statusText">
+          未読み込み（フォルダを選択してください）
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="section-title">2. ベースレイヤー</div>
+        <div class="layer-list" id="layerList">
+          <div style="font-size:0.8rem; color:var(--text-muted);">フォルダ読み込み後に表示されます</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">3. 重ね合わせ（オーバーレイ）</div>
+        <div class="control-row">
+          <span>上に重ねる層</span>
+          <select id="overlaySelect" style="max-width:170px;">
+            <option value="">なし</option>
+          </select>
+        </div>
+        <div class="control-row">
+          <span>透過率</span>
+          <input type="range" id="opacitySlider" min="0" max="100" value="50">
+          <span id="opacityValue" style="width:36px; text-align:right;">50%</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">4. 表示オプション</div>
+        <div class="control-row">
+          <span>タイルサイズ</span>
+          <select id="tileSizeSelect">
+            <option value="64">極小 (64px)</option>
+            <option value="128" selected>中 (128px)</option>
+            <option value="256">原寸 (256px)</option>
+          </select>
+        </div>
+        <div class="control-row">
+          <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+            <input type="checkbox" id="showGridCheck" checked>
+            枠線と X/Y ラベルを表示
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">5. 読み込み統計（現在の層）</div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">取得済み</div>
+            <div class="stat-value ok" id="statLoaded">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">欠損 / 未取得</div>
+            <div class="stat-value missing" id="statMissing">0</div>
+          </div>
+        </div>
+        <div style="margin-top:8px; font-size:0.78rem; color:var(--text-muted);" id="rangeText">範囲: -</div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">欠損タイル一覧（クリックで移動）</div>
+        <div class="missing-list" id="missingList">
+          <div style="color:var(--text-muted); padding:4px;">なし</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 右メインエリア -->
+  <main class="main">
+    <div class="topbar">
+      <div class="topbar-left">
+        <strong id="activeLayerTitle" style="color:var(--text-main);">レイヤー未選択</strong>
+        <span id="zoomLabel">Zoom: -</span>
+      </div>
+      <div class="coord-pill" id="hoverInfo">マウスを乗せるとタイル座標を表示</div>
+    </div>
+
+    <div class="viewer-area" id="viewerArea">
+      <div class="empty-state" id="emptyState">
+        左上の「<strong>gsi_kitaku_dataset_z18 を選択</strong>」からダウンロードしたフォルダを選択してください。<br><br>
+        <code>photo_2020</code> / <code>map_std</code> / <code>map_pale</code> の各レイヤーを自動で検出し、1枚ずつの配置と欠損状況を表示します。
+      </div>
+      <div class="tile-grid-wrapper" id="gridWrapper" style="display:none;">
+        <div class="tile-layer" id="baseLayerEl"></div>
+        <div class="tile-layer" id="overlayLayerEl" style="pointer-events:none; opacity:0.5;"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // 状態管理: layers[layerName] = { zoom, files: Map("x/y", File), xMin, xMax, yMin, yMax }
+    const state = {
+      layers: {},
+      baseLayer: null,
+      overlayLayer: '',
+      tileSize: 128,
+      showGrid: true,
+      objectUrls: []
+    };
+
+    const folderInput = document.getElementById('folderInput');
+    const statusText = document.getElementById('statusText');
+    const layerListEl = document.getElementById('layerList');
+    const overlaySelect = document.getElementById('overlaySelect');
+    const opacitySlider = document.getElementById('opacitySlider');
+    const opacityValue = document.getElementById('opacityValue');
+    const tileSizeSelect = document.getElementById('tileSizeSelect');
+    const showGridCheck = document.getElementById('showGridCheck');
+    const statLoaded = document.getElementById('statLoaded');
+    const statMissing = document.getElementById('statMissing');
+    const rangeText = document.getElementById('rangeText');
+    const missingListEl = document.getElementById('missingList');
+    const activeLayerTitle = document.getElementById('activeLayerTitle');
+    const zoomLabel = document.getElementById('zoomLabel');
+    const hoverInfo = document.getElementById('hoverInfo');
+    const viewerArea = document.getElementById('viewerArea');
+    const emptyState = document.getElementById('emptyState');
+    const gridWrapper = document.getElementById('gridWrapper');
+    const baseLayerEl = document.getElementById('baseLayerEl');
+    const overlayLayerEl = document.getElementById('overlayLayerEl');
+
+    function clearObjectUrls() {
+      for (const url of state.objectUrls) {
+        URL.revokeObjectURL(url);
+      }
+      state.objectUrls = [];
+    }
+
+    folderInput.addEventListener('change', (e) => {
+      const files = Array.from(e.target.files);
+      if (!files.length) return;
+
+      clearObjectUrls();
+      state.layers = {};
+
+      // パス解析: .../layerName/z/x/y.png または .../z/x/y.png
+      const imgRegex = /(?:^|\/)([^\/]+)\/(\d+)\/(\d+)\/(\d+)\.(png|jpg|jpeg)$/i;
+      const simpleRegex = /(?:^|\/)(\d+)\/(\d+)\/(\d+)\.(png|jpg|jpeg)$/i;
+
+      let matchedCount = 0;
+
+      for (const file of files) {
+        const rel = file.webkitRelativePath || file.name;
+        let layerName, z, x, y;
+
+        const m1 = rel.match(imgRegex);
+        if (m1) {
+          layerName = m1[1];
+          z = parseInt(m1[2], 10);
+          x = parseInt(m1[3], 10);
+          y = parseInt(m1[4], 10);
+        } else {
+          const m2 = rel.match(simpleRegex);
+          if (!m2) continue;
+          layerName = 'default';
+          z = parseInt(m2[1], 10);
+          x = parseInt(m2[2], 10);
+          y = parseInt(m2[3], 10);
+        }
+
+        if (!state.layers[layerName]) {
+          state.layers[layerName] = {
+            zoom: z,
+            files: new Map(),
+            xMin: x, xMax: x, yMin: y, yMax: y
+          };
+        }
+
+        const layer = state.layers[layerName];
+        layer.files.set(`${x}/${y}`, file);
+        if (x < layer.xMin) layer.xMin = x;
+        if (x > layer.xMax) layer.xMax = x;
+        if (y < layer.yMin) layer.yMin = y;
+        if (y > layer.yMax) layer.yMax = y;
+        matchedCount++;
+      }
+
+      const layerNames = Object.keys(state.layers).sort();
+      if (!layerNames.length) {
+        statusText.textContent = 'タイル画像（z/x/y.png）が見つかりませんでした。';
+        return;
+      }
+
+      statusText.textContent = `${layerNames.length} レイヤー / 計 ${matchedCount.toLocaleString()} 枚を検出`;
+      state.baseLayer = layerNames.includes('photo_2020') ? 'photo_2020' : layerNames[0];
+      state.overlayLayer = layerNames.includes('map_std') && state.baseLayer !== 'map_std' ? 'map_std' : '';
+
+      renderControls();
+      renderMap();
+    });
+
+    function renderControls() {
+      const layerNames = Object.keys(state.layers).sort();
+
+      // ベースレイヤーリスト
+      layerListEl.innerHTML = '';
+      for (const name of layerNames) {
+        const info = state.layers[name];
+        const div = document.createElement('div');
+        div.className = 'layer-item' + (name === state.baseLayer ? ' active' : '');
+        div.innerHTML = `<span>${name}</span><span class="badge">${info.files.size.toLocaleString()}枚</span>`;
+        div.addEventListener('click', () => {
+          state.baseLayer = name;
+          renderControls();
+          renderMap();
+        });
+        layerListEl.appendChild(div);
+      }
+
+      // オーバーレイ選択
+      overlaySelect.innerHTML = '<option value="">なし</option>';
+      for (const name of layerNames) {
+        const opt = document.createElement('option');
+        opt.value = name;
+        opt.textContent = name;
+        if (name === state.overlayLayer) opt.selected = true;
+        overlaySelect.appendChild(opt);
+      }
+    }
+
+    function renderMap() {
+      if (!state.baseLayer || !state.layers[state.baseLayer]) return;
+
+      clearObjectUrls();
+      emptyState.style.display = 'none';
+      gridWrapper.style.display = 'block';
+
+      const base = state.layers[state.baseLayer];
+      const overlay = state.overlayLayer ? state.layers[state.overlayLayer] : null;
+
+      // 表示範囲はベースとオーバーレイを統合した範囲、またはベースのみ
+      const xMin = base.xMin;
+      const xMax = base.xMax;
+      const yMin = base.yMin;
+      const yMax = base.yMax;
+      const cols = xMax - xMin + 1;
+      const rows = yMax - yMin + 1;
+      const size = state.tileSize;
+
+      activeLayerTitle.textContent = state.baseLayer + (overlay ? ` + ${state.overlayLayer}` : '');
+      zoomLabel.textContent = `Zoom: ${base.zoom}`;
+      rangeText.textContent = `X: ${xMin}〜${xMax} (${cols}) / Y: ${yMin}〜${yMax} (${rows})`;
+
+      gridWrapper.style.width = `${cols * size}px`;
+      gridWrapper.style.height = `${rows * size}px`;
+
+      baseLayerEl.style.gridTemplateColumns = `repeat(${cols}, ${size}px)`;
+      baseLayerEl.style.gridTemplateRows = `repeat(${rows}, ${size}px)`;
+      overlayLayerEl.style.gridTemplateColumns = `repeat(${cols}, ${size}px)`;
+      overlayLayerEl.style.gridTemplateRows = `repeat(${rows}, ${size}px)`;
+
+      baseLayerEl.innerHTML = '';
+      overlayLayerEl.innerHTML = '';
+      missingListEl.innerHTML = '';
+
+      let loaded = 0;
+      const missingCoords = [];
+
+      const baseFrag = document.createDocumentFragment();
+      const overlayFrag = document.createDocumentFragment();
+
+      for (let y = yMin; y <= yMax; y++) {
+        for (let x = xMin; x <= xMax; x++) {
+          const key = `${x}/${y}`;
+          const file = base.files.get(key);
+
+          // ベースセル
+          const cell = document.createElement('div');
+          cell.className = 'tile-cell' + (state.showGrid ? ' show-grid' : '');
+          cell.style.width = `${size}px`;
+          cell.style.height = `${size}px`;
+          cell.id = `tile-${x}-${y}`;
+
+          cell.addEventListener('mouseenter', () => {
+            hoverInfo.textContent = `z=${base.zoom}  x=${x}  y=${y}  (${file ? '取得済み' : '欠損'})`;
+          });
+
+          if (file) {
+            loaded++;
+            const url = URL.createObjectURL(file);
+            state.objectUrls.push(url);
+            const img = document.createElement('img');
+            img.src = url;
+            img.loading = 'lazy';
+            cell.appendChild(img);
+            if (state.showGrid && size >= 64) {
+              const lbl = document.createElement('span');
+              lbl.className = 'tile-label';
+              lbl.textContent = `${x}/${y}`;
+              cell.appendChild(lbl);
+            }
+          } else {
+            missingCoords.push({ x, y });
+            cell.classList.add('missing');
+            cell.textContent = `欠損\n${x}/${y}`;
+          }
+          baseFrag.appendChild(cell);
+
+          // オーバーレイセル
+          const oCell = document.createElement('div');
+          oCell.className = 'tile-cell';
+          oCell.style.width = `${size}px`;
+          oCell.style.height = `${size}px`;
+          if (overlay) {
+            const oFile = overlay.files.get(key);
+            if (oFile) {
+              const oUrl = URL.createObjectURL(oFile);
+              state.objectUrls.push(oUrl);
+              const oImg = document.createElement('img');
+              oImg.src = oUrl;
+              oImg.loading = 'lazy';
+              oCell.appendChild(oImg);
+            }
+          }
+          overlayFrag.appendChild(oCell);
+        }
+      }
+
+      baseLayerEl.appendChild(baseFrag);
+      overlayLayerEl.appendChild(overlayFrag);
+
+      statLoaded.textContent = loaded.toLocaleString();
+      statMissing.textContent = missingCoords.length.toLocaleString();
+
+      if (missingCoords.length === 0) {
+        missingListEl.innerHTML = '<div style="color:#15803d; padding:4px;">欠損なし（すべて揃っています）</div>';
+      } else {
+        const limit = 200;
+        for (let i = 0; i < Math.min(missingCoords.length, limit); i++) {
+          const { x, y } = missingCoords[i];
+          const item = document.createElement('div');
+          item.className = 'missing-item';
+          item.textContent = `x=${x}, y=${y}`;
+          item.addEventListener('click', () => {
+            const target = document.getElementById(`tile-${x}-${y}`);
+            if (target) {
+              target.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+            }
+          });
+          missingListEl.appendChild(item);
+        }
+        if (missingCoords.length > limit) {
+          const more = document.createElement('div');
+          more.style.cssText = 'color:var(--text-muted); padding:4px;';
+          more.textContent = `...他 ${missingCoords.length - limit} 件`;
+          missingListEl.appendChild(more);
+        }
+      }
+    }
+
+    overlaySelect.addEventListener('change', (e) => {
+      state.overlayLayer = e.target.value;
+      renderMap();
+    });
+
+    opacitySlider.addEventListener('input', (e) => {
+      const val = e.target.value;
+      opacityValue.textContent = `${val}%`;
+      overlayLayerEl.style.opacity = val / 100;
+    });
+
+    tileSizeSelect.addEventListener('change', (e) => {
+      state.tileSize = parseInt(e.target.value, 10);
+      renderMap();
+    });
+
+    showGridCheck.addEventListener('change', (e) => {
+      state.showGrid = e.target.checked;
+      renderMap();
+    });
+  </script>
+</body>
+</html>
