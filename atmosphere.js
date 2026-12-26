@@ -217,7 +217,7 @@ export function atmosphere(renderer, scene, data, mats, sun, plane, signFace, up
     const high = smooth(dir.y, 0, 0.45)
     const haze = Math.min(0.94, fog * 21)
     updateStreetLights(dir.y)
-    sun.position.copy(dir).multiplyScalar(65)
+    sun.position.copy(dir).multiplyScalar(65).add(sun.target.position)
     sun.color.set(0xff8d49).lerp(new T.Color(0xfff8eb), high)
     sun.intensity = beam * smooth(dir.y, 0, 0.13)
     sun.shadow.radius = soft

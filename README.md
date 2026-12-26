@@ -6,7 +6,7 @@
 
 [道路縁の比較・手動補正](scraping/viewer_boundary.html) ・ [地区生成コマンド](docs/AREA_EXPANSION.md) ・ [データと検証値](docs/DATA_SOURCES.md)
 
-拓北7条2丁目の簡易建物は「設定」の「簡易建物（仮高6 m）」で表示する。初期状態は非表示。草地はどちらの状態でも残る。
+[拓北7条2丁目の住宅街](index.html#housing) から「歩行」で出発する。初期表示は建物あり。保存設定で非表示のときは「住宅街」を選ぶと表示する。[住宅の出典・推定範囲・再生成](docs/DISTRICT.md#拓北7条2丁目の住宅街)を参照。[試験5棟を6方向から写真照合](docs/district/housing-pilot.html) · [住宅と外構の仕様・検証](docs/HOUSING_DETAIL.md)。灰色の127棟は未確認の簡易形状。
 
 ## 既存交差点モデルの資料
 

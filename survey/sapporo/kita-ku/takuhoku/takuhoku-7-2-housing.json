@@ -1,0 +1,202 @@
+{
+  "id": "takuhoku-7-2-housing",
+  "name": "札幌市北区拓北7条2丁目 住宅街",
+  "coordinates": [
+    43.1573469,
+    141.3792075
+  ],
+  "accessedDate": "2026-12-26",
+  "aerial": {
+    "url": "https://maps.gsi.go.jp/#18/43.1573469/141.3792075/&base=seamlessphoto&ls=seamlessphoto&disp=1",
+    "layer": "seamlessphoto",
+    "tiles": "18/234019–234022/96166–96168",
+    "captureDate": null,
+    "accessedDate": "2026-12-26",
+    "usage": "建物の内側を1 m間隔でサンプル、RGB各中央値を屋根の参考色に使用。原画像はリポジトリに含めない。"
+  },
+  "buildings": {
+    "dataset": "3D都市モデル（Project PLATEAU）札幌市（2020年度）を加工して作成",
+    "url": "https://www.geospatial.jp/ckan/dataset/plateau-01100-sapporo-shi-2020",
+    "archive": "https://assets.cms.plateau.reearth.io/assets/19/748b09-977d-4fff-bad6-4e90a85f6b0b/01100_sapporo-shi_city_2020_citygml_6_op.zip",
+    "meshes": [
+      "64415380",
+      "64415390"
+    ],
+    "plan": "国土地理院 基盤地図情報 BldA（地区の有効なfgd.json）",
+    "profiles": "data/areas/takuhoku-7-2/housing.json",
+    "observations": "data/areas/takuhoku-7-2/housing-observations.json",
+    "adopted": {
+      "411": 128,
+      "412": 4
+    },
+    "unmatched": 1,
+    "heldForReview": [
+      156,
+      198,
+      161,
+      200,
+      172,
+      171,
+      224,
+      194,
+      176,
+      219
+    ]
+  },
+  "streetView": [
+    {
+      "pano": "w4MMWD_3XUs0o7vzgqwpFw",
+      "coordinates": [
+        43.1573469,
+        141.3792075
+      ],
+      "heading": 9.14,
+      "notes": "濃い外壁・縦長窓、隣家のベージュ外壁・出窓。旧平屋の位置では2階建てを採用。",
+      "captureDate": "2024-06",
+      "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=w4MMWD_3XUs0o7vzgqwpFw&heading=9.14"
+    },
+    {
+      "pano": "w4MMWD_3XUs0o7vzgqwpFw",
+      "coordinates": [
+        43.1573469,
+        141.3792075
+      ],
+      "heading": 300,
+      "notes": "木調の目隠し、向かいの切妻と玄関上の手すり、平屋の屋根色。",
+      "captureDate": "2024-06",
+      "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=w4MMWD_3XUs0o7vzgqwpFw&heading=300"
+    },
+    {
+      "pano": "gvX8C-Fya17AoKyX7ysElg",
+      "coordinates": [
+        43.1577502,
+        141.3790767
+      ],
+      "heading": 122.35,
+      "notes": "道路際の灰色の側壁と上下階で異なる窓数。",
+      "captureDate": "2024-06",
+      "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=gvX8C-Fya17AoKyX7ysElg&heading=122.35"
+    },
+    {
+      "pano": "Tmgh85yAmEylkZzUTF5I-g",
+      "coordinates": [
+        43.1574433,
+        141.3785392
+      ],
+      "heading": 100,
+      "notes": "淡色の角の家、切妻の住宅の西側窓列。",
+      "captureDate": "2024-06",
+      "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=Tmgh85yAmEylkZzUTF5I-g&heading=100"
+    },
+    {
+      "pano": "CUjBtnyZjfR2UOPT-Jrs3Q",
+      "coordinates": [
+        43.1575517,
+        141.3771612
+      ],
+      "heading": 275,
+      "notes": "道路北側の淡色の住宅、細長い上階窓、小窓、水平手すり。",
+      "captureDate": "2024-06",
+      "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CUjBtnyZjfR2UOPT-Jrs3Q&heading=275"
+    },
+    {
+      "pano": "ufC4jigRNbcxAvCSsbrXgA",
+      "coordinates": [
+        43.1582329,
+        141.3782723
+      ],
+      "heading": 94,
+      "notes": "南側の青みのある切妻、淡い外壁、手前の茶色い側面。",
+      "captureDate": "2024-06",
+      "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=ufC4jigRNbcxAvCSsbrXgA&heading=94"
+    },
+    {
+      "pano": "MUt3g7LNrzOp4QRoktZaGg",
+      "coordinates": [
+        43.1573611,
+        141.3790712
+      ],
+      "heading": 213,
+      "captureDate": "2024-06",
+      "accessedDate": "2026-12-27",
+      "notes": "切妻・玄関の風除室・バルコニー、小屋根と前面舗装、電柱、中央線のない路面。",
+      "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=MUt3g7LNrzOp4QRoktZaGg&heading=213"
+    },
+    {
+      "pano": "MUt3g7LNrzOp4QRoktZaGg",
+      "coordinates": [
+        43.1573611,
+        141.3790712
+      ],
+      "heading": 27.28,
+      "captureDate": "2024-06",
+      "accessedDate": "2026-12-27",
+      "notes": "角を折れカーポートを囲む木柵、濃色外壁の軒天、室外機・細い窓と配電線。",
+      "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=MUt3g7LNrzOp4QRoktZaGg&heading=27.28"
+    },
+    {
+      "pano": "c6r2DTqrA3HqHVjjgSKFvg",
+      "coordinates": [
+        43.1578921,
+        141.379587
+      ],
+      "heading": 296.62,
+      "captureDate": "2024-06",
+      "accessedDate": "2026-12-27",
+      "notes": "非対称の折れ屋根、灰色の横張り、小窓、電力メーターと配管、風除室、路肩の庭木。建物の対応は推定。",
+      "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=c6r2DTqrA3HqHVjjgSKFvg&heading=296.62"
+    }
+  ],
+  "estimated": [
+    "照合した外観と旧建物の対応、建替えの時期と位置",
+    "外壁色・開口寸法・屋根形状・玄関位置・段床・地盤高",
+    "未確認面の外観。住民情報、表札、車両は記録しない。",
+    "区画境界、駐車舗装、車庫・物置・カーポートの用途と位置、塀の寸法、植栽の種類と高さ、電柱位置・架線の経路",
+    "夜間の点灯・塗膜や舗装の摩耗は表現上の推定。現地の生活状況を示す情報は使わない。"
+  ],
+  "lastReviewed": "2026-12-27",
+  "satellite": {
+    "url": "https://www.google.com/maps/@43.157849,141.378648,18.81z/data=!3m1!1e3?entry=ttu",
+    "captureDate": null,
+    "accessedDate": "2026-12-27",
+    "notes": "屋根の密度、建物の間の駐車舗装・付属屋・植栽の分布を目視。著作権表示の年を撮影年に用いない。Google画像の保存なし。"
+  },
+  "implementation": {
+    "frontages": "data/areas/takuhoku-7-2/frontages.json",
+    "sites": "data/areas/takuhoku-7-2/residential-sites.json",
+    "coordinates": "地区ローカル X,Z、単位 m。外構の座標は推定。",
+    "exteriorOverrides": 10,
+    "estimatedCounts": {
+      "poles": 31,
+      "spans": 24,
+      "plants": 383,
+      "fences": 212,
+      "garages": 63,
+      "ports": 9
+    },
+    "notes": "poles は追加分。fences は生垣等を含む区間数。garages は小規模建物の輪郭を車庫・物置と仮定。住宅の内訳は buildings.adopted 参照。",
+    "status": "旧版の推定出力。外構の自動候補と旧10棟の補正は非表示。電柱・架線は継続。"
+  },
+  "pilot": {
+    "survey": "data/areas/takuhoku-7-2/housing-survey.json",
+    "progress": "data/areas/takuhoku-7-2/housing-progress.json",
+    "comparison": "docs/district/housing-pilot.html",
+    "date": "2026-12-27",
+    "views": [
+      "south",
+      "bay",
+      "corner",
+      "plaster",
+      "porch",
+      "fold"
+    ],
+    "ids": [
+      "bldg_af209944-3290-4c39-81a4-8968dd73697d",
+      "bldg_12d90fa3-0f87-443b-b974-d3e136f1e36a",
+      "bldg_8e74154a-362d-4ddf-ad10-3ddad9db9879",
+      "bldg_2135b92c-b642-4e7c-93c6-ce1cd28fbe17",
+      "bldg_9ce2edbc-f2cb-4482-90bc-dfc4babb310d"
+    ],
+    "notes": "5棟の目視比較。132棟の状態は progress を参照。撮影年月、方位、座標、参照URL、モデルとの差は survey の views に保存。画像の複製・転載なし。"
+  }
+}

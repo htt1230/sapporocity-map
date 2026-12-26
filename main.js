@@ -4,9 +4,14 @@ import { poleGrass } from './curb-detail.js'
 import { boundaries, blocks } from './src/generators/fgd.js'
 import { load, buildArea, restore, xy } from './src/area.js'
 import { tileDetails } from './src/detail-culling.js'
+import { district } from './src/network.js'
+import { districtSurface } from './src/generators/surface-wear.js'
+import { resolveSurvey, reviewView, mergeReviewed } from './src/generators/housing-survey.js'
+import { residences } from './src/generators/housing.js'
 import { local } from './src/geo.js'
 import { prepareConnections } from './src/generators/connections.js'
 import { buildRoads } from './src/generators/roads.js'
+import { siteTerrain } from './src/generators/site-terrain.js'
 import { buildMeadow } from './src/generators/meadow.js'
 import { buildFacilities } from './src/renderer/facilities.js'
 import * as T from './three.module.min.js'
@@ -87,7 +92,7 @@ Object.assign(sun.shadow.camera, { left: -26, right: 26, bottom: -26, top: 26, n
 sun.shadow.mapSize.set(2048, 2048)
 sun.shadow.normalBias = 0.012
 sun.shadow.bias = -0.00005
-scene.add(sun)
+scene.add(sun,sun.target)
 renderer.toneMapping = T.ACESFilmicToneMapping
 renderer.toneMappingExposure = 1.05
 
@@ -143,7 +148,28 @@ while (!step.done) {
   step = meshSteps.next()
 }
 await loadingStage(65, '歩道と道路設備の位置を確定中')
-const buildings=area.fgd?.buildings.length ? blocks(area.fgd) : null
+const housing = area.fgd?.buildings.length && district.housing
+  ? await fetch(new URL(district.housing, district.path)).then(r=>r.json()).catch(e=>{
+    console.warn('住宅データを読み込めません', e)
+    return null
+  }) : null
+const primarySurvey=housing && district.survey ? await fetch(new URL(district.survey,district.path))
+  .then(r=>r.json()).catch(e=>{console.warn('住宅調査データを読み込めません',e);return null}) : null
+const reviewed=primarySurvey && district.reviewed ? await fetch(new URL(district.reviewed,district.path))
+  .then(r=>r.json()).catch(e=>{console.warn('住宅の追加確認データを読み込めません',e);return null}) : null
+const survey=mergeReviewed(primarySurvey,reviewed)
+const review=housing && resolveSurvey(area.fgd,housing,survey,area.sites)
+if(review?.issues.length)console.warn('住宅の輪郭・調査状態を再確認',review.issues)
+if(review){
+  const total=housing.houses.length, detail=Object.keys(review.models).length
+  const verified=Object.values(review.entries).filter(r=>r.status==='比較検証済み').length
+  document.getElementById('housing-progress').textContent=`住宅 ${total}棟　外観反映 ${detail}棟　全体照合済み ${verified}棟 ↗`
+}
+const firstGround=completeGround(step.value)
+let terrain=siteTerrain(area,firstGround)
+let buildings = housing ? residences(area.fgd,housing.houses,review.models,review.sites,terrain)
+  : area.fgd?.buildings.length ? blocks(area.fgd) : null
+const blocked = (x,z)=>buildings?.visible && buildings.userData.blocked?.(x,z)
 if(buildings){
   buildings.visible=data.display.buildings
   scene.add(buildings)
@@ -157,7 +183,6 @@ function completeGround(network){
   network.userData.detail=tileDetails(streets)
   return network
 }
-const firstGround=completeGround(step.value)
 let firstSurfaces=inspectGround(firstGround)
 const legacyIssues=[]
 const { updateStreetLights, signals, poleBases, signFace, guidePosition } = await fixtures(
@@ -182,7 +207,7 @@ function updateMeadow(network){
     meadow.removeFromParent()
     meadow.traverse(o=>o.geometry?.dispose())
   }
-  meadow=buildMeadow(area,network,mats,-.006,buildings?.visible?buildings:null)
+  meadow=buildMeadow(area,network,mats,0,buildings?.visible?buildings:null,terrain)
   network.add(meadow)
 }
 async function completeNetwork(network, surfaces=inspectGround(network)){
@@ -196,6 +221,8 @@ async function completeNetwork(network, surfaces=inspectGround(network)){
 let {model,equipment}=await completeNetwork(firstGround,firstSurfaces)
 firstSurfaces=null
 updateMeadow(model)
+const wear=area.fgd && housing && districtSurface({...area,sites:review.sites},housing.houses,mats,meadow.getObjectByName('meadow')?.material,buildings)
+wear?.update(model)
 scene.add(model,equipment)
 let rebuildVersion = 0
 function release(network, devices) {
@@ -211,6 +238,8 @@ await loadingStage(85, '空・影・接触陰影を初期化中')
 let solarAltitude=0
 function updateLights(altitude){
   solarAltitude=altitude
+  const dusk=buildings?.userData.surfaces?.glass.userData.dusk
+  if(dusk) dusk.value=1-T.MathUtils.smoothstep(altitude,-.12,.03)
   updateStreetLights(altitude)
   equipment.userData.updateStreetLights(altitude,data.street)
 }
@@ -255,6 +284,7 @@ function apply() {
   const display = data.display
   if(buildings && buildings.visible!==display.buildings){
     buildings.visible=display.buildings
+    if (wear) wear.visible.value=+buildings.visible
     updateMeadow(model)
   }
   updateLights(solarAltitude)
@@ -272,7 +302,27 @@ function apply() {
       release(model, equipment)
       model = next.model
       equipment = next.equipment
+      terrain=siteTerrain(area,model)
+      if(housing){
+        const previous=buildings
+        buildings=residences(area.fgd,housing.houses,review.models,review.sites,terrain,previous)
+        buildings.visible=previous.visible
+        scene.remove(previous)
+        scene.add(buildings)
+        const shared=new Set(Object.values(buildings.userData.surfaces))
+        const released=new Set()
+        previous.traverse(o=>{
+          if(o.isInstancedMesh)o.dispose()
+          o.geometry?.dispose()
+          if(o.material&&!shared.has(o.material)&&!released.has(o.material)){
+            released.add(o.material)
+            o.material.map?.dispose()
+            o.material.dispose()
+          }
+        })
+      }
       updateMeadow(model)
+      wear?.update(model)
       updateLights(solarAltitude)
       scene.add(model, equipment)
       debugLayers?.()
@@ -324,6 +374,10 @@ const { x: cx, y: cz } = extent.getCenter(new T.Vector2())
 const size = extent.getSize(new T.Vector2())
 const distance = Math.max(size.x, size.y, 1) + 50
 views.push([cx, 0, cz, 7, 59, distance * 1.12], [cx, 0, cz, -data.bearing, 90, distance])
+const street = views.length
+const photoKey=new URLSearchParams(location.search).get('photo')
+const photo=survey && Object.hasOwn(survey.views,photoKey) && survey.views[photoKey].coordinates ? survey.views[photoKey] : null
+views.push(photo ? reviewView(photo) : district.streetView ?? views[13])
 const focusId = new URLSearchParams(location.search).get('focus')
 const focus = focusId && area.items.find(o => o.id === focusId)
 if (focus) {
@@ -373,6 +427,7 @@ function orbit() {
 }
 function mark(n) {
   selected = n
+  document.getElementById('housing-progress').hidden = !survey || n!==street
   buttons.forEach((b, i) => b.setAttribute('aria-pressed', i === n))
   buttons[n]?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
 }
@@ -392,7 +447,7 @@ function select(n) {
     radius = Math.max(radius, drains.length * 2.45)
   }
   camera = n === 1 || n === 2 || (n >= 10 && n <= 12) || n === 14 ? ortho : perspective
-  camera.fov = 43
+  camera.fov = n === street ? photo?.modelFov??63 : 43
   mark(n)
   orbit()
 }
@@ -400,7 +455,7 @@ function hit(x, y) {
   const rect = canvas.getBoundingClientRect()
   mouse.set(((x - rect.left) / rect.width) * 2 - 1, 1 - ((y - rect.top) / rect.height) * 2)
   ray.setFromCamera(mouse, camera)
-  return ray.intersectObject(model)[0]?.point
+  return ray.intersectObjects(buildings?.visible ? [model,buildings] : [model])[0]?.point
 }
 function floor(x, z) {
   ray.ray.origin.set(x, 2, z)
@@ -408,7 +463,7 @@ function floor(x, z) {
   const result = ray.intersectObject(model)[0]
   if (!result) return plane.position.y
   // Shoes bridge the spaces between steel bars.
-  return result.object.name === 'meadow' ? result.point.y : Math.max(0, result.point.y)
+  return result.object.name === 'meadow' || result.object.name.startsWith('yard-') ? result.point.y : Math.max(0, result.point.y)
 }
 let drag = null
 canvas.onpointerdown = (e) => {
@@ -492,7 +547,14 @@ document.addEventListener('pointerlockchange', () => {
   keys.clear()
   drag = null
   if (walking) {
-    const spawn = selected === 13 || selected === 14 ? new T.Vector3(-3, 0, -16) : selected >= 0 && (selected < 3 || selected === 7) ? new T.Vector3(-5.45, 0, -11.35) : target.clone()
+    const spawn = selected === street ? camera.position.clone() : selected === 13 || selected === 14 ? new T.Vector3(-3, 0, -16) : selected >= 0 && (selected < 3 || selected === 7) ? new T.Vector3(-5.45, 0, -11.35) : target.clone()
+    if (blocked(spawn.x,spawn.z)) {
+      // Focusing a facade or roof should not spawn the walker inside.
+      for (let r=.5; r<50; r+=.5) {
+        spawn.copy(target).addScaledVector(new T.Vector3(Math.sin(yaw),0,Math.cos(yaw)),r)
+        if (!blocked(spawn.x,spawn.z)) break
+      }
+    }
     camera = perspective
     camera.clearViewOffset()
     camera.up.set(0, 1, 0)
@@ -504,7 +566,8 @@ document.addEventListener('pointerlockchange', () => {
     camera.updateProjectionMatrix()
     camera.position.set(spawn.x, floor(spawn.x, spawn.z) + 1.65, spawn.z)
     camera.rotation.order = 'YXZ'
-    camera.lookAt(0, 0.3, 0)
+    if (selected === street || blocked(target.x,target.z)) camera.lookAt(target)
+    else camera.lookAt(0, 0.3, 0)
     walkYaw = camera.rotation.y
     walkPitch = camera.rotation.x
     motion.reset(spawn.x, spawn.z, floor)
@@ -550,6 +613,7 @@ function walk(dt) {
   v.normalize().applyAxisAngle(T.Object3D.DEFAULT_UP, walkYaw).multiplyScalar(speed)
   const extension = data.extension.meters
   const bounds = {
+    blocked,
     minX: Math.min(-data.arms[3].end - extension - 4, westX - 45),
     maxX: Math.max(data.arms[1].end + extension + 4, eastX + 42),
     minZ: Math.min(terminalZ - 26, -520),
@@ -611,8 +675,20 @@ function axes() {
 }
 window.addEventListener('resize', resize)
 buttons.forEach((b, i) => (b.onclick = () => select(i)))
+buttons[street].hidden = !housing
+function openStreet() {
+  const field = document.querySelector('input[name="buildings"]')
+  if (!field.checked) field.click()
+  select(street)
+  if(photo){
+    radius=views[street][5]
+    orbit()
+  }
+}
+buttons[street].onclick = openStreet
 resize()
-select(focus ? views.length - 1 : 13)
+if (housing && location.hash === '#housing') openStreet()
+else select(focus ? views.length - 1 : 13)
 let previous = 0
 function renderFrame(time) {
   const elapsed = previous ? (time - previous) / 1000 : 0
@@ -630,6 +706,23 @@ function renderFrame(time) {
   // Keep the observer's zoom distance from obscuring the entire cut in fog.
   scene.fog.density = sky.fogDensity * (walking ? 1 : Math.min(1, 23 / radius))
   model.userData.detail(camera)
+  if (buildings?.visible) buildings.userData.detail?.(camera)
+  // Keep the high-resolution shadow crop around a street-level observer.
+  const follow = buildings?.visible && camera.isPerspectiveCamera && camera.position.y < 25
+  const shadowRadius=follow?48:26
+  if(sun.shadow.camera.right!==shadowRadius){
+    Object.assign(sun.shadow.camera,{left:-shadowRadius,right:shadowRadius,top:shadowRadius,bottom:-shadowRadius})
+    sun.shadow.camera.updateProjectionMatrix()
+    renderer.shadowMap.needsUpdate=true
+  }
+  const sx = follow ? Math.round(camera.position.x/8)*8 : 0
+  const sz = follow ? Math.round(camera.position.z/8)*8 : 0
+  if (sun.target.position.x!==sx || sun.target.position.z!==sz) {
+    sun.position.sub(sun.target.position)
+    sun.target.position.set(sx,0,sz)
+    sun.position.add(sun.target.position)
+    renderer.shadowMap.needsUpdate=true
+  }
   if (data.display.ao && renderAO) renderAO(scene, camera)
   else renderer.render(scene, camera)
   if (!walking) axes()

@@ -49,8 +49,10 @@ export class WalkingMotion {
       // Integrate a linear loss of speed so the slide covers the same distance at any frame rate.
       const slide = (after - before) * (1 - (before + after) / (2 * slideDuration))
       if (slide > 0) {
-        this.x = clamp(this.x + this.slideVelocityX * slide, bounds.minX, bounds.maxX)
-        this.z = clamp(this.z + this.slideVelocityZ * slide, bounds.minZ, bounds.maxZ)
+        const x = clamp(this.x + this.slideVelocityX * slide, bounds.minX, bounds.maxX)
+        const z = clamp(this.z + this.slideVelocityZ * slide, bounds.minZ, bounds.maxZ)
+        if (!bounds.blocked?.(x,this.z)) this.x = x
+        if (!bounds.blocked?.(this.x,z)) this.z = z
         this.y = floor(this.x, this.z)
       }
       if (this.fallTime >= fallDuration) this.fallTime = null
@@ -69,8 +71,10 @@ export class WalkingMotion {
     const h = dt / steps
     for (let i = 0; i < steps; i++) {
       const ground = floor(this.x, this.z)
-      const nextX = clamp(this.x + velocityX * h, bounds.minX, bounds.maxX)
-      const nextZ = clamp(this.z + velocityZ * h, bounds.minZ, bounds.maxZ)
+      let nextX = clamp(this.x + velocityX * h, bounds.minX, bounds.maxX)
+      let nextZ = clamp(this.z + velocityZ * h, bounds.minZ, bounds.maxZ)
+      if (bounds.blocked?.(nextX,this.z)) nextX = this.x
+      if (bounds.blocked?.(nextX,nextZ)) nextZ = this.z
       const nextGround = floor(nextX, nextZ)
       if (this.grounded) {
         if (moveSpeed > 0) {

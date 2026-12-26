@@ -233,6 +233,7 @@ export async function buildFacilities(items, ground, mats = {}, settings) {
   }
   for (const { material, tubes } of runs.values()) {
     const cables = new T.Mesh(mergeCables(tubes), material)
+    cables.castShadow = true
     cables.name = 'district-overhead-lines'
     cables.userData.disposeGeometry = true
     group.add(cables)

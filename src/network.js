@@ -6,6 +6,11 @@ import { local, geo } from './geo.js'
 export const district = {
   id: connections.code,
   fgd:true,
+  housing:'housing.json',
+  survey:'housing-survey.json',
+  reviewed:'housing-approved.json',
+  sites:'residential-sites.json',
+  streetView:[-104.6,2.95,-52.47,-5,-8,9],
   path: new URL('../data/areas/takuhoku-7-2/', import.meta.url),
   connections
 }

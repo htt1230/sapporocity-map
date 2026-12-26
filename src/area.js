@@ -35,6 +35,10 @@ export async function load(existing) {
     existing?.vectors ?? get(new URL('../survey/vector.json',import.meta.url)),
     district.fgd ? get(new URL('fgd.json',path)) : null,
   ])
+  if (district.sites && fgd && base.fgdBuildings) {
+    const sites=await get(new URL(district.sites,district.path)).catch(()=>null)
+    if (sites && path.pathname.endsWith('/'+sites.release+'/')) base.sites=sites
+  }
   if(fgd && !base.fgdBuildings) fgd.buildings=[]
   base.fgd=fgd && applyWalkEdits(fgd,loadWalkEdits(base.code))
   return {base,traffic,signalSettings:junction.signals,junction:{...junction,vectors}}
@@ -204,6 +208,21 @@ export function buildArea({base,traffic,signalSettings,junction},patch){
     add('sign',sign.id,{...sign,...adjusted,height:sign.height||2.6,updatedAt:sign.updatedAt??'2026-12-21T00:00:00+09:00'})
   }
   registerEquipment(roads, generated, source.fgd && junction ? {...junction,boundaries:boundaries(source.fgd)} : junction)
+  // Some residential streets have no raised walk. These supports use the
+  // surveyed street side and a precomputed setback on the unpaved verge.
+  if (fgd && source.sites) {
+    const {poles,spans}=source.sites
+    const poleId=i=>'residential-pole:'+i
+    poles.forEach((p,i)=>{
+      const span=spans.find(s=>s.includes(i))
+      if(!span)return
+      const q=poles[span[0]===i?span[1]:span[0]]
+      add('pole',poleId(i),{...position(p),rotation:bearing(p,q),verge:true,
+        transformer:i%5===0,height:11.25,source:'住宅街の写真と道路端から推定'})
+    })
+    for(const [a,b] of spans)for(const modelId of ['high','low','communications'])
+      add('wire',poleId(a)+'-'+b+'-'+modelId,{...position(poles[a]),from:poleId(a),to:poleId(b),modelId})
+  }
   // Older district profiles used the inbound GSI edge as the lamp ID.
   // Keep both their edits and deletions, without drawing a second lamp.
   const aliases = new Map()
@@ -253,7 +272,7 @@ export function buildArea({base,traffic,signalSettings,junction},patch){
   const items=[...byId.values()].filter(o=>{
     if(inheritedIds.has(o.id))return true
     if(o.roadId&&!ids.has(o.roadId))return false
-    if(o.kind==='wire')return true
+    if(o.kind==='wire'||o.verge)return true
     const p=xy(o)
     let inside=false
     for(const {r,axis} of around(p)){

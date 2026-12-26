@@ -269,7 +269,7 @@ export function panel(data, defaults, updateModel) {
       'display',
       '表示・光源',
       [
-        ['buildings', '簡易建物（仮高6 m）'],
+        ['buildings', '建物・住宅外観（推定含む）'],
         ['headBob', '歩行時の視点の揺れ'],
         ['headBobAmount', '視点の揺れ幅', 0, 2, 0.05, '倍'],
         ['ao', '接触陰影（SSAO）'],

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拓北7条2丁目　住宅街の比較</title>
+<style>
+*{box-sizing:border-box}
+body{background:#11191f;color:#ecf2f6;font:16px/1.65 system-ui,sans-serif;max-width:1180px;margin:auto;padding:2vw 3vw 4vw}
+a{color:#7fe2d2}header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-size:clamp(20px,3.6vw,30px);letter-spacing:.04em;margin:12px auto 12px 0}
+button{font:inherit;padding:.35em 1em;border:1px solid #52626b;border-radius:7px;background:#1e2932;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#76dbca;color:#0c2527;border-color:transparent}
+figure{margin:16px 0 10px;position:relative;aspect-ratio:1120/700;overflow:hidden;background:#24323c;border-radius:8px;--cut:50%}
+img{position:absolute;inset:0;width:100%}
+#old{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+figure span{position:absolute;top:14%;padding:.15em .7em;background:#15202ade;border-radius:4px;font-size:14px}
+figure span:first-of-type{left:2%}figure span:last-of-type{right:2%}
+#rule{position:absolute;left:var(--cut);top:0;height:100%;border-left:2px solid white;filter:drop-shadow(0 0 4px #222)}
+#rule:after{content:'↔';position:absolute;top:50%;transform:translate(-50%,-50%);color:#16232b;background:white;font-size:23px;width:38px;text-align:center;border-radius:50%}
+input{position:absolute;inset:0;width:100%;height:100%;cursor:ew-resize;opacity:0;margin:0}
+figure:focus-within{outline:2px solid #76dbca}
+p{margin:5px 0 12px;color:#b7c7d1}footer{font-size:14px}
+</style>
+<header><h1>旧版の比較記録</h1><a href="housing-pilot.html">現行の5棟を写真と比較</a><a href="../../index.html#housing">3Dで歩く ↗</a></header>
+<nav aria-label="撮影位置"></nav>
+<figure>
+<img id="current" alt="改修後"><img id="old" alt="改修前">
+<span>改修前</span><span>改修後</span><div id="rule"></div>
+<input type="range" aria-label="改修前の画像の表示割合" min="0" max="100" value="50">
+</figure>
+<p id="note" aria-live="polite"></p>
+<footer>中央の境界を左右にドラッグして比較できます。画像は同一条件で描画したモデルです。
+<a href="../HOUSING_LEGACY.md">推定範囲と検証記録</a></footer>
+<script>
+const views=[
+ ['cross','角の家','風除室とバルコニーの張り出し、玄関前の段床、木柵と架線を見比べられます。'],
+ ['north','北側の通り','屋根や路肩に注目してください。現地の生活道路に合わせ、中央線を引いていません。'],
+ ['street','南北の通り','カーポート、外壁と室外機、敷地に落ちる電線の影を確認できます。'],
+ ['west','西側の通り','生垣と塀により、目線の高さで隣家の見え方が変わります。'],
+ ['plan','街区全景','敷地内の駐車舗装、砂利、玄関通路を追加しています。対象外の建物は空地に見えます。']
+]
+const el=s=>document.querySelector(s)
+for(const [key,title,description] of views){
+ const b=document.createElement('button')
+ b.textContent=title
+ el('nav').append(b)
+ b.onclick=()=>{
+    for(const item of el('nav').children)item.setAttribute('aria-pressed',item===b)
+    el('#old').src='before-'+key+'.jpg'
+    el('#current').src='after-'+key+'.jpg'
+    el('#note').textContent=description
+ }
+}
+el('input').oninput=e=>el('figure').style.setProperty('--cut',e.target.value+'%')
+el('button').click()
+</script>
+</html>

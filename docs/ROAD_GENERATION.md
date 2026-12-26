@@ -105,3 +105,8 @@ node scripts/validate/junction-browser.cjs
 |歩道と縁石の隅切り|[修正前](road-regression/cross-before.jpg)|[修正後](road-regression/cross-after.jpg)|
 |ひまわり通の枝道|[修正前](road-regression/branch-before.jpg)|[修正後](road-regression/branch-after.jpg)|
 |運転者視点|[修正前](road-regression/driver-before.jpg)|[修正後](road-regression/driver-after.jpg)|
+
+
+## 街区地面と道路の接続
+
+道路の最終形状から [共通の地面補間と接地](HOUSING_PIPELINE.md#街区の地面) を実行する。歩道の敷地側上端に地表境界を合わせ、内部を既知点と周囲の高さから補間する。地面のために縁石や横断勾配を変更しない。街区内の舗装は地表を切り分け、住宅・柱脚・植栽と歩行判定を再計算する。

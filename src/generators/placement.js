@@ -83,7 +83,9 @@ export function planFacilities(area,ground) {
       const radius=(item.modelId==='steel'?.137:.183)*(item.scale||1)+.018
       const yaw=((item.rotation??0)-6.3)*Math.PI/180
       const toward=[Math.cos(yaw),Math.sin(yaw)]
-      const point=placePole(p,radius,ground,{toward,locked})
+      const verge=item.verge && !locked && !intersectsDisk(ground.road,x,z,radius)
+        && !intersectsDisk(ground.paint,x,z,radius) && !intersectsDisk(ground.walk,x,z,radius)
+      const point=verge?p:placePole(p,radius,ground,{toward,locked})
       if(!point){
         issue(hasRoad?'pole-on-road':'pole-outside-walk')
         if(!locked) continue

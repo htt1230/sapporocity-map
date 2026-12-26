@@ -8,6 +8,15 @@
   "alignment": {"file":"vector.json","rebuild":"extract_vector.py","coordinates":"local X,Z metres","source":"国土地理院 地理院地図Vector（試験公開）を加工して作成"},
   "sites": [
     {
+      "id": "takuhoku-7-2-housing",
+      "name": "札幌市北区拓北7条2丁目 住宅街",
+      "coordinates": [
+        43.1573469,
+        141.3792075
+      ],
+      "file": "sapporo/kita-ku/takuhoku/takuhoku-7-2-housing.json"
+    },
+    {
       "id": "takuhoku-6-7",
       "name": "拓北6条2・3丁目／7条2・3丁目交差点",
       "coordinates": [

@@ -263,8 +263,6 @@ export async function materials(data, manager, beforeProcedural = () => {}) {
  if(mask<.79)discard;
  float loss=smoothstep(0.07,0.21,abs(worldXZ.y));
  if(abs(worldXZ.x)>11.1 && loss<1.0){
- float fade=texture2D(map,vMapUv*0.67).r;
- if(fade<.68)discard;
  diffuseColor.rgb*=.52+.32*loss;
  }`
     mat.customProgramCacheKey = () => (mat === road ? 'roadPatch' : 'paintPatch')
