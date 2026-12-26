@@ -142,6 +142,16 @@ export async function buildFacilities(items, ground, mats = {}, settings) {
   group.userData.unavailableModels = []
   const sampleHeight = surfaceSampler(ground)
   const poles = new Map()
+  const lighting={lights:[],diffuser:new T.MeshStandardMaterial({
+    color:0xf5edd9,emissive:0xfff4de,emissiveIntensity:settings?0:2,roughness:.38,
+  })}
+  group.userData.updateStreetLights=(altitude,{operation,luminosity})=>{
+    const night=1-T.MathUtils.smoothstep(altitude,-.065,.012)
+    const strength=luminosity*(operation===0?night:Number(operation===1))
+    lighting.diffuser.emissiveIntensity=4*strength
+    for(const light of lighting.lights) light.intensity=55*strength
+  }
+  group.userData.disposeStreetLights=()=>lighting.diffuser.dispose()
   const lamps = facilitySignals(mats, !settings)
   for (const item of items) {
     if (item.kind === 'wire' || !Number.isFinite(item.lon) || !Number.isFinite(item.lat)) continue
@@ -162,11 +172,11 @@ export async function buildFacilities(items, ground, mats = {}, settings) {
     const placement = new T.Group()
     placement.name = item.id ?? model.id
     placement.userData.kind = item.kind
-    placement.position.set(x, (item.legacyDatum ?? sample?.point.y ?? 0) + (surfaceKinds.has(item.kind) ? height : 0), z)
+    placement.position.set(x, (item.legacyDatum ?? item.groundY ?? sample?.point.y ?? 0) + (surfaceKinds.has(item.kind) ? height : 0), z)
     placement.rotation.y = yaw
     placement.updateMatrix()
     if (item.kind === 'pole') {
-      const contacts = utilityPole(placement, item, model.id, height, scale, sampleHeight, mats)
+      const contacts = utilityPole(placement, item, model.id, height, scale, sampleHeight, mats,settings?lighting:null)
       for (const points of Object.values(contacts)) {
         for (const point of points) point.applyMatrix4(placement.matrix)
       }

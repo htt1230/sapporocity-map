@@ -24,7 +24,7 @@
  "points":[[3,1,15.45],[3,-1,14.74],[1,-1,14.96],[2,-1,14.66]]},
  "street":{"operation":0,"luminosity":1},
  "sign":{"retro":18,"gloss":1,"surfaceRoughness":0.32},
- "display":{"normals":true,"normal":1,"roughness":1,"reflection":0.18,"wetReflection":0.25,"wetRoughness":0.82,"headBobAmount":1,"scale":1,"ao":true,"shadow":true,"grid":false,"wire":false},
+ "display":{"buildings":false,"normals":true,"normal":1,"roughness":1,"reflection":0.18,"wetReflection":0.25,"wetRoughness":0.82,"headBobAmount":1,"scale":1,"ao":true,"shadow":true,"grid":false,"wire":false},
  "clock":{"date":"2026-09-09","time":"14:30","rate":60,"live":false,"paused":true},
  "weather":{"preset":1,"coverage":0.32,"density":0.75,"base":1100,"depth":430,"speed":1,"wind":245,"velocity":4,"kind":0,"simple":false},
  "signals":{"green":27,"blink":5,"amber":3,"clear":2,"mode":0,"buttons":false,"pedLayouts":["split","paired","paired","paired"]},

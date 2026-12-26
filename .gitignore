@@ -1,4 +1,4 @@
 __pycache__/
 *.pyc
 .pytest_cache/
-/scraping/gsi_kitaku_dataset_*/
+scraping/

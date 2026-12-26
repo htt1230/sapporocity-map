@@ -1,3 +1,6 @@
+import { activeDistrictPath } from './district-release.js'
+import { loadWalkEdits, applyWalkEdits } from './walk-edits.js'
+import { boundaries } from './generators/fgd.js'
 import { registerEquipment, surveyedUtilities, district } from './network.js'
 import {geo,local,bearing,distance} from './geo.js'
 import {clipRoads} from './generators/roads.js'
@@ -5,7 +8,6 @@ import {alignment} from '../alignment.js'
 import {legacySignals} from './legacy-signals.js'
 
 export const areaId=district.id, key='roadmodule:district:'+areaId+':1'
-const path=district.path
 export const labels={signal:'車両信号',pedestrian:'歩行者信号',sign:'道路標識',pole:'電柱',wire:'電線',cover:'マンホール',drain:'グレーチング',grass:'草'}
 export const statuses=['未設定','推定配置','データ取得済み','確認済み']
 export const empty=()=>({areaId,version:1,roads:{},items:{},removed:[]})
@@ -21,16 +23,20 @@ export function make(kind,id,fields){
     ...fields}
 }
 export async function load(existing) {
+  const path=await activeDistrictPath(district.path)
   async function get(url) {
     const r=await fetch(url,{signal:AbortSignal.timeout(30000)})
     if(!r.ok) throw Error(url.pathname+' HTTP '+r.status)
     return r.json()
   }
-  const [base,traffic,junction,vectors]=await Promise.all([
+  const [base,traffic,junction,vectors,fgd]=await Promise.all([
     get(new URL('roads.json',path)),get(new URL('traffic.json',path)),
     existing ?? get(new URL('../junction.json',import.meta.url)),
-    existing?.vectors ?? get(new URL('../survey/vector.json',import.meta.url))
+    existing?.vectors ?? get(new URL('../survey/vector.json',import.meta.url)),
+    district.fgd ? get(new URL('fgd.json',path)) : null,
   ])
+  if(fgd && !base.fgdBuildings) fgd.buildings=[]
+  base.fgd=fgd && applyWalkEdits(fgd,loadWalkEdits(base.code))
   return {base,traffic,signalSettings:junction.signals,junction:{...junction,vectors}}
 }
 export function junctions(roads){
@@ -74,8 +80,9 @@ function inheritedSignals(nodes, settings) {
 }
 
 export function buildArea({base,traffic,signalSettings,junction},patch){
-  const source={...base,boundary:patch.boundary??base.boundary,
-    roads:base.roads.map(r=>({...r,...patch.roads[r.id]}))}
+  const fgd=patch.boundary ? null : base.fgd
+  const source={...base,fgd,boundary:patch.boundary??base.boundary,
+    roads:base.roads.map(r=>({...r,...patch.roads[r.id],manualGeometry:!!patch.roads[r.id]}))}
   const moved=new Map()
   for(const original of base.roads){
     const pts=patch.roads[original.id]?.points
@@ -196,7 +203,7 @@ export function buildArea({base,traffic,signalSettings,junction},patch){
     if(!adjusted.lon&&(inLane(p)||near(p,'pole')||near(p,'signal')))continue
     add('sign',sign.id,{...sign,...adjusted,height:sign.height||2.6,updatedAt:sign.updatedAt??'2026-12-21T00:00:00+09:00'})
   }
-  registerEquipment(roads, generated, junction)
+  registerEquipment(roads, generated, source.fgd && junction ? {...junction,boundaries:boundaries(source.fgd)} : junction)
   // Older district profiles used the inbound GSI edge as the lamp ID.
   // Keep both their edits and deletions, without drawing a second lamp.
   const aliases = new Map()
@@ -214,7 +221,7 @@ export function buildArea({base,traffic,signalSettings,junction},patch){
   for(const [id,o] of Object.entries(patch.items)){
     const {legacyUnchanged,useLegacyArm,useLegacyPost,legacyDatum,...item}=o
     const target=aliases.get(id)??id
-    if(target===id || !patch.items[target])byId.set(target,{...item,id:target})
+    if(target===id || !patch.items[target])byId.set(target,{...item,id:target,positionLocked:true})
   }
   for(const id of patch.removed)byId.delete(aliases.get(id)??id)
 

@@ -1,3 +1,4 @@
+import { fitVerge, trace } from './src/generators/fgd.js'
 import { approach, profile, ease, stripes as dashIntervals } from './alignment.js'
 import * as T from './three.module.min.js'
 import { clamp, mix } from './surface.js'
@@ -35,11 +36,17 @@ export function northAlignment(data) {
   function center(d) {
     return mix(axis.point(station(d))[0],target,ease((d-end+65)/65))
   }
-  function section(d) {
+  function originalSection(d) {
     const x = center(d)
     const [left,right,west,east]=widths(station(d))
     return [x-left,x+right,x-left-west,x+right+east]
   }
+  const fitted=fitVerge(d=>{
+    const x=center(d)
+    return {frame:{p:[x,-d],tangent:[0,-1],offset:u=>[x+u,-d]},
+      points:originalSection(d).map(u=>[u,-d])}
+  },arm.end,end,data.boundaries)
+  const section=d=>fitted(d).points.map(p=>p[0])
   return { center, section, end, axis }
 }
 
@@ -48,22 +55,67 @@ export function addNorthExtension(group, data, mats, Layer, sidewalk, wall) {
   const arm = data.arms[0]
   const k = data.curb
   const project = (p) => projectNorth(corridor, p)
-  const { center, section, end } = northAlignment(data)
-  const branches = corridor.branches.map(([side, south, north, cutSouth, cutNorth]) => {
+  const { center, section:original, end } = northAlignment(data)
+  // Retain the surveyed crown and approach outside the branch connections.
+  // Both the main road rows and the side-street return use the same seam.
+  const seams=[]
+  function section(d){
+    const row=original(d)
+    for(const side of [0,1]){
+      const bank=seams.filter(s=>s.side===side)
+      if(!bank.length||d<=arm.end||d>bank.at(-1).to+24) continue
+      const {from,to,fromPath:a,toPath:b}=bank.find(s=>s.to>=d)??bank.at(-1)
+      if(d>=from&&d<=to){
+        // Put the internal triangulation seam inside the carriageway.
+        // The outer contour still consists solely of the two measured returns.
+        const t=(d-from)/(to-from)
+        row[side]=mix(a.inner(0)[0],b.inner(0)[0],t)+(side?-1:1)*k.width*4*t*(1-t)
+        row[side+2]=mix(a.outer(0)[0],b.outer(0)[0],(d-from)/(to-from))
+        continue
+      }
+      const hit=data.boundaries({p:[center(d),-d],tangent:[0,-1]},side?1:-1,Math.abs(row[side+2]-center(d)))
+      if(!hit||hit.inner===hit.outer) continue
+      const w=1-T.MathUtils.smoothstep(d-bank.at(-1).to,12,24)
+      row[side]=mix(row[side],center(d)+(side?1:-1)*hit.inner.d,w)
+      row[side+2]=mix(row[side+2],center(d)+(side?1:-1)*hit.outer.d,w)
+    }
+    return row
+  }
+  const branches = corridor.branches.map(([side, south, north, cutSouth, cutNorth],index) => {
     const station = (y) => {
       const distance = (corridor.originPixel[1] - y) * corridor.metresPerPixel
       const angle = T.MathUtils.degToRad(corridor.bearing)
       return (distance + section(distance)[side] * Math.sin(angle)) / Math.cos(angle)
     }
-    return { side, from: station(south), to: station(north), cutSouth: project(cutSouth), cutNorth: project(cutNorth) }
+    const branch={side,from:station(south),to:station(north),cutSouth:project(cutSouth),cutNorth:project(cutNorth)}
+    const cut=data.connections?.branches.get(index)
+    if(cut?.surveyed){
+      const sides=side?cut.surveyed:cut.surveyed.slice().reverse()
+      for(const [i,key] of ['from','to'].entries()){
+        const end=sides[i]
+        branch[i?'cutNorth':'cutSouth']=end.inner
+        const direction=i?1:-1
+        for(let j=0;j<=12;j++){
+          const d=branch[key]+direction*j
+          const h=data.boundaries({p:[center(d),-d],tangent:[0,-1]},side?1:-1,Math.abs(section(d)[side+2]-center(d)))
+          const inner=trace(h?.inner,end.hit.inner),outer=trace(h?.outer,end.hit.outer)
+          if(!inner||!outer||Math.abs(inner(.02)[0]-inner(0)[0])>.01) continue
+          branch[key]=d
+          branch[key+'Path']={inner,outer}
+          break
+        }
+      }
+    }
+    return branch
   })
+  for(const b of branches) if(b.fromPath&&b.toPath) seams.push(b)
   const makeLayers = () => Object.fromEntries(
-    ['road', 'walk', 'concrete', 'slab', 'line', 'joint'].map((name) => [name, new Layer()]),
+    ['road', 'walk', 'concrete', 'slab', 'line', 'center-line', 'joint'].map((name) => [name, new Layer()]),
   )
   function flush(layers) {
     for (const [name, layer] of Object.entries(layers)) {
       if (!layer.positions.length) continue
-      const mesh = layer.mesh(name, mats[name])
+      const mesh = layer.mesh(name, mats[name==='center-line'?'line':name])
       mesh.name = 'north-' + name
       group.add(mesh)
     }
@@ -81,10 +133,14 @@ export function addNorthExtension(group, data, mats, Layer, sidewalk, wall) {
   const samples = [arm.end, end, end - 9, ...branches.flatMap(({ from, to }) => [from, to])]
   for (let d = arm.end + 2; d < end; d += 2) samples.push(d)
   const stations = [...new Set(samples)].sort((a, b) => a - b)
+  const roadCenter=d=>{
+    const [left,right]=original(d)
+    return (left+right)/2
+  }
   const chainage = [0]
   for (let i = 1; i < stations.length; i++) {
     const a = stations[i-1], b = stations[i]
-    chainage.push(chainage.at(-1) + Math.hypot(b - a, center(b) - center(a)))
+    chainage.push(chainage.at(-1) + Math.hypot(b - a, roadCenter(b) - roadCenter(a)))
   }
   const { dash, gap, firstSolid, lastSolid } = corridor.marking
   const limit = chainage.at(-1) - 5.6
@@ -104,11 +160,11 @@ export function addNorthExtension(group, data, mats, Layer, sidewalk, wall) {
       }
       // Clip a single continuous marking schedule to each pavement segment.
       // Follow both faces of the crown, including the transition to the old line.
-      const offset = (d) => (arm.center - center(arm.end)) * (1 - T.MathUtils.smoothstep(d, arm.end, 45))
+      const offset = (d) => (arm.center - roadCenter(arm.end)) * (1 - T.MathUtils.smoothstep(d, arm.end, 45))
       const paintPoint = (s, lateral) => {
         const t = (s - chainage[j]) / (chainage[j+1] - chainage[j])
         const d = mix(from, to, t)
-        const x = mix(center(from) + offset(from), center(to) + offset(to), t) + lateral
+        const x = mix(roadCenter(from) + offset(from), roadCenter(to) + offset(to), t) + lateral
         const crown = mix(a[5][1], b[5][1], t)
         const slope = data.slope * clamp((end - d) / 9)
         return [x, crown - Math.abs(x - mix(a[5][0], b[5][0], t)) * slope + 0.001, -d]
@@ -118,7 +174,7 @@ export function addNorthExtension(group, data, mats, Layer, sidewalk, wall) {
         if (hi <= lo) continue
         for (const edge of [-1, 1]) {
           const w = edge * data.markings.centerWidth / 2
-          layers.line.quad(paintPoint(lo, 0), paintPoint(lo, w), paintPoint(hi, w), paintPoint(hi, 0))
+          layers['center-line'].quad(paintPoint(lo, 0), paintPoint(lo, w), paintPoint(hi, w), paintPoint(hi, 0))
         }
       }
     }
@@ -153,7 +209,7 @@ export function addNorthExtension(group, data, mats, Layer, sidewalk, wall) {
             }
           }
           return { inner: [row[side],-d], outer: [row[side+2],-d], amount, low }
-        }, layers, k, side, null, [], a, { simple: true, endCap: false, endRamp: true })
+        }, layers, k, side, null, [], a, { simple: true, endCap: false, endRamp: true, tangent:()=>[0,-1] })
       }
       flush(layers)
       start = opening?.to ?? end
@@ -176,6 +232,15 @@ export function addNorthExtension(group, data, mats, Layer, sidewalk, wall) {
     const layers = makeLayers()
     const mouth = stations.filter(d => d >= from && d <= to).map(d => [section(d)[side],-d])
     function corner(a, b, sign) {
+      const path=branches[index][sign>0?'fromPath':'toPath']
+      if(path){
+        const {inner,outer}=path,outline=[]
+        const axis=data.connections.branches.get(index).axis
+        const tangent=t=>t===0?[0,sign]:t===1?axis.frame(axis.length).tangent.map(x=>-x):null
+        sidewalk(t=>({inner:inner(clamp(t)),outer:outer(clamp(t)),amount:1,low:k.low}),
+          layers,k,side,null,[],0,{simple:true,spacing:.14,outline,endCap:false,tangent,knots:[...inner.knots,...outer.knots]})
+        return outline.slice(1)
+      }
       const back = section(-a[1])[side+2]
       const tip = [mix(a[0], b[0], 0.48), b[1]]
       const outline = []
@@ -199,7 +264,7 @@ export function addNorthExtension(group, data, mats, Layer, sidewalk, wall) {
     }
     let prev = mouth.at(-1)
     for (const p of [...outer,mouth[0]]) {
-      if (!(prev === cutNorth && p === cutSouth && data.connections?.branches.has(index)))
+      if (!(prev === north.at(-1) && p === south[0] && data.connections?.branches.has(index)))
         wall(layers.slab, [prev[0],0,prev[1]], [p[0],0,p[1]])
       prev = p
     }

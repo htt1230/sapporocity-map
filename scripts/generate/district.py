@@ -18,8 +18,10 @@ GSI = 'https://cyberjapandata.gsi.go.jp/xyz/experimental_bvmap/16/{}/{}.pbf'
 CENSUS = 'https://geoshape.ex.nii.ac.jp/ka/topojson/2020/{}/r2ka{}.topojson'
 
 
-def fetch(path, url):
+def fetch(path, url, offline=False):
     if not path.exists():
+        if offline:
+            raise FileNotFoundError(f"Required tile or boundary missing from cache: {path}")
         response = requests.get(url, timeout=30)
         response.raise_for_status()
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -55,7 +57,7 @@ class Projection:
         return [round(x*360/65536-180, 9), round(math.degrees(math.atan(math.sinh(math.pi*(1-y/32768)))), 9)]
 
 
-def load(cache, ring):
+def load(cache, ring, offline=False):
     projection = Projection(ring[0])
     zone = Polygon([projection.local(*tile(*p)) for p in ring])
     if not zone.is_valid:
@@ -81,7 +83,7 @@ def load(cache, ring):
             if area.is_empty:
                 continue
             tiles.append([16, i, j])
-            raw = fetch(cache/f'{i}-{j}.pbf', GSI.format(i,j))
+            raw = fetch(cache/f'{i}-{j}.pbf', GSI.format(i,j), offline)
             layer = mapbox_vector_tile.decode(raw, default_options={'y_coord_down':True})['road']
             n = layer['extent']
             for f in layer['features']:
@@ -231,13 +233,12 @@ def main():
     parser.add_argument('--cache',type=Path,default=Path(tempfile.gettempdir())/'aokan-district')
     parser.add_argument('--output',type=Path)
     parser.add_argument('--boundary',type=Path,help='Optional editor JSON or GeoJSON polygon override')
+    parser.add_argument('--offline', action='store_true')
     args = parser.parse_args()
     code = args.code
     if not code.isdigit() or len(code)!=11:
         parser.error('Invalid census key')
     url = CENSUS.format(code[:2],code[:5])
-    raw = fetch(args.cache/f'r2ka{code[:5]}.topojson',url)
-    ring = boundary(json.loads(raw),code)
     if args.boundary:
         patch = json.loads(args.boundary.read_text(encoding='utf-8-sig'))
         if patch.get('type') == 'FeatureCollection':
@@ -252,7 +253,10 @@ def main():
             ring = patch['boundary']
         if ring[0] == ring[-1]:
             ring = ring[:-1]
-    projection,zone,tiles,lines,edges = load(args.cache, ring)
+    else:
+        raw = fetch(args.cache/f'r2ka{code[:5]}.topojson',url,args.offline)
+        ring = boundary(json.loads(raw),code)
+    projection,zone,tiles,lines,edges = load(args.cache, ring,args.offline)
     survey = None
     config = Path(__file__).with_name(f'{code}.json')
     if config.exists():

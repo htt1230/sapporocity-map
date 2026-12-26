@@ -17,7 +17,7 @@ const circuits = {
   communications: { offsets: [0], drop: 2.35, radius: 0.019, sag: 0.026 },
 }
 
-export function utilityPole(group, item, kind, height, scale, groundHeight, mats) {
+export function utilityPole(group, item, kind, height, scale, groundHeight, mats, lighting) {
   const concrete = mats.concrete ? shared('pole/concrete/' + mats.concrete.uuid, () => {
     const material = mats.concrete.clone()
     material.vertexColors = false
@@ -67,12 +67,22 @@ export function utilityPole(group, item, kind, height, scale, groundHeight, mats
     rod(group, metal(0xf1be16), [2.7 * scale, y, 0], [2.35 * scale, y + height * 0.1, 0], 0.024)
   }
   if (item.lamp && height > 2) {
+    const lamp=new T.Group()
+    lamp.rotation.y=item.lampYaw??0
+    group.add(lamp)
     const y = height * 0.76
     const reach = 1.38 * scale
-    rod(group, galvanized, [0, y, 0], [0, y + 0.18, reach * 0.60], 0.033)
-    rod(group, galvanized, [0, y + 0.18, reach * 0.60], [0, y + 0.41, reach], 0.028)
-    box(group, galvanized, 0, y + 0.39, reach + 0.08, 0.23, 0.07, 0.37)
-    box(group, metal(0xf5edd9), 0, y + 0.35, reach + 0.13, 0.17, 0.018, 0.24)
+    rod(lamp, galvanized, [0, y, 0], [0, y + 0.18, reach * 0.60], 0.033)
+    rod(lamp, galvanized, [0, y + 0.18, reach * 0.60], [0, y + 0.41, reach], 0.028)
+    box(lamp, galvanized, 0, y + 0.39, reach + 0.08, 0.23, 0.07, 0.37)
+    box(lamp, lighting?.diffuser ?? metal(0xf5edd9), 0, y + 0.35, reach + 0.13, 0.17, 0.018, 0.24)
+    if(lighting){
+      const light=new T.SpotLight(0xfff4de,0,22,1.05,.78,2)
+      light.position.set(0,y+.32,reach+.13)
+      light.target.position.set(0,0,reach+3)
+      lamp.add(light,light.target)
+      lighting.lights.push(light)
+    }
   }
   return contacts
 }
@@ -164,20 +174,21 @@ export function surfaceFixture(group, model, mats) {
       }
     }
   } else {
-    for (const x of [-0.219, 0.219]) box(group, galvanized, x, 0.002, 0, 0.022, 0.015, 0.31)
-    for (const z of [-0.144, 0.144]) box(group, galvanized, 0, 0.002, z, 0.42, 0.015, 0.022)
+    const grate = mats.iron ?? metal(0x966f54, 0.79, 0.28)
+    for (const x of [-0.219, 0.219]) box(group, grate, x, 0.002, 0, 0.022, 0.015, 0.31)
+    for (const z of [-0.144, 0.144]) box(group, grate, 0, 0.002, z, 0.42, 0.015, 0.022)
     const slots = model === 'slotted-grate'
     const fine = model === 'fine-grate'
     if (slots) {
       for (let row = -4; row <= 4; row++)
-        box(group, galvanized, 0, 0.004, row * 0.031, 0.42, 0.011, 0.019)
+        box(group, grate, 0, 0.004, row * 0.031, 0.42, 0.011, 0.019)
     } else {
       const count = fine ? 16 : 7
       const pitch = fine ? 0.012 : 0.026
       for (let i = -count; i <= count; i++)
-        box(group, galvanized, i * pitch, 0.004, 0, fine ? 0.006 : 0.009, 0.011, 0.27)
+        box(group, grate, i * pitch, 0.004, 0, fine ? 0.006 : 0.009, 0.011, 0.27)
     }
-    if (!slots) for (const z of [-0.069, 0, 0.069]) box(group, galvanized, 0, 0.004, z, 0.42, 0.011, 0.007)
+    if (!slots) for (const z of [-0.069, 0, 0.069]) box(group, grate, 0, 0.004, z, 0.42, 0.011, 0.007)
     box(group, dark, 0, -0.002, 0, 0.426, 0.006, 0.280)
   }
 }

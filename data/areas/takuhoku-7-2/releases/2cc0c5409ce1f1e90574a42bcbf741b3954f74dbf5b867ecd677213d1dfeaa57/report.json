@@ -1,0 +1,217 @@
+{
+  "area": "takuhoku-7-2",
+  "generated": {
+    "roads": 46,
+    "sidewalks": 30,
+    "buildings": 230,
+    "facilities": 135
+  },
+  "checksPassed": 3,
+  "errors": 0,
+  "warnings": 16,
+  "byType": {
+    "error": {},
+    "warning": {
+      "grass-on-road": 12,
+      "sign-on-road": 1,
+      "walk-missing": 2,
+      "building-over-pavement": 1
+    }
+  },
+  "issues": [
+    {
+      "severity": "warning",
+      "type": "grass-on-road",
+      "details": {
+        "code": "grass-on-road",
+        "id": "grass:gsi-141376593-43157201-141377781-43157095:0",
+        "roadId": "gsi-141376593-43157201-141377781-43157095",
+        "x": -298.81915386790297,
+        "z": 0.9238698021270721
+      },
+      "id": "warning-001"
+    },
+    {
+      "severity": "warning",
+      "type": "grass-on-road",
+      "details": {
+        "code": "grass-on-road",
+        "id": "grass:gsi-141376593-43157201-141377781-43157095:1",
+        "roadId": "gsi-141376593-43157201-141377781-43157095",
+        "x": -266.82121195096147,
+        "z": 1.286792848096944
+      },
+      "id": "warning-002"
+    },
+    {
+      "severity": "warning",
+      "type": "grass-on-road",
+      "details": {
+        "code": "grass-on-road",
+        "id": "grass:gsi-141376593-43157201-141377781-43157095:2",
+        "roadId": "gsi-141376593-43157201-141377781-43157095",
+        "x": -234.82327003419815,
+        "z": 1.6497158924535142
+      },
+      "id": "warning-003"
+    },
+    {
+      "severity": "warning",
+      "type": "grass-on-road",
+      "details": {
+        "code": "grass-on-road",
+        "id": "grass:gsi-141377781-43157095-141378964-43157003:0",
+        "roadId": "gsi-141377781-43157095-141378964-43157003",
+        "x": -201.52946599671267,
+        "z": 1.7848353661927838
+      },
+      "id": "warning-004"
+    },
+    {
+      "severity": "warning",
+      "type": "grass-on-road",
+      "details": {
+        "code": "grass-on-road",
+        "id": "grass:gsi-141377781-43157095-141378964-43157003:1",
+        "roadId": "gsi-141377781-43157095-141378964-43157003",
+        "x": -169.52969457849477,
+        "z": 1.6638832336311147
+      },
+      "id": "warning-005"
+    },
+    {
+      "severity": "warning",
+      "type": "grass-on-road",
+      "details": {
+        "code": "grass-on-road",
+        "id": "grass:gsi-141377781-43157095-141378964-43157003:2",
+        "roadId": "gsi-141377781-43157095-141378964-43157003",
+        "x": -137.5299231667301,
+        "z": 1.5429311017818925
+      },
+      "id": "warning-006"
+    },
+    {
+      "severity": "warning",
+      "type": "grass-on-road",
+      "details": {
+        "code": "grass-on-road",
+        "id": "base:pole:gsi-141376593-43157201-141377781-43157095:0",
+        "roadId": "gsi-141376593-43157201-141377781-43157095",
+        "x": -298.6618757904078,
+        "z": 1.21385436637636
+      },
+      "id": "warning-007"
+    },
+    {
+      "severity": "warning",
+      "type": "grass-on-road",
+      "details": {
+        "code": "grass-on-road",
+        "id": "base:pole:gsi-141376593-43157201-141377781-43157095:1",
+        "roadId": "gsi-141376593-43157201-141377781-43157095",
+        "x": -266.66393387669297,
+        "z": 1.5767774127024623
+      },
+      "id": "warning-008"
+    },
+    {
+      "severity": "warning",
+      "type": "grass-on-road",
+      "details": {
+        "code": "grass-on-road",
+        "id": "base:pole:gsi-141376593-43157201-141377781-43157095:2",
+        "roadId": "gsi-141376593-43157201-141377781-43157095",
+        "x": -234.6659919532983,
+        "z": 1.939700457959887
+      },
+      "id": "warning-009"
+    },
+    {
+      "severity": "warning",
+      "type": "grass-on-road",
+      "details": {
+        "code": "grass-on-road",
+        "id": "base:pole:gsi-141377781-43157095-141378964-43157003:0",
+        "roadId": "gsi-141377781-43157095-141378964-43157003",
+        "x": -201.36855885471698,
+        "z": 2.074833654069902
+      },
+      "id": "warning-010"
+    },
+    {
+      "severity": "warning",
+      "type": "grass-on-road",
+      "details": {
+        "code": "grass-on-road",
+        "id": "base:pole:gsi-141377781-43157095-141378964-43157003:1",
+        "roadId": "gsi-141377781-43157095-141378964-43157003",
+        "x": -169.3687874366772,
+        "z": 1.9538815198949315
+      },
+      "id": "warning-011"
+    },
+    {
+      "severity": "warning",
+      "type": "grass-on-road",
+      "details": {
+        "code": "grass-on-road",
+        "id": "base:pole:gsi-141377781-43157095-141378964-43157003:2",
+        "roadId": "gsi-141377781-43157095-141378964-43157003",
+        "x": -137.36901602813913,
+        "z": 1.8329293884019275
+      },
+      "id": "warning-012"
+    },
+    {
+      "severity": "warning",
+      "type": "sign-on-road",
+      "details": {
+        "code": "sign-on-road",
+        "id": "jartic-1-105-112-00000000000027223-0-gsi-141376593-43157201-141377781-43157095-repeat--1-0",
+        "roadId": "gsi-141376593-43157201-141377781-43157095",
+        "x": -233.24907718365378,
+        "z": 2.0075923742371202
+      },
+      "id": "warning-013"
+    },
+    {
+      "severity": "warning",
+      "type": "walk-missing",
+      "details": {
+        "code": "walk-missing",
+        "x": -16.7591,
+        "z": 4.219,
+        "roadId": "gsi-141378964-43157003-141380439-43156857",
+        "id": "walk-6",
+        "area": 4.157
+      },
+      "id": "warning-014"
+    },
+    {
+      "severity": "warning",
+      "type": "walk-missing",
+      "details": {
+        "code": "walk-missing",
+        "x": -4.7228,
+        "z": -15.73,
+        "roadId": "gsi-141380439-43156857-141380500-43157239",
+        "id": "walk-25",
+        "area": 1.0901
+      },
+      "id": "warning-015"
+    },
+    {
+      "severity": "warning",
+      "type": "building-over-pavement",
+      "details": {
+        "code": "building-over-pavement",
+        "x": -13.3841,
+        "z": -146.3957,
+        "roadId": "gsi-141380101-43158092-141380613-43158042",
+        "id": "building-11"
+      },
+      "id": "warning-016"
+    }
+  ]
+}

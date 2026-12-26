@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GeoJSON / Vector Viewer</title>
+  <title>Road & Sidewalk Boundary Viewer / Editor</title>
   <style>
     :root {
       --bg-main: #f8f9fa;
@@ -29,7 +29,6 @@
       background: var(--bg-main);
     }
 
-    /* Sidebar */
     .sidebar {
       width: 360px;
       flex-shrink: 0;
@@ -48,11 +47,7 @@
       align-items: center;
       justify-content: space-between;
     }
-    .sidebar-header h1 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin: 0;
-    }
+    .sidebar-header h1 { font-size: 1.05rem; font-weight: 700; margin: 0; }
 
     .sidebar-content {
       flex: 1;
@@ -63,19 +58,14 @@
       gap: 16px;
     }
 
-    .section-title {
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin: 0 0 8px 0;
-      color: var(--text-main);
-    }
+    .section-title { font-size: 0.85rem; font-weight: 700; margin: 0 0 8px 0; }
 
     .dropzone {
       border: 2px dashed var(--border);
       border-radius: 8px;
-      padding: 18px 12px;
+      padding: 14px 12px;
       text-align: center;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
       background: var(--bg-main);
       cursor: pointer;
@@ -87,82 +77,72 @@
       color: var(--primary);
     }
 
-    .btn {
+    .mode-group { display: flex; flex-direction: column; gap: 6px; }
+    .mode-btn {
       width: 100%;
-      padding: 8px 12px;
+      padding: 8px 10px;
       border-radius: 6px;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mode-btn:hover { background: var(--primary-tint); }
+    .mode-btn.active {
+      background: var(--primary-active);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .btn-row { display: flex; gap: 8px; margin-top: 8px; }
+    .btn {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.83rem;
       font-weight: 600;
       cursor: pointer;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-main);
-      transition: background 0.15s ease;
     }
     .btn:hover { background: var(--bg-main); }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
     .btn-primary:hover { background: var(--primary-hover); }
 
     .layer-item {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 8px 10px;
+      padding: 6px 8px;
       border-radius: 6px;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: background 0.15s ease;
+      font-size: 0.83rem;
     }
     .layer-item:hover { background: var(--primary-tint); }
-    .layer-item label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      flex: 1;
-    }
-    .swatch {
-      width: 12px;
-      height: 12px;
-      border-radius: 3px;
-      display: inline-block;
-    }
+    .layer-item label { display: flex; align-items: center; gap: 8px; cursor: pointer; flex: 1; }
+    .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
 
+    .stats { font-size: 0.8rem; color: var(--text-muted); display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
     .info-box {
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 12px;
+      padding: 10px;
       background: var(--bg-main);
-      font-size: 0.8rem;
-      line-height: 1.5;
-      color: var(--text-main);
+      font-size: 0.78rem;
+      line-height: 1.45;
       white-space: pre-wrap;
       word-break: break-all;
-      max-height: 220px;
+      max-height: 180px;
       overflow-y: auto;
     }
 
-    .stats {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-    }
-
-    /* Main Viewer Area */
-    .main-area {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      height: 100vh;
-      overflow: hidden;
-    }
-
+    .main-area { flex: 1; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
     .topbar {
       height: 52px;
       flex-shrink: 0;
@@ -174,15 +154,8 @@
       justify-content: space-between;
       font-size: 0.85rem;
     }
-    .toolbar-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .topbar .btn {
-      width: auto;
-      padding: 6px 12px;
-    }
+    .toolbar-group { display: flex; align-items: center; gap: 8px; }
+    .topbar .btn { flex: none; padding: 6px 12px; }
 
     .canvas-wrap {
       flex: 1;
@@ -191,17 +164,14 @@
       overflow: hidden;
       cursor: grab;
     }
+    .canvas-wrap.drawing { cursor: crosshair; }
     .canvas-wrap:active { cursor: grabbing; }
-    canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
+    canvas { display: block; width: 100%; height: 100%; }
     .hint-overlay {
       position: absolute;
       bottom: 12px;
       right: 12px;
-      background: rgba(15, 23, 42, 0.75);
+      background: rgba(15, 23, 42, 0.8);
       color: #e2e8f0;
       padding: 6px 10px;
       border-radius: 6px;
@@ -213,37 +183,53 @@
 <body>
   <aside class="sidebar">
     <div class="sidebar-header">
-      <h1>Vector / GeoJSON Viewer</h1>
+      <h1>Boundary Viewer & Editor</h1>
     </div>
     <div class="sidebar-content">
       <div>
-        <div class="section-title">ファイル読み込み</div>
+        <div class="section-title">ファイル読み込み (GeoJSON / JSON)</div>
         <div id="dropzone" class="dropzone">
-          GeoJSON / for_ai_compact.json を<br>ここにドラッグ＆ドロップ<br>またはクリックして選択
+          kita_ward_merged.geojson や<br>boundaries.geojson をドロップ
         </div>
         <input id="fileInput" type="file" accept=".json,.geojson" hidden />
       </div>
 
       <div>
-        <div class="section-title">読み込み統計</div>
-        <div class="stats" id="stats">
-          <div>形式: 未読込</div>
-          <div>件数: 0</div>
-          <div>道路 (rdcl): 0</div>
-          <div>建物 (bldg): 0</div>
+        <div class="section-title">操作モード</div>
+        <div class="mode-group">
+          <button class="mode-btn active" data-mode="view">閲覧・選択モード</button>
+          <button class="mode-btn" data-mode="curb">
+            <span class="swatch" style="background:#22c55e;"></span> 歩道 - 車道の境界を描画
+          </button>
+          <button class="mode-btn" data-mode="lot_border">
+            <span class="swatch" style="background:#f472b6;"></span> 歩道 - 土地の境界を描画
+          </button>
+        </div>
+        <div class="btn-row">
+          <button id="finishLineBtn" class="btn">描画を確定</button>
+          <button id="undoPtBtn" class="btn">1点戻す</button>
+        </div>
+        <div class="btn-row">
+          <button id="exportBtn" class="btn btn-primary">境界をGeoJSON保存</button>
         </div>
       </div>
 
       <div>
         <div class="section-title">表示レイヤー</div>
         <div class="layer-item">
-          <label><input type="checkbox" id="toggleRdcl" checked /> <span class="swatch" style="background:#38bdf8;"></span> 道路 (rdcl)</label>
+          <label><input type="checkbox" id="toggleRdcl" checked /> <span class="swatch" style="background:#38bdf8;"></span> 道路中心線 (rdcl)</label>
+        </div>
+        <div class="layer-item">
+          <label><input type="checkbox" id="toggleCurb" checked /> <span class="swatch" style="background:#22c55e;"></span> 歩道 - 車道境界 (curb)</label>
+        </div>
+        <div class="layer-item">
+          <label><input type="checkbox" id="toggleLot" checked /> <span class="swatch" style="background:#f472b6;"></span> 歩道 - 土地境界 (lot_border)</label>
         </div>
         <div class="layer-item">
           <label><input type="checkbox" id="toggleBldg" checked /> <span class="swatch" style="background:#f59e0b;"></span> 建物 (bldg)</label>
         </div>
         <div class="layer-item">
-          <label><input type="checkbox" id="toggleOther" checked /> <span class="swatch" style="background:#a78bfa;"></span> その他</label>
+          <label><input type="checkbox" id="toggleOther" checked /> <span class="swatch" style="background:#a78bfa;"></span> その他 (railcl等)</label>
         </div>
         <div class="layer-item">
           <label><input type="checkbox" id="toggleGrid" checked /> <span class="swatch" style="background:#475569;"></span> グリッド</label>
@@ -251,8 +237,18 @@
       </div>
 
       <div>
-        <div class="section-title">選択した地物の情報</div>
-        <div id="infoBox" class="info-box">マップ上の道路・建物をクリックするとプロパティが表示されます。</div>
+        <div class="section-title">統計</div>
+        <div class="stats" id="stats">
+          <div>全体: 0</div>
+          <div>道路: 0</div>
+          <div>歩道-車道: 0</div>
+          <div>歩道-土地: 0</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-title">選択した地物</div>
+        <div id="infoBox" class="info-box">閲覧モードで地物をクリックすると詳細を表示します。</div>
       </div>
     </div>
   </aside>
@@ -260,7 +256,7 @@
   <main class="main-area">
     <div class="topbar">
       <div class="toolbar-group">
-        <span id="fileName" style="color: var(--text-muted);">ファイル未選択</span>
+        <span id="fileName" style="color: var(--text-muted);">未読込</span>
       </div>
       <div class="toolbar-group">
         <button id="fitBtn" class="btn">全体表示</button>
@@ -269,7 +265,7 @@
     </div>
     <div class="canvas-wrap" id="canvasWrap">
       <canvas id="mapCanvas"></canvas>
-      <div class="hint-overlay">ドラッグ: 移動 / ホイール: ズーム / クリック: 情報表示</div>
+      <div class="hint-overlay" id="hint">ドラッグ: 移動 / ホイール: ズーム / クリック: 選択</div>
     </div>
   </main>
 
@@ -282,17 +278,23 @@
     const infoBox = document.getElementById('infoBox');
     const fileNameEl = document.getElementById('fileName');
     const statsEl = document.getElementById('stats');
+    const hintEl = document.getElementById('hint');
 
     const toggleRdcl = document.getElementById('toggleRdcl');
+    const toggleCurb = document.getElementById('toggleCurb');
+    const toggleLot = document.getElementById('toggleLot');
     const toggleBldg = document.getElementById('toggleBldg');
     const toggleOther = document.getElementById('toggleOther');
     const toggleGrid = document.getElementById('toggleGrid');
 
     let features = [];
     let isLonLat = true;
-    let bounds = { minX: 0, maxX: 1, minY: 0, maxY: 1 };
+    let bounds = { minX: 141.35, maxX: 141.38, minY: 43.135, maxY: 43.155 };
     let view = { scale: 1, offsetX: 0, offsetY: 0 };
     let selectedFeature = null;
+
+    let mode = 'view'; // 'view' | 'curb' | 'lot_border'
+    let drawingPoints = []; // [x, y] in world coords
 
     let isDragging = false;
     let dragStart = { x: 0, y: 0 };
@@ -300,6 +302,8 @@
 
     const COLORS = {
       rdcl: '#38bdf8',
+      curb: '#22c55e',
+      lot_border: '#f472b6',
       bldg: '#f59e0b',
       other: '#a78bfa'
     };
@@ -315,7 +319,6 @@
     window.addEventListener('resize', resize);
 
     function normalizeData(raw) {
-      // GeoJSON FeatureCollection
       if (raw && raw.type === 'FeatureCollection' && Array.isArray(raw.features)) {
         isLonLat = true;
         return raw.features.map(f => ({
@@ -325,17 +328,18 @@
           props: f.properties || {}
         }));
       }
-      // for_ai_compact.json (Array)
       if (Array.isArray(raw)) {
         isLonLat = false;
         return raw.map(item => ({
           layer: item.layer || 'other',
-          geomType: item.type || '',
+          geomType: (item.type === 'LineString' || item.type === 'Polygon' || item.type === 'MultiLineString' || item.type === 'MultiPolygon' || item.type === 'Point')
+            ? item.type
+            : (item.layer === 'rdcl' || item.layer === 'curb' || item.layer === 'lot_border' ? 'LineString' : 'Polygon'),
           coords: item.coords || [],
           props: item
         }));
       }
-      throw new Error('未対応のJSON形式です。GeoJSONまたはfor_ai_compact.jsonを指定してください。');
+      throw new Error('未対応のJSON形式です。');
     }
 
     function walkCoords(coords, cb) {
@@ -357,11 +361,7 @@
           if (y > maxY) maxY = y;
         });
       }
-      if (!isFinite(minX)) {
-        bounds = { minX: 0, maxX: 1, minY: 0, maxY: 1 };
-      } else {
-        bounds = { minX, maxX, minY, maxY };
-      }
+      if (isFinite(minX)) bounds = { minX, maxX, minY, maxY };
     }
 
     function worldToScreen(x, y) {
@@ -369,6 +369,13 @@
       const sx = (x - bounds.minX) * cosFactor * view.scale + view.offsetX;
       const sy = -(y - bounds.maxY) * view.scale + view.offsetY;
       return [sx, sy];
+    }
+
+    function screenToWorld(sx, sy) {
+      const cosFactor = isLonLat ? Math.cos((bounds.minY + bounds.maxY) / 2 * Math.PI / 180) : 1;
+      const x = (sx - view.offsetX) / (view.scale * cosFactor) + bounds.minX;
+      const y = -(sy - view.offsetY) / view.scale + bounds.maxY;
+      return [x, y];
     }
 
     function fitView() {
@@ -382,6 +389,14 @@
       view.offsetX = (w - dataW * view.scale) / 2;
       view.offsetY = (h - dataH * view.scale) / 2;
       draw();
+    }
+
+    function isLayerVisible(layer) {
+      if (layer === 'rdcl') return toggleRdcl.checked;
+      if (layer === 'curb') return toggleCurb.checked;
+      if (layer === 'lot_border') return toggleLot.checked;
+      if (layer === 'bldg') return toggleBldg.checked;
+      return toggleOther.checked;
     }
 
     function drawGeometry(f, strokeStyle, fillStyle, lineWidth) {
@@ -404,19 +419,13 @@
         ctx.stroke();
       };
 
-      if (f.geomType === 'LineString') {
-        drawPath(f.coords, false);
-      } else if (f.geomType === 'MultiLineString') {
-        f.coords.forEach(line => drawPath(line, false));
-      } else if (f.geomType === 'Polygon') {
-        if (f.coords[0]) drawPath(f.coords[0], true);
-      } else if (f.geomType === 'MultiPolygon') {
-        f.coords.forEach(poly => { if (poly[0]) drawPath(poly[0], true); });
-      } else if (f.geomType === 'Point') {
+      if (f.geomType === 'LineString') drawPath(f.coords, false);
+      else if (f.geomType === 'MultiLineString') f.coords.forEach(line => drawPath(line, false));
+      else if (f.geomType === 'Polygon') { if (f.coords[0]) drawPath(f.coords[0], true); }
+      else if (f.geomType === 'MultiPolygon') f.coords.forEach(p => { if (p[0]) drawPath(p[0], true); });
+      else if (f.geomType === 'Point') {
         const [sx, sy] = worldToScreen(f.coords[0], f.coords[1]);
-        ctx.beginPath();
-        ctx.arc(sx, sy, 3.5, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(sx, sy, 3.5, 0, Math.PI * 2); ctx.fill();
       }
     }
 
@@ -426,7 +435,7 @@
       ctx.clearRect(0, 0, w, h);
 
       if (toggleGrid.checked && features.length > 0) {
-        ctx.strokeStyle = 'rgba(148, 163, 184, 0.15)';
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
         ctx.lineWidth = 1;
         const step = 60;
         for (let x = ((view.offsetX % step) + step) % step; x < w; x += step) {
@@ -438,18 +447,89 @@
       }
 
       for (const f of features) {
-        if (f.layer === 'rdcl' && !toggleRdcl.checked) continue;
-        if (f.layer === 'bldg' && !toggleBldg.checked) continue;
-        if (f.layer !== 'rdcl' && f.layer !== 'bldg' && !toggleOther.checked) continue;
-
+        if (!isLayerVisible(f.layer)) continue;
         const isSel = f === selectedFeature;
         const color = isSel ? '#ef4444' : (COLORS[f.layer] || COLORS.other);
-        const fill = isSel
-          ? 'rgba(239, 68, 68, 0.35)'
-          : (f.layer === 'bldg' ? 'rgba(245, 158, 11, 0.25)' : 'rgba(167, 139, 250, 0.2)');
-        const lw = isSel ? 3.5 : (f.layer === 'rdcl' ? 1.8 : 1.0);
+        const fill = isSel ? 'rgba(239,68,68,0.35)' : (f.layer === 'bldg' ? 'rgba(245,158,11,0.22)' : 'rgba(167,139,250,0.18)');
+        const lw = isSel ? 3.5 : (f.layer === 'curb' || f.layer === 'lot_border' ? 2.6 : (f.layer === 'rdcl' ? 1.6 : 1.0));
         drawGeometry(f, color, fill, lw);
       }
+
+      // 描画中の仮ライン
+      if (drawingPoints.length > 0) {
+        ctx.strokeStyle = COLORS[mode] || '#fff';
+        ctx.lineWidth = 2.6;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        drawingPoints.forEach((pt, idx) => {
+          const [sx, sy] = worldToScreen(pt[0], pt[1]);
+          if (idx === 0) ctx.moveTo(sx, sy);
+          else ctx.lineTo(sx, sy);
+        });
+        ctx.stroke();
+        ctx.setLineDash([]);
+        drawingPoints.forEach(pt => {
+          const [sx, sy] = worldToScreen(pt[0], pt[1]);
+          ctx.fillStyle = '#fff';
+          ctx.beginPath(); ctx.arc(sx, sy, 3.5, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+    }
+
+    function updateStats() {
+      const rdcl = features.filter(f => f.layer === 'rdcl').length;
+      const curb = features.filter(f => f.layer === 'curb').length;
+      const lot = features.filter(f => f.layer === 'lot_border').length;
+      statsEl.innerHTML = `
+        <div>全体: ${features.length}</div>
+        <div>道路: ${rdcl}</div>
+        <div>歩道-車道: ${curb}</div>
+        <div>歩道-土地: ${lot}</div>
+      `;
+    }
+
+    function finishDrawingLine() {
+      if (drawingPoints.length < 2) {
+        drawingPoints = [];
+        draw();
+        return;
+      }
+      const newFeat = {
+        layer: mode,
+        geomType: 'LineString',
+        coords: [...drawingPoints],
+        props: {
+          _layer: mode,
+          note: mode === 'curb' ? '歩道-車道境界' : '歩道-土地境界'
+        }
+      };
+      features.push(newFeat);
+      drawingPoints = [];
+      updateStats();
+      draw();
+    }
+
+    function exportBoundaries() {
+      const target = features.filter(f => f.layer === 'curb' || f.layer === 'lot_border');
+      if (target.length === 0) {
+        alert('保存する境界線（歩道-車道 / 歩道-土地）がありません。');
+        return;
+      }
+      const fc = {
+        type: 'FeatureCollection',
+        features: target.map(f => ({
+          type: 'Feature',
+          properties: f.props,
+          geometry: { type: f.geomType, coordinates: f.coords }
+        }))
+      };
+      const blob = new Blob([JSON.stringify(fc, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'boundaries.geojson';
+      a.click();
+      URL.revokeObjectURL(url);
     }
 
     function loadFile(file) {
@@ -458,21 +538,17 @@
       reader.onload = (e) => {
         try {
           const raw = JSON.parse(e.target.result);
-          features = normalizeData(raw);
-          selectedFeature = null;
-          computeBounds();
-          fitView();
-          fileNameEl.textContent = `${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
-
-          const rdclCount = features.filter(f => f.layer === 'rdcl').length;
-          const bldgCount = features.filter(f => f.layer === 'bldg').length;
-          statsEl.innerHTML = `
-            <div>形式: ${isLonLat ? 'GeoJSON (緯度経度)' : 'Compact (m)'}</div>
-            <div>件数: ${features.length}</div>
-            <div>道路 (rdcl): ${rdclCount}</div>
-            <div>建物 (bldg): ${bldgCount}</div>
-          `;
-          infoBox.textContent = '読み込み完了。地物をクリックすると詳細を表示します。';
+          const loaded = normalizeData(raw);
+          // 既存の境界線は残したまま追加読込も可能にする（最初が空ならbounds計算）
+          const wasEmpty = features.length === 0;
+          features = features.concat(loaded);
+          if (wasEmpty) {
+            computeBounds();
+            fitView();
+          }
+          fileNameEl.textContent = `${file.name} 追加済`;
+          updateStats();
+          draw();
         } catch (err) {
           alert(err.message);
         }
@@ -480,45 +556,75 @@
       reader.readAsText(file, 'utf-8');
     }
 
+    async function autoLoad(path) {
+      try {
+        const res = await fetch(path);
+        if (!res.ok) return false;
+        const raw = await res.json();
+        const loaded = normalizeData(raw);
+        const wasEmpty = features.length === 0;
+        features = features.concat(loaded);
+        if (wasEmpty) {
+          computeBounds();
+          fitView();
+        }
+        fileNameEl.textContent = `${path} (自動読込)`;
+        updateStats();
+        draw();
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
     function pickFeature(mx, my) {
       let best = null;
       let bestDist = 14;
       for (const f of features) {
-        if (f.layer === 'rdcl' && !toggleRdcl.checked) continue;
-        if (f.layer === 'bldg' && !toggleBldg.checked) continue;
-        if (f.layer !== 'rdcl' && f.layer !== 'bldg' && !toggleOther.checked) continue;
+        if (!isLayerVisible(f.layer)) continue;
         walkCoords(f.coords, (x, y) => {
           const [sx, sy] = worldToScreen(x, y);
           const d = Math.hypot(sx - mx, sy - my);
-          if (d < bestDist) {
-            bestDist = d;
-            best = f;
-          }
+          if (d < bestDist) { bestDist = d; best = f; }
         });
       }
       selectedFeature = best;
       if (best) {
-        const displayObj = { ...best.props };
-        delete displayObj.coords;
-        infoBox.textContent = JSON.stringify(displayObj, null, 2);
+        const obj = { ...best.props };
+        delete obj.coords;
+        infoBox.textContent = JSON.stringify(obj, null, 2);
       } else {
         infoBox.textContent = '近くに地物が見つかりませんでした。';
       }
       draw();
     }
 
-    // Events
+    // Mode buttons
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (drawingPoints.length > 0) finishDrawingLine();
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        mode = btn.dataset.mode;
+        canvasWrap.classList.toggle('drawing', mode !== 'view');
+        hintEl.textContent = mode === 'view'
+          ? 'ドラッグ: 移動 / ホイール: ズーム / クリック: 選択'
+          : 'クリック: 頂点を追加 / ダブルクリック: ライン確定 / ホイール: ズーム';
+      });
+    });
+
+    document.getElementById('finishLineBtn').addEventListener('click', finishDrawingLine);
+    document.getElementById('undoPtBtn').addEventListener('click', () => { drawingPoints.pop(); draw(); });
+    document.getElementById('exportBtn').addEventListener('click', exportBoundaries);
+
     dropzone.addEventListener('click', () => fileInput.click());
     fileInput.addEventListener('change', e => loadFile(e.target.files[0]));
     dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('dragover'); });
     dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
-    dropzone.addEventListener('drop', e => {
-      e.preventDefault();
-      dropzone.classList.remove('dragover');
-      loadFile(e.dataTransfer.files[0]);
-    });
+    dropzone.addEventListener('drop', e => { e.preventDefault(); dropzone.classList.remove('dragover'); loadFile(e.dataTransfer.files[0]); });
 
     canvasWrap.addEventListener('mousedown', e => {
+      if (mode !== 'view') return;
       isDragging = true;
       moved = false;
       dragStart = { x: e.clientX, y: e.clientY };
@@ -536,10 +642,21 @@
     window.addEventListener('mouseup', e => {
       if (!isDragging) return;
       isDragging = false;
-      if (!moved && features.length > 0) {
+      if (!moved && features.length > 0 && mode === 'view') {
         const rect = canvasWrap.getBoundingClientRect();
         pickFeature(e.clientX - rect.left, e.clientY - rect.top);
       }
+    });
+
+    canvasWrap.addEventListener('click', e => {
+      if (mode === 'view') return;
+      const rect = canvasWrap.getBoundingClientRect();
+      const [wx, wy] = screenToWorld(e.clientX - rect.left, e.clientY - rect.top);
+      drawingPoints.push([Number(wx.toFixed(6)), Number(wy.toFixed(6))]);
+      draw();
+    });
+    canvasWrap.addEventListener('dblclick', () => {
+      if (mode !== 'view') finishDrawingLine();
     });
 
     canvasWrap.addEventListener('wheel', e => {
@@ -554,18 +671,22 @@
       draw();
     }, { passive: false });
 
-    [toggleRdcl, toggleBldg, toggleOther, toggleGrid].forEach(el => el.addEventListener('change', draw));
+    [toggleRdcl, toggleCurb, toggleLot, toggleBldg, toggleOther, toggleGrid].forEach(el => el.addEventListener('change', draw));
     document.getElementById('fitBtn').addEventListener('click', fitView);
     document.getElementById('clearBtn').addEventListener('click', () => {
       features = [];
+      drawingPoints = [];
       selectedFeature = null;
-      fileNameEl.textContent = 'ファイル未選択';
-      statsEl.innerHTML = '<div>形式: 未読込</div><div>件数: 0</div><div>道路 (rdcl): 0</div><div>建物 (bldg): 0</div>';
-      infoBox.textContent = 'マップ上の道路・建物をクリックするとプロパティが表示されます。';
+      fileNameEl.textContent = '未読込';
+      updateStats();
       draw();
     });
 
     resize();
+    (async () => {
+      await autoLoad('./kita_ward_merged.geojson');
+      await autoLoad('./boundaries.geojson');
+    })();
   </script>
 </body>
 </html>

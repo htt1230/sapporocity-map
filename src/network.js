@@ -5,6 +5,7 @@ import { local, geo } from './geo.js'
 
 export const district = {
   id: connections.code,
+  fgd:true,
   path: new URL('../data/areas/takuhoku-7-2/', import.meta.url),
   connections
 }

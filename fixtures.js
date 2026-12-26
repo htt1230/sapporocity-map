@@ -19,7 +19,7 @@ function canvasMap(draw) {
   return map
 }
 
-export async function fixtures(scene, data, concrete, manager, beforeGeometry = () => {}, signalOverrides = new Map()) {
+export async function fixtures(scene, data, concrete, manager, beforeGeometry = () => {}, signalOverrides = new Map(), locatePole) {
   const loader = new T.TextureLoader(manager)
   // Exported by the road sign workshop using its Sapporo locality template.
   const filenames = stations.map(([, , label]) => 'takuhoku-' + label.split(' ')[1] + '.svg')
@@ -72,11 +72,17 @@ export async function fixtures(scene, data, concrete, manager, beforeGeometry = 
   }
   const poleBases = []
   const poleStem = poleStemBuilder({ add, rod, steel, band })
-  function post(x, z, height, base, tip, mat) {
-    poleBases.push({ x, z, radius: base + 0.008 })
+  let utilityId=0
+  function post(x, z, height, base, tip, mat, utility) {
+    const adjusted=utility&&locatePole?.(x,z,base+.018,utility.toward,
+      utility.id??'legacy-pole-'+(++utilityId),utility.roadId,utility.verge)
+    x=adjusted?.x??x
+    z=adjusted?.z??z
+    if(!adjusted?.omit) poleBases.push({ x, z, radius: base + 0.008 })
     const group = new T.Group()
     root.add(group)
-    group.position.set(x, 0, z)
+    group.position.set(x,adjusted?.y??0,z)
+    group.userData.omitPole=adjusted?.omit??false
     poleStem(group, height, base, tip, mat)
     return group
   }
@@ -154,10 +160,11 @@ export async function fixtures(scene, data, concrete, manager, beforeGeometry = 
   }
 
   // Power runs along the west and north verges. The opposing lines carry communications.
-  function distribution(x, z, angle, transformers) {
+  function distribution(x, z, angle, transformers, roadId, verge) {
     // Leave vertical clearance at the crossing between the two feeders.
     const rise = angle === 0 ? 0 : 0.78
-    const base = post(x, z, 12.1 + rise, 0.205, 0.109, pole)
+    const base = post(x, z, 12.1 + rise, 0.205, 0.109, pole,
+      {toward:[Math.cos(angle),-Math.sin(angle)],roadId,verge})
     base.rotation.y = angle
     const p = new T.Group()
     base.add(p)
@@ -184,13 +191,13 @@ export async function fixtures(scene, data, concrete, manager, beforeGeometry = 
     }
     return p
   }
-  const nw = distribution(-5.58, -14.3, 0, [1])
-  const sw = distribution(-5.45, 14.55, 0, [-1, 1])
-  const west = distribution(-16.75, -5.21, -Math.PI / 2, [])
-  const east = distribution(17.5, -5.07, -Math.PI / 2, [1])
-  const ne = post(5.02, -16.6, 8.1, 0.155, 0.095, pole)
-  const se = post(5.12, 17.15, 8.45, 0.15, 0.1, pole)
-  const anchor = post(-17.4, 5.31, 8.3, 0.16, 0.1, pole)
+  const nw = distribution(-5.58, -14.3, 0, [1], 'takuhoku-junction')
+  const sw = distribution(-5.45, 14.55, 0, [-1, 1], 'takuhoku-junction')
+  const west = distribution(-16.75, -5.21, -Math.PI / 2, [], 'takuhoku-junction')
+  const east = distribution(17.5, -5.07, -Math.PI / 2, [1], 'takuhoku-junction')
+  const ne = post(5.02, -16.6, 8.1, 0.155, 0.095, pole,{toward:[1,0],roadId:'takuhoku-junction'})
+  const se = post(5.12, 17.15, 8.45, 0.15, 0.1, pole,{toward:[1,0],roadId:'takuhoku-junction'})
+  const anchor = post(-17.4, 5.31, 8.3, 0.16, 0.1, pole,{toward:[1,0],roadId:'takuhoku-junction'})
   const stay = [1.83, 0.12, 0.2]
   rod(anchor, steel, [0, 7.91, 0], stay, 0.012)
   rod(anchor, yellow, [1.31, 2.33, 0.143], stay, 0.042)
@@ -232,7 +239,9 @@ export async function fixtures(scene, data, concrete, manager, beforeGeometry = 
     geometry.name = 'arterial-overhead-lines'
     add(root, geometry, black, 0, 0, 0)
   }
+  const omitted=o=>o?.userData.omitPole || o?.parent?.userData.omitPole
   function run(a, b, alongX, u, y, sag, r) {
+    if(omitted(a)||omitted(b)) return
     const points = [a, b].map((p) => p.localToWorld(new T.Vector3(u, y, 0)))
     const axis = alongX ? 'x' : 'z'
     const first = points[0].clone(),
@@ -258,14 +267,14 @@ export async function fixtures(scene, data, concrete, manager, beforeGeometry = 
   for (const y of [6.35, 6.61, 7.3]) {
     for (const p of [ne, se, anchor]) rod(p, band, [0, y - 0.04, 0], [0, y + 0.04, 0], 0.14)
     run(ne, se, false, 0, y, 0.58, y === 7.3 ? 0.015 : 0.032)
-    cable(
+    if(!omitted(anchor)) cable(
       vec([-data.arms[3].end, y - 0.14, anchor.position.z]),
-      vec([anchor.position.x, y, anchor.position.z]),
+      anchor.localToWorld(vec([0,y,0])),
       0.03,
       0.017,
       -1,
     )
-    cable(vec([anchor.position.x, y, anchor.position.z]), vec([-11.55, y, 5.27]), 0.11, 0.017)
+    if(!omitted(anchor)) cable(anchor.localToWorld(vec([0,y,0])), vec([-11.55, y, 5.27]), 0.11, 0.017)
     cable(vec([-11.55, y, 5.27]), vec([4.92, y, 13.15]), 0.36, 0.017)
   }
 
@@ -273,13 +282,14 @@ export async function fixtures(scene, data, concrete, manager, beforeGeometry = 
     const { section } = northAlignment(data)
     const layout = data.northExtension.utilities
     const feeders = layout.west.map(([d, inset, cans]) =>
-      distribution(section(d)[0] - inset, -d, 0, cans))
+      distribution(section(d)[0] - inset, -d, 0, cans,'himawari'))
     const telecom = layout.east.map(([d, inset]) => {
-      const mast = post(section(d)[1] + inset, -d, 8.1, 0.155, 0.095, pole)
+      const mast = post(section(d)[1] + inset, -d, 8.1, 0.155, 0.095, pole,{toward:[1,0],roadId:'himawari'})
       for (const y of [6.35, 6.61, 7.3]) rod(mast, band, [0,y-0.04,0], [0,y+0.04,0], 0.15)
       return mast
     })
     function span(a, b, u, y, radius, batch) {
+      if(omitted(a)||omitted(b)) return
       const start = a.localToWorld(vec([u, y, 0]))
       const finish = b.localToWorld(vec([u, y, 0]))
       const length = start.distanceTo(finish)
@@ -297,21 +307,22 @@ export async function fixtures(scene, data, concrete, manager, beforeGeometry = 
       for (const y of [6.35, 6.61, 7.3]) span(telecom[i-1] ?? ne, mast, 0, y, y === 7.3 ? 0.015 : 0.032)
     })
     for (const [left, right] of layout.crossings) {
+      if(omitted(feeders[left])||omitted(telecom[right])) continue
       cable(feeders[left].localToWorld(vec([0.48,7.03,0])), telecom[right].localToWorld(vec([0,7.3,0])), 0.24, 0.019)
     }
     // The residential crossing has a separate east-west distribution span.
-    const branchPole = distribution(section(184.7)[3] - 0.45, -184.7, -Math.PI / 2, [])
+    const branchPole = distribution(section(184.7)[3] - 0.45, -184.7, -Math.PI / 2, [], 'himawari')
     const westTap = feeders[5]
     for (const u of [-0.89, -0.23, 0.89]) {
-      cable(westTap.localToWorld(vec([u,11.91,0])), branchPole.localToWorld(vec([u,11.91,0])), 0.29, 0.014)
+      if(!omitted(westTap)&&!omitted(branchPole)) cable(westTap.localToWorld(vec([u,11.91,0])), branchPole.localToWorld(vec([u,11.91,0])), 0.29, 0.014)
     }
     span(westTap, branchPole, 0, 7.03, 0.026)
     // Opposite verge of the arterial, with the high and low runs above the junction.
-    const farWest = distribution(-16.2, -322.55, -Math.PI / 2, [])
-    const farEast = distribution(17.35, -322.45, -Math.PI / 2, [])
+    const farWest = distribution(-16.2, -322.55, -Math.PI / 2, [], 'barato-fukui-t')
+    const farEast = distribution(17.35, -322.45, -Math.PI / 2, [], 'barato-fukui-t')
     for (const u of [-0.89, -0.23, 0.89]) {
       span(farWest, farEast, u, 11.91, 0.014)
-      cable(feeders.at(-1).localToWorld(vec([u,11.91,0])), farWest.localToWorld(vec([u,11.91,0])), 0.48, 0.014)
+      if(!omitted(feeders.at(-1))&&!omitted(farWest)) cable(feeders.at(-1).localToWorld(vec([u,11.91,0])), farWest.localToWorld(vec([u,11.91,0])), 0.48, 0.014)
     }
     for (const u of [-0.48, 0.48]) {
       span(farWest, farEast, u, 9.3, 0.016)
@@ -368,7 +379,8 @@ export async function fixtures(scene, data, concrete, manager, beforeGeometry = 
         const [dx, dz] = axis.frame(s).tangent
         const [x, z] = edges(s)[2]
         const mast = distribution(x - sign * dz * inset, z + sign * dx * inset,
-          Math.atan2(-sign * dx, -sign * dz), transformers)
+          Math.atan2(-sign * dx, -sign * dz), transformers,'barato-fukui-'+side,
+          {layout:arterial, side, station:s})
         if (connect) {
           for (const u of [-0.89, -0.23, 0.89]) span(previous, mast, u, 11.91, 0.014, batch)
           for (const u of [-0.48, 0.48]) {
@@ -395,6 +407,7 @@ export async function fixtures(scene, data, concrete, manager, beforeGeometry = 
   })
   const lights = []
   function streetLamp(frame, height, radius) {
+    if(omitted(frame)) return
     const bracket = new T.Group()
     frame.parent.add(bracket)
     bracket.position.y = height
@@ -466,6 +479,7 @@ export async function fixtures(scene, data, concrete, manager, beforeGeometry = 
   root.updateMatrixWorld()
   root.traverse((obj) => {
     if (!obj.isMesh) return
+    for(let p=obj.parent;p;p=p.parent) if(p.userData.omitPole) return
     const materials = Array.isArray(obj.material) ? obj.material : [obj.material]
     const key = obj.geometry.id + '/' + materials.map((material) => material.id).join(',')
     if (!batches.has(key)) batches.set(key, [])

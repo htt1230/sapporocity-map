@@ -1,5 +1,28 @@
 # 調査、道路線形、メッシュ生成
 
+## 検証から反映まで
+
+[pipeline.py](../scripts/pipeline.py) が既存の生成・検証を工程別に実行する。roads.json と traffic.json を一時領域に置き、fgd.py で車道・歩道・補正を処理する。比較画面と3D画面に同一版を渡し、検証失敗時は元のデータと現在のリリースを維持する。[実行手順](AREA_EXPANSION.md)
+
+地区の centerExclusions は、確認済みのバスベイ・駐車帯などの前後を示す始終測点の組。広がった境界の中点を中央線に使わず、前後の通常断面から直線補間する。道路・歩道の形状と既存の標示位相はそのまま扱う。実際に中央線が移動する場合は centerOffset 等の指定を優先し、除外範囲を設定しない。未確認の拡幅種別は補わない。共通グレーチングの既定材質は茶色。
+
+## 取得済み道路縁がある場合の優先処理
+
+[地区生成手順](AREA_EXPANSION.md)と[データ仕様](DATA_SOURCES.md)を参照。以下のVector手順は経路・測点の決定と、境界データ欠測時の既設形状の維持に使う。画像からの道路形状推定と不要な再取得は原則行わない。
+
+1. scripts/generate/fgd.py が町丁周囲の真幅道路を窓で切り、交点で分割する。polygonize_full の閉領域から登録道路の中心線と重なる長さが最大の面を選ぶ。人工の窓辺を除く。未閉合線は比較画面の赤線にする。近いだけの端点は結ばない。
+2. `src/generators/fgd.js` の `boundaries` は32 m格子で原線分を検索する。歩道端の接続には `walk_faces.py` と同じ25 mmのスナップを使う。同一原線に両端が乗る補正は `corrected` で向きを合わせ、接続断面間にある部分も置き換える。その他の手動補正は交差する断面で優先する。約0.5 m間隔で左右の進行方向に近い道路縁と、その内側5 m以内の歩道構成線を調べる。前後3測点で整合を確認し、孤立欠測は両隣の差が0.25 m以内なら補間する。
+3. `src/generators/roads.js` の `graph` は隅切りを抜けた断面を選び、地区外への開口も両縁を取得できる範囲で歩道と車道を一緒に終える。`trace` は原線の弧長と折点を保持し、`endOfWalk` は縁石が道路縁に達した位置で歩道を終える。`corner` と `intersection` は同じ輪郭を使い、`pavement` は左右で異なる測点列を距離順にたどって縁石の根元に接する三角形を作る。原線の対応が取れない場合のみ既存の断面・隅切りを使う。切り下げと乗入れは `model.js` の `curbRamp` と `sidewalk` を共用する。
+4. `prepareConnections` と `registerSections` は接続する詳細モデルの断面と開口を登録する。元の設定や設備IDは保存したまま、`armAxis` と `addNorthExtension` から同じ接続断面を参照する。北延伸の枝道で `trace` が成立するときは本線と枝道が同じ戻りの輪郭を共有する。その他の広域部では `fitVerge` と既存断面を維持する。
+
+## 歩道境界から路面・設備を更新する手順
+
+- viewer_boundary.html の補正線は地区IDごとにブラウザへ保存する。index.html を再読み込みすると src/walk-edits.js が元データより先に補正線を断面へ適用する。保存済みの補正は GeoJSON に書き出せる。別のPCや配信データに反映する場合は地区の walk-edits.geojson に保存し、地区生成を実行する。
+- scripts/generate/walk_faces.py の sidewalks は RdEdg と RdCompt の線を交点で分割する。開いた端は道路領域の内側から同じ側の道路縁まで短い横断線で閉じ、別の歩道端への自動接続は行わない。両境界を共有する妥当な面を歩道と判定し、未閉合線を比較画面に載せる。向きと頂点数が異なる輪郭にも対応する。
+- `scripts/generate/verify_fgd.py` は検証と比較図の更新を行う。旧 `roadCut` と `walkFill` は再生成しない。`main.js` の `completeGround` と `scripts/validate/fgd.mjs` は旧版を読み込んでも `cutCarriageway` と `completeWalks` を適用しない。車道生成後に古い差分を引くと車道が欠け、補完面の縦壁が歩道内の二本目の縁石になるため。画像に合わせた穴埋めや高さによる調整は禁止。
+- 地区の `centerSections` は区間内の両縁が取れた断面を使い、確認済みの `centerExclusions` と通常幅の中央値から0.45 m以上外れる断面を除く。中点列が両端の直線から1 cm以内ならその直線を使い、曲線は有効な中点間を線形補間する。対向する本線の切断面を共用し、交差点内部の枝道やRdCLの座標に戻さない。`paint` は `centerOffset`、実線・破線の位相、横断歩道、停止線と `markings` の lane / edge、from / to、offset、width、dash、gap を維持する。外側線は自動追加しない。分離道路は車道端と中央帯側の中間に車線境界を置く。
+- 路面が確定した後、trimMarkings が三角形の交差で白線ごとに収まる部分を取り出す。外縁に当たる場合は約4 cmの余白を取る。持ち上げや幅員変更で干渉を隠さない。草地は車道・歩道・縁石と表示中の建物の投影を除いて最後に作る。建物を非表示にするとその下の草地を復元する。
+
 ## 調査と形状取得
 
 新たに調査する前に [調査台帳](../survey/index.json) を確認し、[調査・保存手順](RESEARCH_GUIDELINES.md) に従って出典と計測値を登録する。
@@ -57,3 +80,28 @@
 ## 広域道路への編入
 
 [接続表と断面の作成手順](DISTRICT_GEOMETRY.md) に従い、広域生成の前に prepareConnections で既設区間と引継断面を決める。地区側で既設舗装を再描画しない。道路IDと規制・補正は残し、断面、標示端、歩道内縁を同じ接続情報から取得する。地区の設備は [共通描画と検証](INTEGRATION.md) に従う。
+
+
+## 交差点の描画後検証
+
+取得済みの `scraping/fgd_boundaries.geojson` を `scripts/generate/fgd.py` が分類する。`district.py` の `roads.json` は区間、開口、接続、標示設定を持ち、`scripts/import/import_traffic.py` の `traffic.json` は交通規制を渡す。両者は歩道補正の保存先ではない。既存地区では保存済みの工程出力を再利用する。
+
+`src/district-release.js` が `current.json` を毎回確認する。`viewer_boundary.html` はその版の `comparison.geojson` を表示し、`src/area.js` の `load` は同じ版の roads、traffic、fgd を取得する。地区直下のファイルだけを変更しても選択中の版は変わらない。ブラウザの補正は `applyWalkEdits` が読み込み時に合成する。比較図のメッシュ層は生成時点のスナップショット。
+
+`index.html?roadDebug` で車道・歩道・縁石・中央線を個別に切り替えられる。実メッシュの visible を切り替え、目地を縁石に含める。中央線は center-line 系メッシュで、他の標示と分離している。再生成後にも表示状態を引き継ぐ。
+
+プロジェクト直下で Chrome、Playwright、Python の NumPy と Shapely 2 を用意して実行する。Playwright は環境変数 PLAYWRIGHT_PATH でも指定できる。
+
+```sh
+node scripts/validate/junction-browser.cjs
+```
+
+ローカルファイルだけを配信し、版の一致、4層の切替、逆向き補正と片側拡幅の合成例を検査する。タイル分割後の可視メッシュからインデックスとワールド変換を適用して三角形を取得する。`scripts/validate/junction_mesh.py` は拓北7条2丁目の8範囲で道路縁を再度閉じ、保存済み歩道面を除いた車道と比較する。車道・歩道の重なり、車道・縁石の二重描画、縁石の歩道内部への侵入、過不足と中央線の逸脱を面積で検査する。境界照合は1 mmの座標差を許容し、重複はバッファなしで測る。中央線の基準は両側の通常断面の中点を結ぶ幅15 cmの帯。各範囲・項目の差が0.0008 ㎡（標準ブロック長0.8 m × 1 mm）を超える場合や標示消失時は非ゼロで終了する。標準出力は集計のみ。画像と対象メッシュの出力先は引数で指定できる。指定なしでは一時ディレクトリを使う。
+
+|同一視点での比較|修正前|修正後|
+|---|---|---|
+|既設道路との接続|[修正前](road-regression/east-before.jpg)|[修正後](road-regression/east-after.jpg)|
+|中央線と地区境界の開口|[修正前](road-regression/overview-before.jpg)|[修正後](road-regression/overview-after.jpg)|
+|歩道と縁石の隅切り|[修正前](road-regression/cross-before.jpg)|[修正後](road-regression/cross-after.jpg)|
+|ひまわり通の枝道|[修正前](road-regression/branch-before.jpg)|[修正後](road-regression/branch-after.jpg)|
+|運転者視点|[修正前](road-regression/driver-before.jpg)|[修正後](road-regression/driver-after.jpg)|

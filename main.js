@@ -1,3 +1,7 @@
+import { trimMarkings } from './src/generators/ground.js'
+import { inspectGround, legacyPoleIssue, planFacilities, placePole } from './src/generators/placement.js'
+import { poleGrass } from './curb-detail.js'
+import { boundaries, blocks } from './src/generators/fgd.js'
 import { load, buildArea, restore, xy } from './src/area.js'
 import { tileDetails } from './src/detail-culling.js'
 import { local } from './src/geo.js'
@@ -9,7 +13,7 @@ import * as T from './three.module.min.js'
 import { fixtures } from './fixtures.js'
 import { atmosphere } from './atmosphere.js'
 import { ssao } from './ssao.js'
-import { build, buildSteps } from './model.js'
+import { build, buildSteps, Layer } from './model.js'
 import { materials } from './materials.js'
 import { point } from './surface.js'
 import { panel, restoreSettings } from './panel.js'
@@ -125,48 +129,78 @@ const mats = await materials(
   () => loadingStage(35, '舗装・縁石の材質を生成中'),
 )
 const area = buildArea(await load(data), patch)
+if(area.fgd) data.boundaries=boundaries(area.fgd)
 prepareConnections(area, data)
-await loadingStage(42, '看板テクスチャを読み込み中 0 / 5')
-const { updateStreetLights, signals, poleBases, signFace, guidePosition } = await fixtures(
-  scene, data, mats.concrete,
-  textureProgress(42, 53, '看板テクスチャ'),
-  () => loadingStage(55, '信号機・電柱・電線を生成中'),
-  area.signalOverrides,
-)
-
-await loadingStage(62, '道路メッシュを生成中')
-const meshSteps = buildSteps(data, mats, poleBases)
+await loadingStage(42, '道路メッシュを生成中')
+const meshSteps = buildSteps(data, mats)
 const meshTotal = data.arms.length + 4 + Object.keys(mats).length
 let meshCompleted = 0
 let step = meshSteps.next()
 while (!step.done) {
   meshCompleted++
-  await loadingStage(62 + 22 * meshCompleted / meshTotal,
+  await loadingStage(42 + 22 * meshCompleted / meshTotal,
     '道路メッシュ ' + meshCompleted + ' / ' + meshTotal + '　' + step.value)
   step = meshSteps.next()
 }
-await loadingStage(84, '街区の接続・草地・設備を生成中')
-// Settings change heights and details, but the block boundary is fixed
-// for this loaded area. Keep the expensive surface subtraction across rebuilds.
-let meadow
-async function completeNetwork(network) {
-  area.curb = data.curb
-  const streets = buildRoads(area, mats, data)
-  streets.name = 'district-roads'
-  network.add(streets)
-  const detail = tileDetails(streets)
-  const { items } = area
-  const equipment = await buildFacilities(items, network, mats, data.signals)
-  meadow ??= buildMeadow(area, network, mats)
-  network.userData.detail = detail
-  return { model: network, equipment }
+await loadingStage(65, '歩道と道路設備の位置を確定中')
+const buildings=area.fgd?.buildings.length ? blocks(area.fgd) : null
+if(buildings){
+  buildings.visible=data.display.buildings
+  scene.add(buildings)
 }
-let { model, equipment } = await completeNetwork(step.value)
-model.add(meadow)
-scene.add(model, equipment)
+function completeGround(network){
+  area.curb=data.curb
+  const streets=buildRoads(area,mats,data)
+  streets.name='district-roads'
+  network.add(streets)
+  trimMarkings(network)
+  network.userData.detail=tileDetails(streets)
+  return network
+}
+const firstGround=completeGround(step.value)
+let firstSurfaces=inspectGround(firstGround)
+const legacyIssues=[]
+const { updateStreetLights, signals, poleBases, signFace, guidePosition } = await fixtures(
+  scene, data, mats.concrete,
+  textureProgress(66, 79, '看板テクスチャ'),
+  () => loadingStage(80, '信号機・電柱・電線を生成中'),
+  area.signalOverrides,
+  (x,z,radius,toward,id,roadId,verge)=>{
+    const position=placePole([x,z],radius,firstSurfaces,{toward})
+    if(position) return {x:position[0],z:position[1],y:firstSurfaces.walk.at(...position)}
+    const code=legacyPoleIssue([x,z],firstSurfaces,verge)
+    if(code) legacyIssues.push({id,roadId,x,z,code})
+    return {x,z,y:-.44,omit:code==='pole-on-road'}
+  },
+)
+const grass=new Layer()
+poleGrass(grass,firstGround.getObjectByName('walk'),poleBases,data.curb)
+if(grass.positions.length) firstGround.add(grass.mesh('pole-grass',mats.grass))
+let meadow
+function updateMeadow(network){
+  if(meadow){
+    meadow.removeFromParent()
+    meadow.traverse(o=>o.geometry?.dispose())
+  }
+  meadow=buildMeadow(area,network,mats,-.006,buildings?.visible?buildings:null)
+  network.add(meadow)
+}
+async function completeNetwork(network, surfaces=inspectGround(network)){
+  const {items,issues}=planFacilities(area,surfaces)
+  const equipment=await buildFacilities(items,network,mats,data.signals)
+  network.userData.placementIssues=[...legacyIssues,...issues]
+  if(network.userData.placementIssues.length)
+    console.warn('道路設備の要確認',network.userData.placementIssues)
+  return {model:network,equipment}
+}
+let {model,equipment}=await completeNetwork(firstGround,firstSurfaces)
+firstSurfaces=null
+updateMeadow(model)
+scene.add(model,equipment)
 let rebuildVersion = 0
 function release(network, devices) {
   network.traverse(o => o.geometry?.dispose())
+  devices.userData.disposeStreetLights?.()
   devices.traverse(o => {
     if (o.isInstancedMesh) o.dispose()
     if (o.userData.disposeGeometry) o.geometry.dispose()
@@ -174,13 +208,56 @@ function release(network, devices) {
 }
 
 await loadingStage(85, '空・影・接触陰影を初期化中')
-const sky = atmosphere(renderer, scene, data, { ...mats, meadow: model.getObjectByName('meadow')?.material }, sun, plane, signFace, updateStreetLights)
+let solarAltitude=0
+function updateLights(altitude){
+  solarAltitude=altitude
+  updateStreetLights(altitude)
+  equipment.userData.updateStreetLights(altitude,data.street)
+}
+const sky = atmosphere(renderer, scene, data, { ...mats, meadow: model.getObjectByName('meadow')?.material }, sun, plane, signFace, updateLights)
 const renderAO = ssao(renderer)
 let dirty = true,
   regenerate = false,
   settingsDirty = true
+// Inspect the normal scene, after clipping and tiling. No overlay geometry.
+const debugLayers=new URLSearchParams(location.search).has('roadDebug')
+  ? roadControls() : null
+function roadControls(){
+  const panel=document.createElement('fieldset')
+  panel.id='road-debug'
+  panel.style.cssText='position:fixed;right:16px;top:80px;z-index:8;color:white;background:#172329ed;border:1px solid #789;border-radius:8px;padding:10px;display:grid;gap:6px'
+  const types={road:'車道',walk:'歩道',curb:'縁石',center:'中央線'}
+  const inputs={}
+  const refresh=()=>{
+    model.traverse(o=>{
+      if(!o.isMesh) return
+      const layer=o.name.endsWith('center-line')?'center':/(^|-)(joint|concrete)$/.test(o.name)?'curb':
+        o.name.match(/(?:^|-)(road|walk)$/)?.[1]
+      if(layer) o.visible=inputs[layer].checked
+    })
+    renderer.shadowMap.needsUpdate=dirty=true
+  }
+  for(const [key,text] of Object.entries(types)){
+    const label=document.createElement('label')
+    const input=document.createElement('input')
+    input.type='checkbox'
+    input.checked=true
+    input.name=key
+    input.onchange=refresh
+    inputs[key]=input
+    label.append(input,' '+text)
+    panel.append(label)
+  }
+  document.body.append(panel)
+  return refresh
+}
 function apply() {
   const display = data.display
+  if(buildings && buildings.visible!==display.buildings){
+    buildings.visible=display.buildings
+    updateMeadow(model)
+  }
+  updateLights(solarAltitude)
   signFace.userData.retro.value = data.sign.retro / 100
   signFace.roughness = data.sign.surfaceRoughness
   signFace.specularIntensity = data.sign.gloss
@@ -188,15 +265,17 @@ function apply() {
     regenerate = false
     const version = ++rebuildVersion
     prepareConnections(area, data)
-    completeNetwork(build(data, mats, poleBases)).then(next => {
+    completeNetwork(completeGround(build(data, mats, poleBases))).then(next => {
       if (version !== rebuildVersion) return release(next.model, next.equipment)
       model.remove(meadow)
       scene.remove(model, equipment)
       release(model, equipment)
       model = next.model
       equipment = next.equipment
-      model.add(meadow)
+      updateMeadow(model)
+      updateLights(solarAltitude)
       scene.add(model, equipment)
+      debugLayers?.()
       renderer.shadowMap.needsUpdate = dirty = true
     }).catch(console.error)
   }

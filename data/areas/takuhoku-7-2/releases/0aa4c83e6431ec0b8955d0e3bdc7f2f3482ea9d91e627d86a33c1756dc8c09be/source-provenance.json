@@ -1,0 +1,45 @@
+{
+  "geojson": {
+    "type": "saved-gsi-geojson",
+    "source": "scraping/kita_ward_merged.geojson",
+    "fgdSource": "scraping/fgd_boundaries.geojson",
+    "sha256": "55d8afda74c54116b15f55389712e1b99edde3a3c220f64a5d5cb9f948bab932",
+    "fgdSha256": "c686a3f2481764fde3b2be87664276d4f62a4109ec4a969c4d13d1dd19bffbca",
+    "retrievalTime": null,
+    "snapshotModifiedTime": 1797912802.866139,
+    "coverage": "FGD boundaries are authoritative; rdcl is used for comparison"
+  },
+  "fgdSha256": "c686a3f2481764fde3b2be87664276d4f62a4109ec4a969c4d13d1dd19bffbca",
+  "patchSha256": null,
+  "sources": {
+    "census": "https://geoshape.ex.nii.ac.jp/ka/topojson/2020/01/r2ka01102.topojson",
+    "vector": "https://cyberjapandata.gsi.go.jp/xyz/experimental_bvmap/16/{x}/{y}.pbf",
+    "tiles": [
+      [
+        16,
+        58504,
+        24041
+      ],
+      [
+        16,
+        58504,
+        24042
+      ],
+      [
+        16,
+        58505,
+        24041
+      ],
+      [
+        16,
+        58505,
+        24042
+      ]
+    ],
+    "layer": "road",
+    "centerline": 2701,
+    "edge": 2201,
+    "survey": "sapporo/kita-ku/takuhoku/takuhoku-6-7.json",
+    "generated": "2026-12-21"
+  }
+}

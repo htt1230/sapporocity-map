@@ -1,5 +1,9 @@
 # 町丁境界からの道路生成
 
+## 取得済みデータからの更新
+
+道路縁と建物の再生成は[オフライン手順](AREA_EXPANSION.md)を優先する。以下は初回の道路グラフ作成用。既存データを再取得する目的では使用しない。
+
 ## 再生成
 
 `roadmodule` で Python 3.11 以降と Node.js 24 を使用。静的サイトの表示時には Python も地図サービスへの問い合わせも不要。出力先は [roads.json](../data/areas/takuhoku-7-2/roads.json)。初回に取得した TopoJSON と PBF は一時ディレクトリの `aokan-district` に保存する。`--cache` に別ディレクトリを指定して更新版を比較できる。

@@ -2,7 +2,7 @@ import * as T from '../../three.module.min.js'
 import { local } from '../geo.js'
 
 const cellSize = 4
-const surfaceName = /(?:^|-)(?:road|walk|concrete|joint|slab)$/
+const surfaceName = /(?:^|-)(?:road|walk|concrete|joint|slab|building)$/
 const areaEpsilon = 1e-8
 const materials = new WeakMap()
 
@@ -176,14 +176,19 @@ function indexMeadowPicking(mesh, spans, groundY) {
   }
 }
 
-export function buildMeadow(area, mergedGround, mats, groundY = -0.006) {
+export function buildMeadow(area, mergedGround, mats, groundY = -0.006, buildings) {
   const group = new T.Group()
   group.name = 'District meadow'
   const contour = area.boundary.map(p => new T.Vector2(...local(p)))
   const triangles = T.ShapeUtils.triangulateShape(contour, [])
   const ring = contour.map(p => p.toArray())
   if (!triangles.length) return group
-  const cells = indexRoadFootprints(mergedGround, bounds(ring))
+  const extent=bounds(ring)
+  const cells = indexRoadFootprints(mergedGround,extent)
+  if(buildings){
+    for(const [key,parts] of indexRoadFootprints(buildings,extent))
+      cells.set(key,[...(cells.get(key)??[]),...parts])
+  }
   const positions = [], colors = [], uv = []
   const spans = new Map()
   const green = new T.Color(0x718c48), dry = new T.Color(0x9a9a5d), tint = new T.Color()

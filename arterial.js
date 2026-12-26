@@ -1,3 +1,4 @@
+import { fitVerge } from './src/generators/fgd.js'
 import * as T from './three.module.min.js'
 import { clamp, mix } from './surface.js'
 import { projectNorth } from './north-extension.js'
@@ -38,7 +39,7 @@ export function arterialLayout(data,west) {
     changes.push([length-a,length-b,widths])
   }
   const width=profile(base,changes)
-  function edges(s) {
+  function originalEdges(s) {
     const [l,r,a,b]=width(s)
     const frame=axis.frame(s)
     return [-l,r,-l-a,r+b].map((d,i)=>{
@@ -52,6 +53,8 @@ export function arterialLayout(data,west) {
         target[1]+weight*(p[1]-origin[1]-d)]
     })
   }
+  const fitted=fitVerge(s=>({frame:axis.frame(s),points:originalEdges(s)}),65,length,data.boundaries,sign)
+  const edges=s=>fitted(s).points
   const intervals=xs=>xs.map(pair=>pair.map(at))
   const medians=intervals(survey.medians), gaps=intervals(survey.lineGaps)
   const missing=intervals(survey.walkGaps??[])
@@ -132,7 +135,13 @@ function buildArterial(group,layout,mats,curb,Layer,sidewalk,wall) {
     // Inherit the exact paint edge at the junction, even on a skew cut.
     const mark=tie.lines[side<0?0:1]+tie.lineWidth/2-tie.medianZ
     const offset=mix(mark,side*width(s)[side<0?0:1]/2,ease(s/65))
-    return axis.frame(s).offset(sign*(offset+delta))
+    const [left,right]=edges(s)
+    const mid=axis.frame(s).offset(sign*side*width(s)[4])
+    const observed=blend(side<0?left:right,mid,.5)
+    const target=axis.frame(s).offset(sign*offset)
+    const p=blend(target,observed,ease(s/65))
+    const q=axis.frame(s).offset(sign*(offset+delta))
+    return [p[0]+q[0]-target[0],p[1]+q[1]-target[1]]
   }
   let chunk=0
   function finishChunk(to) {

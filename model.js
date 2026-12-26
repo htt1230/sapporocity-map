@@ -42,13 +42,13 @@ export class Layer {
     const mesh = new T.Mesh(geo, mat)
     mesh.name = name
     if (name === 'grass') mesh.raycast = () => {}
-    mesh.castShadow = !['road', 'line', 'walk'].includes(name)
+    mesh.castShadow = !['road', 'line', 'center-line', 'walk'].includes(name)
     mesh.receiveShadow = true
     return mesh
   }
 }
 
-function paintRoad(road, line, data) {
+function paintRoad(road, line, centerLine, data) {
   // Clip each stripe to individual road triangles. Barycentric interpolation
   // preserves the exact surface height even where the crossfall changes.
   function clip(poly, axis, limit, sign) {
@@ -87,13 +87,14 @@ function paintRoad(road, line, data) {
         p[k + 1],
       ])
       if (tri.every((t) => t[1] < d - length / 2)) continue
-      for (const [left, right, near, far] of rects) {
+      for (const [index,[left, right, near, far]] of rects.entries()) {
+        const target=index===1?centerLine:line
         let poly = clip(tri, 0, left, 1)
         poly = clip(poly, 0, right, -1)
         poly = clip(poly, 1, near, 1)
         poly = clip(poly, 1, far, -1)
         const points = poly.map(([x, z, h]) => xyz(point(i, x, z), h + 0.0006))
-        for (let k = 2; k < points.length; k++) line.triangle(points[0], points[k - 1], points[k])
+        for (let k = 2; k < points.length; k++) target.triangle(points[0], points[k - 1], points[k])
       }
     }
   })
@@ -124,13 +125,17 @@ export function sidewalk(path, layers, k, segment, center = null, holes = [], st
   // Arc length, rather than curve parameter, sets the block joints.
   const divisions = options.continuous ? 1 : 160
   const samples = [{ ...path(0), length: 0 }]
-  for (let i = 1; i <= divisions; i++) {
-    const sample = path(i / divisions),
+  const parameters=Array.from({length:divisions+1},(_,i)=>i/divisions)
+  if(options.knots) parameters.push(...options.knots)
+  const ordered=[...new Set(parameters)].sort((a,b)=>a-b)
+  for (const t of ordered.slice(1)) {
+    const sample = path(t),
       prev = samples.at(-1)
     samples.push({ ...sample, length: prev.length + distance(sample.inner, prev.inner) })
   }
   const total = samples.at(-1).length
   const stations = [0, total]
+  if(options.knots) for(const t of options.knots) stations.push(samples[ordered.indexOf(t)].length)
   if (options.continuous) {
     for (let d=options.spacing; d<total; d+=options.spacing) stations.push(d)
   } else if (simple) {
@@ -148,16 +153,28 @@ export function sidewalk(path, layers, k, segment, center = null, holes = [], st
     const idx = samples.findIndex((s, i) => i > 0 && s.length >= d)
     const a = samples[idx - 1],
       b = samples[idx]
-    const t = (idx - 1 + (d - a.length) / (b.length - a.length)) / divisions
+    const t = mix(ordered[idx-1],ordered[idx],(d - a.length) / (b.length - a.length || 1))
     const { inner, outer, amount, low } = path(t)
     // A skewed lot boundary must not rotate the curb cross section.
-    const before = path(t - 0.0001).inner
-    const after = path(t + 0.0001).inner
-    const [dx,dz] = options.tangent?.(t) ?? [after[0]-before[0],after[1]-before[1]]
+    // Only the profile normal is averaged. Keep the toe on every original
+    // vertex, including the breaks in direction on a polygonal return.
+    const step = options.knots?.length ? Math.min(.1,2*k.width/total) : .0001
+    const before = path(t - step).inner
+    const after = path(t + step).inner
+    let [dx,dz] = options.tangent?.(t) ?? [after[0]-before[0],after[1]-before[1]]
+    if(options.knots?.length&&options.tangent){
+      const dir=options.tangent(d<total/2?0:1)
+      const weight=clamp(1-Math.min(d,total-d)/(2*k.width))
+      if(dir&&weight){
+        const scale=Math.hypot(dx,dz)*(dx*dir[0]+dz*dir[1]<0?-1:1)
+        dx=mix(dx,dir[0]*scale,weight)
+        dz=mix(dz,dir[1]*scale,weight)
+      }
+    }
     const cross = dx * (outer[1] - inner[1]) - dz * (outer[0] - inner[0])
     const len = Math.hypot(dx, dz)
-    const scale = Math.sign(cross) / len
-    return { inner, outer, amount, low, nx: dz * scale, nz: -dx * scale, span: Math.abs(cross) / len }
+    const scale = Math.sign(cross) / (len || 1)
+    return { t, inner, outer, amount, low, nx: dz * scale, nz: -dx * scale, span: Math.abs(cross) / (len || 1) }
   }
   const damage = simple ? () => 0 : curbDetails(k, segment, total, stations, (d, random, behind, scale) => {
     const { inner, amount, low, nx, nz, span } = crossSection(d)
@@ -172,13 +189,14 @@ export function sidewalk(path, layers, k, segment, center = null, holes = [], st
     }
   })
   function section(d) {
-    const { inner, outer, amount, low, nx, nz, span } = crossSection(d)
+    const { t, inner, outer, amount, low, nx, nz, span } = crossSection(d)
+    options.parameters?.push(t)
     // At an unkerbed side street the walk and block must end together.
     const taper = options.taper ? clamp(span / (2 * k.width)) : 1
     const block = k.width * taper
     const offset = (x) => [inner[0] - nx * x, inner[1] - nz * x]
     const back = offset(block)
-    const width = distance(back, outer)
+    const width = options.run?.(d) ?? distance(back, outer)
     const inset = simple ? 0 :
       Math.max(0, 1 - Math.abs((d % k.length) - (k.length - k.joint * 0.5)) / (k.joint * 0.5)) * 0.0035
     const h = (mix(k.height, low, amount) - inset) * taper
@@ -256,17 +274,68 @@ function wall(layer, a, b) {
 
 // Keep the detailed intersection (including clipped paint and drain holes)
 // in its surveyed frame. Bend the already clipped approach vertices together.
-export function armAxis(data,i) {
+export function armAxis(data,i,fitted=data.connections?.arms.has(i)) {
   const arm=data.arms[i]
-  return approach(data.vectors.arms[i],point(i,arm.center,arm.end),point(i,0,1),
+  const axis=approach(data.vectors.arms[i],point(i,arm.center,arm.end),point(i,0,1),
     {tolerance:1.1,registrationTolerance:1.5,joinLength:50})
+  if(!data.boundaries) return axis
+  // Translate the full surveyed section together, preserving the curb
+  // profile and the intermediate vertices used by the shared junction port.
+  const offsets=Array(Math.ceil(axis.length)+1)
+  for(let s=0;s<=Math.ceil(axis.length);s++){
+    const f=axis.frame(s)
+    const a=data.boundaries(f,-1,arm.center-arm.back[0])
+    const b=data.boundaries(f,1,arm.back[1]-arm.center)
+    const width=arm.edges[1]-arm.edges[0]
+    if(a&&b&&a.inner!==a.outer&&b.inner!==b.outer &&
+       Math.abs(a.inner.d+b.inner.d-width)<1.5)
+      offsets[s]=(b.inner.d-a.inner.d-arm.edges[0]-arm.edges[1])/2+arm.center
+  }
+  // A connected arm stops short of the opening. Hold its last observed
+  // lateral registration up to the common cut instead of bending back.
+  const last=offsets.findLastIndex(Number.isFinite)
+  if(last>=0 && offsets.length-last<=12) offsets.fill(offsets[last],last+1)
+  const shifts=Array.from({length:Math.ceil(axis.length)+1},(_,i)=>{
+    if(offsets[i]==null) return 0
+    let fade=Math.min(1,i/14)
+    for(let k=1;k<=10;k++){
+      if((i>=k && offsets[i-k]==null)||(i+k<offsets.length && offsets[i+k]==null)){
+        fade=Math.min(fade,(k-1)/10)
+        break
+      }
+    }
+    return offsets[i]*fade
+  })
+  function frame(s){
+    const f=axis.frame(s), i=Math.floor(s)
+    const shift=mix(shifts[i]??0,shifts[i+1]??0,s-i)
+    const p=f.offset(shift)
+    const translated={...f,p,offset:u=>f.offset(u+shift)}
+    if(!fitted) return translated
+    const hits=[-1,1].map((side,j)=>data.boundaries(translated,side,Math.abs(arm.back[j]-arm.center)))
+    if(hits.some(h=>!h||h.inner===h.outer)) return translated
+    const width=data.curb.width
+    const half=data.markings.centerWidth/2
+    const controls=[arm.back[0],arm.edges[0]-width,arm.edges[0],arm.center-half,arm.center+half,arm.edges[1],arm.edges[1]+width,arm.back[1]].map(x=>x-arm.center)
+    const l=-hits[0].inner.d,r=hits[1].inner.d
+    const target=[-hits[0].outer.d,l-width,l,(l+r)/2-half,(l+r)/2+half,r,r+width,hits[1].outer.d]
+    const weight=clamp(s/2)
+    const offset=u=>{
+      let j=0
+      while(j<controls.length-2&&u>controls[j+1]) j++
+      const t=(u-controls[j])/(controls[j+1]-controls[j])
+      return translated.offset(mix(u,mix(target[j],target[j+1],t),weight))
+    }
+    return {...f,p:offset(0),offset}
+  }
+  return {...axis,frame}
 }
 function fitArms(data,layers) {
   for(let i=1;i<4;i++) {
     const arm=data.arms[i], axis=armAxis(data,i)
     const u=point(i,1,0), v=point(i,0,1)
     const cache=new Map()
-    for(const layer of [layers.road,layers.line,layers.walk,layers.concrete,layers.slab,layers.joint]) {
+    for(const layer of [layers.road,layers.line,layers.centerLine,layers.walk,layers.concrete,layers.slab,layers.joint]) {
       const p=layer.positions
       for(let k=0;k<p.length;k+=3) {
         const s=p[k]*v[0]+p[k+2]*v[1]-arm.end
@@ -297,6 +366,10 @@ export function build(data, mats, poleBases = []) {
 }
 
 export function* buildSteps(data, mats, poleBases = []) {
+  if(data.connections?.sections){
+    const {arms,corners}=data.connections.sections
+    data={...data,connections:data.connections,arms,corners}
+  }
   const layers = Object.fromEntries(Object.keys(mats).map((name) => [name, new Layer()]))
   const { road, slab } = layers
   const extension = data.extension?.meters ?? 0
@@ -373,7 +446,14 @@ export function* buildSteps(data, mats, poleBases = []) {
             const d = mix(arm.end, end, t)
             return { inner: at(edge, d), outer: at(arm.back[j], d), ...ramp(arm, side, d, k) }
           },
-          layers, k, i * 3 + j, null, [], arm.end, { simple: true, spacing: 2, endCap: !connection },
+          layers, k, i * 3 + j, null, [], arm.end, {
+            simple:true,spacing:2,endCap:!connection,
+            // Use the registered width for the existing 1.2% sidewalk crossfall.
+            run:connection&&((s)=>{
+              const f=connection.axis.frame(s)
+              return distance(f.offset(edge-arm.center),f.offset(arm.back[j]-arm.center))-k.width
+            }),
+          },
         )
       }
     }
@@ -393,7 +473,8 @@ export function* buildSteps(data, mats, poleBases = []) {
     sidewalk(curve, layers, k, i * 3 + 2, center)
     yield arm.name + '側の道路・歩道'
   }
-  paintRoad(road, layers.line, data)
+  layers.centerLine=new Layer()
+  paintRoad(road, layers.line, layers.centerLine, data)
   if((extension>0 || data.connections?.arms.size) && data.vectors?.arms) fitArms(data,layers)
   yield '道路標示'
   const group = new T.Group()
@@ -402,6 +483,7 @@ export function* buildSteps(data, mats, poleBases = []) {
     if (layer.positions.length) group.add(layer.mesh(name, mats[name]))
     yield '頂点・法線の生成'
   }
+  if(layers.centerLine.positions.length) group.add(layers.centerLine.mesh('center-line',mats.line))
   addManholes(layers.cover, group.getObjectByName('road'), data.covers)
   if (layers.cover.positions.length) group.add(layers.cover.mesh('cover', mats.cover))
   poleGrass(layers.grass, group.getObjectByName('walk'), poleBases, k)
