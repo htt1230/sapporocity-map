@@ -1,0 +1,44 @@
+{
+  "status": "blocked",
+  "target_id": "sassho-takuhoku-platform",
+  "score_100": null,
+  "max_applicable": 100,
+  "reviewed_iterations": 2,
+  "views": 1,
+  "unresolved_parts": [
+    "opposite-wall",
+    "station-sign-font",
+    "platform-geometry"
+  ],
+  "errors": [
+    "駅名標とホームの主要形状の十分な比較が未完了。"
+  ],
+  "pending": [
+    "score:shape",
+    "score:dimensions",
+    "score:parts",
+    "score:materials",
+    "score:details",
+    "score:signage",
+    "score:rendering",
+    "identity",
+    "dimensions",
+    "silhouette",
+    "major_parts",
+    "invented_equipment",
+    "lettering",
+    "duplicate_mesh",
+    "burial",
+    "floating"
+  ],
+  "warnings": [
+    "3 estimated or unknown parts, disclose before delivery"
+  ],
+  "remaining": [
+    "駅名標の書体と文字輪郭は未調査。写真取得はHTTP 429。",
+    "屋根・柱・梁と点字ブロックの形状や寸法の実写照合が不足。",
+    "背面壁の現況と終端は推定。",
+    "駅舎・鉄道設備の詳細修正は未実施。"
+  ],
+  "report_sha256": "91108623b9fabbebd6e19c61e7c4838827997f5b768f1f1c56664a711d317c02"
+}

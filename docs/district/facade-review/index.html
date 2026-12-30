@@ -1,0 +1,2152 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拓北7条2丁目　住宅の描画比較</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b22;color:#f6f6ef;font:16px/1.7 system-ui,sans-serif}
+main{max-width:1250px;margin:auto;padding:clamp(14px,3vw,34px)}a{color:#a1e4d9;text-underline-offset:4px}
+h1{font-size:clamp(22px,3vw,32px);margin:0}p,small{color:#bac7d1}p{margin:.7em 0}nav,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+select{font:inherit;border:1px solid #719092;background:#182e37;color:white;padding:6px;border-radius:6px}
+figure{margin:18px 0;position:relative;background:#1f323b;aspect-ratio:1180/576}
+img{width:100%;height:100%;object-fit:contain;display:block;position:absolute}
+#new{clip-path:inset(0 0 0 var(--split))}i{position:absolute;top:0;bottom:0;left:var(--split);border-left:2px solid white;box-shadow:0 0 6px #0006}
+span{position:absolute;top:.5em;background:#08141ecd;color:white;padding:.15em .65em;border-radius:3px;font-size:.85em}
+span:first-of-type{left:.6em}span:last-of-type{right:.6em}input[type=range]{display:block;width:100%;accent-color:#87d3c6;cursor:ew-resize;margin:0}
+footer{border-top:1px solid #33505c;padding-top:12px;margin-top:22px;font-size:.9em}input[type=file]{max-width:100%}
+</style>
+<main>
+<small>札幌市北区　／　拓北7条2丁目　　2026.12.29</small>
+<h1>住宅の描画比較</h1>
+<p>左右は同じ位置・画角で描画した3Dモデルです。資料と照合した範囲は視点ごとに記載しています。旧記録の視点と実写を見比べた視点を区別しています。</p>
+<nav><select id="shot" aria-label="撮影方向"></select><a id="house">住宅単体</a><a id="source" target="_blank" rel="noopener noreferrer">Google マップで元の参照先を開く ↗</a></nav>
+<figure style="--split:50%">
+<img id="old" alt="変更前のモデル"><img id="new" alt="変更後のモデル"><i></i>
+<span id="left">修正前</span><span>修正後</span>
+</figure>
+<input id="slider" type="range" aria-label="比較境界" value="50" min="0" max="100">
+<p id="detail"></p>
+<small>比較用の写真はご自身で撮影したもの、または使用許諾のあるものに限ります。選択した画像はこの画面だけで開きます。視点の自動補正はありません。</small>
+<footer><label>左側に写真を表示　<input id="photo" type="file" accept="image/jpeg,image/png,image/webp"></label><a id="camera" href="after/audit.json">カメラ記録</a><a href="../../../samples/housing/index.html">全133棟</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const views={
+  "reviewhistcream": {
+    "no": "012",
+    "name": "012　縦張りと上階窓（再照合）",
+    "listing": true,
+    "ratio": "800/516",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=Na8Sd23EtqaNl1iqmOda6g&heading=201&pitch=8&fov=75",
+    "note": "Google Street View 2016-08。2010・2016年の淡い縦張り、軒下の小口、横長の上階窓と西寄りの入口、道路に張り出す白い横張り。 玄関奥と張り出しの用途、背面・上階の奥行は未確定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewhistdoor": {
+    "no": "012",
+    "name": "012　入口と庇（再照合）",
+    "listing": true,
+    "ratio": "800/516",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=Ni1Seb1M_iDiwD90MfH4BQ&heading=201&pitch=8&fov=75",
+    "note": "Google Street View 2010-10。2010・2016年の淡い縦張り、軒下の小口、横長の上階窓と西寄りの入口、道路に張り出す白い横張り。 玄関奥と張り出しの用途、背面・上階の奥行は未確定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewhistred": {
+    "no": "019",
+    "name": "019　旧宅・赤い下屋と車庫（再照合）",
+    "listing": true,
+    "ratio": "800/516",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=cOqbWt7hMHVFm7PK_I62Ow&heading=192&pitch=9&fov=75",
+    "note": "Google Street View 2016-08。2016年旧宅。赤い屋根と下屋、角煙突、左の切妻風除室、大小の引違い、低い塀、西の巻上戸。 2022年の黒い建物とは別。後退した上階の位置、塀とラティス、屋根裏側は概略。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewhistgarage": {
+    "no": "019",
+    "name": "019　旧宅・車庫と玄関（再照合）",
+    "listing": true,
+    "ratio": "800/516",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=70BDmxlXhquRpXFHPzJgiQ&heading=192&pitch=9&fov=75",
+    "note": "Google Street View 2010-10。2016年旧宅。赤い屋根と下屋、角煙突、左の切妻風除室、大小の引違い、低い塀、西の巻上戸。 2022年の黒い建物とは別。後退した上階の位置、塀とラティス、屋根裏側は概略。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewhistbars": {
+    "no": "131",
+    "name": "131　旧宅・面格子と風除室（再照合）",
+    "listing": true,
+    "ratio": "800/516",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=QtSshPX73hMUtHxvaLjsbQ&heading=153&pitch=7&fov=75",
+    "note": "Google Street View 2016-08。2016・2022年旧宅。白横張り、赤茶の片流れ、格子窓と風除室、側面の角煙突・小扉。 2024年と異なる。低い張出しと一部窓の奥行、設備の帰属未確定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewhistslope": {
+    "no": "131",
+    "name": "131　旧宅・片流れの屋根（再照合）",
+    "listing": true,
+    "ratio": "800/516",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=hcV7wKMfzdadfK0M-Vno8w&heading=153&pitch=7&fov=75",
+    "note": "Google Street View 2022-10。2016・2022年旧宅。白横張り、赤茶の片流れ、格子窓と風除室、側面の角煙突・小扉。 2024年と異なる。低い張出しと一部窓の奥行、設備の帰属未確定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewhistaqua": {
+    "no": "050",
+    "name": "050　旧宅・北面の引違い（再照合）",
+    "listing": true,
+    "ratio": "800/516",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=_KZyj6HuHLgix-iSi3NjBQ&heading=165&pitch=8&fov=75",
+    "note": "Google Street View 2016-08。2015～2022年旧宅。水色の壁、左端の赤茶扉と庇、上下各二組の引違い、右下の植込み、東側小窓。 2024年空地。剥離範囲、側面奥、屋根の奥側は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewhistblue": {
+    "no": "050",
+    "name": "050　旧宅・小庇（再照合）",
+    "listing": true,
+    "ratio": "800/516",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=O72TRFUTBDouKUgbQqejnw&heading=165&pitch=8&fov=75",
+    "note": "Google Street View 2015-06。2015～2022年旧宅。水色の壁、左端の赤茶扉と庇、上下各二組の引違い、右下の植込み、東側小窓。 2024年空地。剥離範囲、側面奥、屋根の奥側は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewhistentrance": {
+    "no": "098",
+    "name": "098　旧宅・入口と妻面（再照合）",
+    "listing": true,
+    "ratio": "800/516",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=6DQMbsooshrA5rLBdjHbVg&heading=154&pitch=8&fov=75",
+    "note": "Google Street View 2022-10。2015・2022年旧宅。横張りの白い妻面、東端の庇と玄関、西壁の上下窓と角煙突。 2024年の空地と区別。玄関ポーチの段数、タンク位置、窓の隠れ部分は未確定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewhiststack": {
+    "no": "098",
+    "name": "098　旧宅・西側の煙突（再照合）",
+    "listing": true,
+    "ratio": "800/516",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=OcBShfj61Uhtb9VEjGCsTg&heading=154&pitch=8&fov=75",
+    "note": "Google Street View 2015-10。2015・2022年旧宅。横張りの白い妻面、東端の庇と玄関、西壁の上下窓と角煙突。 2024年の空地と区別。玄関ポーチの段数、タンク位置、窓の隠れ部分は未確定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewhistwhite": {
+    "no": "068",
+    "name": "068　旧宅・横張りと見切り（再照合）",
+    "listing": true,
+    "ratio": "800/516",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=1wHBgBAmi5RflUbeF-fEEQ&heading=100&pitch=7&fov=75",
+    "note": "Google Street View 2022-10。2016・2022年。白い横張りと胴差、上の手すり窓、下の引違いと欄間、シャッター。 公園からの暫定縦開口を再照合。車庫の境界、パラペット奥と背面不明。2024年と異なる。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewhistgarden": {
+    "no": "068",
+    "name": "068　旧宅・上階の窓手すり（再照合）",
+    "listing": true,
+    "ratio": "800/516",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=uzfeV8fhTOEGHZZ3i4QNgA&heading=100&pitch=7&fov=75",
+    "note": "Google Street View 2016-08。2016・2022年。白い横張りと胴差、上の手すり窓、下の引違いと欄間、シャッター。 公園からの暫定縦開口を再照合。車庫の境界、パラペット奥と背面不明。2024年と異なる。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewhistold": {
+    "no": "079",
+    "name": "079　旧宅・下屋と車庫（再照合）",
+    "listing": true,
+    "ratio": "800/516",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CPlrBNHVmr7nFHWfb81wDQ&heading=181&pitch=7&fov=75",
+    "note": "Google Street View 2016-08。2016年旧宅の淡い横張り、下屋の破風、茶系の風除室、上階窓と手前の白い波板車庫。 2022年工事・2024年黒色新築とは別。PLATEAUの1階属性と上部窓の関係、車庫奥行は未確定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewhistporch": {
+    "no": "019",
+    "name": "019　旧宅・ガラス風除室（再照合）",
+    "listing": true,
+    "ratio": "800/516",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=QtSshPX73hMUtHxvaLjsbQ&heading=243&pitch=6&fov=75",
+    "note": "Google Street View 2016-08。2016年旧宅。赤い屋根と下屋、角煙突、左の切妻風除室、大小の引違い、低い塀、西の巻上戸。 2022年の黒い建物とは別。後退した上階の位置、塀とラティス、屋根裏側は概略。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewhistredside": {
+    "no": "019",
+    "name": "019　旧宅・切妻の庇（再照合）",
+    "listing": true,
+    "ratio": "800/516",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=cOqbWt7hMHVFm7PK_I62Ow&heading=140&pitch=7&fov=75",
+    "note": "Google Street View 2016-08。2016年旧宅。赤い屋根と下屋、角煙突、左の切妻風除室、大小の引違い、低い塀、西の巻上戸。 2022年の黒い建物とは別。後退した上階の位置、塀とラティス、屋根裏側は概略。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewhistbarside": {
+    "no": "131",
+    "name": "131　旧宅・西側面（再照合）",
+    "listing": true,
+    "ratio": "800/516",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=2b4eO_M015L8ED1yehTZ5w&heading=140&pitch=7&fov=75",
+    "note": "Google Street View 2022-10。2016・2022年旧宅。白横張り、赤茶の片流れ、格子窓と風除室、側面の角煙突・小扉。 2024年と異なる。低い張出しと一部窓の奥行、設備の帰属未確定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewhistaquafront": {
+    "no": "050",
+    "name": "050　旧宅・水色の壁と四つの窓（再照合）",
+    "listing": true,
+    "ratio": "800/516",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=2SxfwU3W_d63gEDS1pmkWw&heading=225&pitch=10&fov=75",
+    "note": "Google Street View 2022-10。2015～2022年旧宅。水色の壁、左端の赤茶扉と庇、上下各二組の引違い、右下の植込み、東側小窓。 2024年空地。剥離範囲、側面奥、屋根の奥側は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewhistoldfront": {
+    "no": "079",
+    "name": "079　旧宅・下屋の破風と入口（再照合）",
+    "listing": true,
+    "ratio": "800/516",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CPlrBNHVmr7nFHWfb81wDQ&heading=205&pitch=7&fov=75",
+    "note": "Google Street View 2016-08。2016年旧宅の淡い横張り、下屋の破風、茶系の風除室、上階窓と手前の白い波板車庫。 2022年工事・2024年黒色新築とは別。PLATEAUの1階属性と上部窓の関係、車庫奥行は未確定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewrnfront": {
+    "no": "079",
+    "name": "079　隣棟間の黒い北面・暫定（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=3t1WOLTkU1LYiFfg3kEkQw&heading=180&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。北から2方向で東隣の淡褐色シャッターと西隣の低い物置の間を照合。黒い北面の上窓2組、下の細い横窓と玄関脇の縦窓、黒い駐車屋根。 敷地位置での暫定割付。元の1965年1階という属性と現況の上下開口の関係、建替え有無は未確定。高さ・階数は保持。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewrnside": {
+    "no": "079",
+    "name": "079　黒い駐車屋根（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=VyHWs8HCMK_a0DR83ULO1g&heading=207&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。北から2方向で東隣の淡褐色シャッターと西隣の低い物置の間を照合。黒い北面の上窓2組、下の細い横窓と玄関脇の縦窓、黒い駐車屋根。 敷地位置での暫定割付。元の1965年1階という属性と現況の上下開口の関係、建替え有無は未確定。高さ・階数は保持。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewrshut": {
+    "no": "017",
+    "name": "017　4組の開口とシャッター（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=uX7jbhMT3iYfDjLhk36opw&heading=167&pitch=7&fov=90",
+    "note": "Google Street View 2024-06。北の黄土色の壁に上下4組ずつの2枚窓、下に幅の違う白いシャッター4枚。東は配管と設備のみ。 古い資料の東小窓は今回見えず旧記録に保持。シャッター個々の幅や階数区分は暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewrabh": {
+    "no": "017",
+    "name": "017　東の配管（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=SSLu7ZDzGJIZagGu_-j7QQ&heading=293&pitch=7&fov=90",
+    "note": "Google Street View 2024-06。北の黄土色の壁に上下4組ずつの2枚窓、下に幅の違う白いシャッター4枚。東は配管と設備のみ。 古い資料の東小窓は今回見えず旧記録に保持。シャッター個々の幅や階数区分は暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewrabhn": {
+    "no": "017",
+    "name": "017　東と北の取合い（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=eRrnUT6s1RxZSSCsBEyxwQ&heading=222&pitch=7&fov=90",
+    "note": "Google Street View 2024-06。北の黄土色の壁に上下4組ずつの2枚窓、下に幅の違う白いシャッター4枚。東は配管と設備のみ。 古い資料の東小窓は今回見えず旧記録に保持。シャッター個々の幅や階数区分は暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewraeb": {
+    "no": "041",
+    "name": "041　2枚のシャッター（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=78DWXtM6jNAM_zUJ0n-vmQ&heading=277&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。東の赤褐色壁、下の2連シャッター、左の上下横窓、右の細窓と奥の玄関。 右の玄関ポーチと階段の奥行、左上の開口の端部未確定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewrsun": {
+    "no": "027",
+    "name": "027　ガラス囲い（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=onEqEPtFIF44RoUaOI1lrg&heading=251&pitch=7&fov=90",
+    "note": "Google Street View 2024-06。東のガラス囲い、浅い庇と上の片開き、左の上下縦窓。 外周の東側の凹凸と玄関囲いの出幅、手前の白車庫の帰属は未確定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewrach": {
+    "no": "027",
+    "name": "027　奥の窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=onEqEPtFIF44RoUaOI1lrg&heading=287&pitch=7&fov=90",
+    "note": "Google Street View 2024-06。東のガラス囲い、浅い庇と上の片開き、左の上下縦窓。 外周の東側の凹凸と玄関囲いの出幅、手前の白車庫の帰属は未確定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewrabg": {
+    "no": "016",
+    "name": "016　張出しと開放車庫（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=9xbJuOEs02SN_fIDXL7uWg&heading=275&pitch=7&fov=90",
+    "note": "Google Street View 2024-06。東側の右に開口した車庫、左の張り出し窓、間のガラス入口と段。 階段とサッシ寸法、植栽の陰、左奥の上階と白い囲いは暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewraed": {
+    "no": "043",
+    "name": "043　三角の妻窓と小窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=oXQ_SdaHrPVDzwbNJ496GQ&heading=278&pitch=7&fov=90",
+    "note": "Google Street View 2024-06。東の淡黄の妻壁。頂部は左右2枚の三角形、その下に四角い窓が4列2段、右の玄関と駐車屋根。 妻の枠幅、車庫奥と屋根勾配、隣接する物置の帰属は暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewraef": {
+    "no": "045",
+    "name": "045　透かし塀と4縦窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=wIugX4vcvMPhly2QKak9uQ&heading=283&pitch=7&fov=90",
+    "note": "Google Street View 2024-06。東面の上部に小さな縦長窓が2組各2枚、下に2連窓と小窓。透かしブロック塀。 壁の凹凸、古い公園写真との色差、奥の接続は暫定。 東の縦窓位置に合わせて北の下屋の出を縮小。北西部の長さは要再検証。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewraei": {
+    "no": "048",
+    "name": "048　西の連窓と車庫（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=BfdPBfT9_1qHMlVFRSvWDg&heading=93&pitch=7&fov=90",
+    "note": "Google Street View 2024-06。公園反対側の西壁は白い横張り、上方に小さな横窓、下にも連窓と手前の白い車庫。 屋根西端は低く見える。公園側の傾斜と反対側の接続、車庫の帰属は暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewrajc": {
+    "no": "092",
+    "name": "092　上階の2連窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=yU0HklP4mba482C1aOBr7w&heading=95&pitch=7&fov=90",
+    "note": "Google Street View 2024-06。紺の西壁の高い位置に白い引違い窓が横に2組。右下は車庫の屋根で遮蔽。 手前の車庫と壁の接続、北側の窓と軒の出は推定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewraig": {
+    "no": "086",
+    "name": "086　南の窓と庇（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=wWYg3v512hEjOMRgrqjnVw&heading=348&pitch=7&fov=90",
+    "note": "Google Street View 2024-06。南側の灰茶と白の張り分け、上階の横桟3段と横窓、白い駐車屋根。東にも横桟と縦の窓。 屋根下の奥の扉、隣との境界、凹部奥の下階は一部遮蔽。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewrside": {
+    "no": "086",
+    "name": "086　東の3段窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=3h71fvzm4bOTt8fdF06U5Q&heading=314&pitch=7&fov=90",
+    "note": "Google Street View 2024-06。南側の灰茶と白の張り分け、上階の横桟3段と横窓、白い駐車屋根。東にも横桟と縦の窓。 屋根下の奥の扉、隣との境界、凹部奥の下階は一部遮蔽。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewrajds": {
+    "no": "093",
+    "name": "093　上階の格子窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=wWYg3v512hEjOMRgrqjnVw&heading=322&pitch=7&fov=90",
+    "note": "Google Street View 2024-06。南面の左半分は淡色。上階の格子窓と下の掃き出し、右半は炭色で上下横窓。凹部の奥に扉。 街路樹と屋根に重なり扉脇、上階の窓幅と仕上げは暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewrajd": {
+    "no": "093",
+    "name": "093　南側の張り分けと入口（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=97_YyOVmm-K3rJZtGCdA8A&heading=35&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。南面の左半分は淡色。上階の格子窓と下の掃き出し、右半は炭色で上下横窓。凹部の奥に扉。 街路樹と屋根に重なり扉脇、上階の窓幅と仕上げは暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlbox": {
+    "no": "088",
+    "name": "088　玄関上のバルコニーと左の白い張り分け（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=eAWR97UF3S76rDNRTDnblA&heading=271&pitch=7&fov=90",
+    "note": "Google Street View 2024-06。東面左に白い帯と上下窓、右は赤味の暗色、奥まった玄関上にバルコニー。 玄関の奥行と右の柱、隣棟境界は暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlgrey": {
+    "no": "069",
+    "name": "069　出窓の上下と風除室（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=WCxJ7nSrkrhap4iYfus1-g&heading=279&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。濃い紫灰、左の白枠出窓上下と右手の風除室。南の長い屋根付き通路。 カーポートの長さ、風除室が前に出る量は暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlsmall": {
+    "no": "039",
+    "name": "039　段になった東面の小窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=FQXKbo6x754tBP4iwNi-6Q&heading=259&pitch=7&fov=90",
+    "note": "Google Street View 2024-06。濃色タイル調の壁。道路に向く下階の高さが違う窓、奥まった入口。 上階北側はメニューと重なり未確認。入口の段差と奥行も暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlport": {
+    "no": "039",
+    "name": "039　奥まった入口と駐車屋根（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=4XweENpSJ1yp34UsYQXWIA&heading=265&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。濃色タイル調の壁。道路に向く下階の高さが違う窓、奥まった入口。 上階北側はメニューと重なり未確認。入口の段差と奥行も暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlblack": {
+    "no": "129",
+    "name": "129　縦張りと上下の横スリット（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=SSLu7ZDzGJIZagGu_-j7QQ&heading=119&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。黒褐色の縦張りの張出し、横長の上下スリットと手前の庭木。 植栽で入口は遮蔽。隣の駐車屋根の帰属と現況外周は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlvans": {
+    "no": "065",
+    "name": "065　高基礎と側面（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=39rwAXLqJiOqlP33tnUFiQ&heading=102&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。白い外壁と高基礎。右端にシャッターと小さな庇付き縦出窓が上下、左にガラス階段室。 左上と階段の奥は未確認。切妻と庇の位置関係は暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlbay": {
+    "no": "065",
+    "name": "065　庇付き出窓と入口の階段室（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=FQXKbo6x754tBP4iwNi-6Q&heading=91&pitch=7&fov=90",
+    "note": "Google Street View 2024-06。白い外壁と高基礎。右端にシャッターと小さな庇付き縦出窓が上下、左にガラス階段室。 左上と階段の奥は未確認。切妻と庇の位置関係は暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlvest": {
+    "no": "023",
+    "name": "023　風除室と上階横窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=4XweENpSJ1yp34UsYQXWIA&heading=213&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。濃い灰紫、前に出た暗色サッシの風除室、横窓、北の小窓。 東面の左側と風除室奥は一部しか見えない。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlhigh": {
+    "no": "031",
+    "name": "031　高基礎と南側の入口（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=MPU4vUkd0WMdKIXXJF0FYg&heading=319&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。グレー縦張りの平屋と高基礎、濃色の軒。東に水平窓、南に入口。 南は斜め視認で入口と窓の比率が暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlcorr": {
+    "no": "031",
+    "name": "031　縦張りと横窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=oxO605X85BnrlFblGF9yyA&heading=256&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。グレー縦張りの平屋と高基礎、濃色の軒。東に水平窓、南に入口。 南は斜め視認で入口と窓の比率が暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlbrick": {
+    "no": "011",
+    "name": "011　玄関と塀（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=oc4y8JvLRbd-ovmPvjs8Hw&heading=190&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。浅いベージュの細かい目地、向かって左の茶色い入口、右側の暗色枠の横窓3組と透かし塀。 上階、塀の透かし形状、玄関の奥は未確定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlblock": {
+    "no": "011",
+    "name": "011　北面の窓列（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=lMVo5B9R6dOnClJQiHi3sA&heading=232&pitch=7&fov=90",
+    "note": "Google Street View 2024-06。浅いベージュの細かい目地、向かって左の茶色い入口、右側の暗色枠の横窓3組と透かし塀。 上階、塀の透かし形状、玄関の奥は未確定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlwood": {
+    "no": "006",
+    "name": "006　道路側の植栽と開口（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CUjBtnyZjfR2UOPT-Jrs3Q&heading=175&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。淡いクリーム色、北の横窓列と暗い扉、右の幅広い窓と前庭の高木。 用途と奥の増築部、樹木に隠れた壁と窓は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlrow": {
+    "no": "006",
+    "name": "006　北側の窓と扉（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=riIsWnKbpTMJKcF7SBilxQ&heading=219&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。淡いクリーム色、北の横窓列と暗い扉、右の幅広い窓と前庭の高木。 用途と奥の増築部、樹木に隠れた壁と窓は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlsidedoor": {
+    "no": "115",
+    "name": "115　西側の青い扉と窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=6H2Jwx_zeyyxQGWWLFTzvQ&heading=119&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。灰白の切妻、白い窓枠と青い片開き扉、北妻上部の窓。 金属屋根勾配と煙突位置は未確定。南端の小屋は帰属不明。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlold": {
+    "no": "106",
+    "name": "106　道路側のガラスの玄関（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=hdc1jwhP_AJ2hgxtsNc7JQ&heading=93&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。白い外壁。右のガラス風除室と縦窓2枚、左の横窓と低い塀、隣接する白い車庫。 上階の開口・屋根、車庫の奥行と帰属は暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlladder": {
+    "no": "040",
+    "name": "040　梯子と木調の帯（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=ocI23VJZ7LfF8Ajpr9uHMw&heading=50&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。濃い外壁に縦長の木調張り分け、黒枠横窓、梯子、手前の濃い車庫。 車庫裏の入口と北の低層部は未確認。北隣の桃色は別外周（FGD配列120）で対象外。 北隣との間の駐車屋根はFGD185、高さと帰属は暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewltan": {
+    "no": "040",
+    "name": "040　隣接する別棟との区別（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=WCxJ7nSrkrhap4iYfus1-g&heading=97&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。濃い外壁に縦長の木調張り分け、黒枠横窓、梯子、手前の濃い車庫。 車庫裏の入口と北の低層部は未確認。北隣の桃色は別外周（FGD配列120）で対象外。 北隣との間の駐車屋根はFGD185、高さと帰属は暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlsteel": {
+    "no": "040",
+    "name": "040　張り分け上部と横窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=ocI23VJZ7LfF8Ajpr9uHMw&heading=59&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。濃い外壁に縦長の木調張り分け、黒枠横窓、梯子、手前の濃い車庫。 車庫裏の入口と北の低層部は未確認。北隣の桃色は別外周（FGD配列120）で対象外。 北隣との間の駐車屋根はFGD185、高さと帰属は暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlshed": {
+    "no": "040",
+    "name": "040　南側の車庫と082の北面（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=ocI23VJZ7LfF8Ajpr9uHMw&heading=86&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。濃い外壁に縦長の木調張り分け、黒枠横窓、梯子、手前の濃い車庫。 車庫裏の入口と北の低層部は未確認。北隣の桃色は別外周（FGD配列120）で対象外。 北隣との間の駐車屋根はFGD185、高さと帰属は暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlwhite": {
+    "no": "082",
+    "name": "082　縦窓とブロック塀（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=oxO605X85BnrlFblGF9yyA&heading=97&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。白い縦目地、暗い細枠、右端に縦長窓、左寄りの小窓上下と北の横窓、透かしブロック塀。 電柱の陰と南の入口は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlwall": {
+    "no": "082",
+    "name": "082　西面と電柱の位置関係（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=oxO605X85BnrlFblGF9yyA&heading=56&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。白い縦目地、暗い細枠、右端に縦長窓、左寄りの小窓上下と北の横窓、透かしブロック塀。 電柱の陰と南の入口は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlentry": {
+    "no": "106",
+    "name": "106　風除室と2枚の細窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=hdc1jwhP_AJ2hgxtsNc7JQ&heading=63&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。白い外壁。右のガラス風除室と縦窓2枚、左の横窓と低い塀、隣接する白い車庫。 上階の開口・屋根、車庫の奥行と帰属は暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlroof": {
+    "no": "115",
+    "name": "115　北妻の開口（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=6H2Jwx_zeyyxQGWWLFTzvQ&heading=87&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。灰白の切妻、白い窓枠と青い片開き扉、北妻上部の窓。 金属屋根勾配と煙突位置は未確定。南端の小屋は帰属不明。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlsteps": {
+    "no": "065",
+    "name": "065　入口ガラスの奥の階段（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=FQXKbo6x754tBP4iwNi-6Q&heading=137&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。白い外壁と高基礎。右端にシャッターと小さな庇付き縦出窓が上下、左にガラス階段室。 左上と階段の奥は未確認。切妻と庇の位置関係は暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlnorth": {
+    "no": "031",
+    "name": "031　灰色の側壁と小窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=ocI23VJZ7LfF8Ajpr9uHMw&heading=216&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。グレー縦張りの平屋と高基礎、濃色の軒。東に水平窓、南に入口。 南は斜め視認で入口と窓の比率が暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlcourt": {
+    "no": "039",
+    "name": "039　東の凹部と入口（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=4XweENpSJ1yp34UsYQXWIA&heading=321&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。濃色タイル調の壁。道路に向く下階の高さが違う窓、奥まった入口。 上階北側はメニューと重なり未確認。入口の段差と奥行も暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlcream": {
+    "no": "006",
+    "name": "006　扉と横窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=riIsWnKbpTMJKcF7SBilxQ&heading=230&pitch=8&fov=90",
+    "note": "Google Street View 2024-06。淡いクリーム色、北の横窓列と暗い扉、右の幅広い窓と前庭の高木。 用途と奥の増築部、樹木に隠れた壁と窓は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlreturn": {
+    "no": "082",
+    "name": "082　東側道路からの妻側の見通し（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=oxO605X85BnrlFblGF9yyA&heading=47&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。白い縦目地、暗い細枠、右端に縦長窓、左寄りの小窓上下と北の横窓、透かしブロック塀。 電柱の陰と南の入口は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlrail": {
+    "no": "042",
+    "name": "042　上階2組の窓と白い手すり（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=lMVo5B9R6dOnClJQiHi3sA&heading=282&pitch=7&fov=90",
+    "note": "Google Street View 2024-06。クリームの縦目地と白い水平手すり、南2階の掃き出し2組と下窓、西の低層部、生け垣と赤葉の木。 東側は旧資料を維持。生垣の奥、屋根勾配と張り出し量は暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlhedge": {
+    "no": "042",
+    "name": "042　生垣と低い西側の屋根（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=03gflZjxD-9SaPCKEM6EmA&heading=338&pitch=7&fov=90",
+    "note": "Google Street View 2024-06。クリームの縦目地と白い水平手すり、南2階の掃き出し2組と下窓、西の低層部、生け垣と赤葉の木。 東側は旧資料を維持。生垣の奥、屋根勾配と張り出し量は暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlblue": {
+    "no": "062",
+    "name": "062　青い屋根とシャッター（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=EeGn26szX5QTOH5OXTPCXA&heading=186&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。白い壁、青の切妻、北妻の引違い上窓、東面は小庇と横窓、北寄りにシャッター。従来の西面上窓を北妻に訂正。 車庫と母屋の境界が一体のL形外周で、庇・車庫上の屋根の分離と奥行は暫定。手前の青い小屋は未確定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlbluegable": {
+    "no": "062",
+    "name": "062　妻窓と手前の小屋（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=GuAPkgZ2H_yNDgsILoRNeA&heading=159&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。白い壁、青の切妻、北妻の引違い上窓、東面は小庇と横窓、北寄りにシャッター。従来の西面上窓を北妻に訂正。 車庫と母屋の境界が一体のL形外周で、庇・車庫上の屋根の分離と奥行は暫定。手前の青い小屋は未確定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlbluehood": {
+    "no": "062",
+    "name": "062　庇がついた東面の横窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=nj-69yjqUYrFp5SmK4_ouw&heading=322&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。白い壁、青の切妻、北妻の引違い上窓、東面は小庇と横窓、北寄りにシャッター。従来の西面上窓を北妻に訂正。 車庫と母屋の境界が一体のL形外周で、庇・車庫上の屋根の分離と奥行は暫定。手前の青い小屋は未確定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlbluewest": {
+    "no": "062",
+    "name": "062　北西から見た妻の窓と隣棟の重なり（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=AsfM5sn6btxvtviNX7ILyA&heading=85&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。白い壁、青の切妻、北妻の引違い上窓、東面は小庇と横窓、北寄りにシャッター。従来の西面上窓を北妻に訂正。 車庫と母屋の境界が一体のL形外周で、庇・車庫上の屋根の分離と奥行は暫定。手前の青い小屋は未確定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewsttree": {
+    "no": "055",
+    "name": "055　低い前面と奥の二階（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=AHYrc0Rio6lZEgp3Fx5f1Q&heading=102&pitch=7&fov=90",
+    "note": "Google Street View 2024-06。浅い石目と左寄りの奥まった木の玄関、右の二枚窓。手前の屋根が低い。 上部窓は一部のみ。屋根の四隅の勾配と奥の棟は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewstrail": {
+    "no": "055",
+    "name": "055　玄関周り（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=c6r2DTqrA3HqHVjjgSKFvg&heading=86&pitch=7&fov=90",
+    "note": "Google Street View 2024-06。浅い石目と左寄りの奥まった木の玄関、右の二枚窓。手前の屋根が低い。 上部窓は一部のみ。屋根の四隅の勾配と奥の棟は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewstporch": {
+    "no": "110",
+    "name": "110　手すりと庭木（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=c6r2DTqrA3HqHVjjgSKFvg&heading=119&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。赤茶タイルと白い格子状の風除室。右の張出し窓と上の手すり。 上階は画面表示に隠れ、庇と柵の位置は概略。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewstside": {
+    "no": "110",
+    "name": "110　ガラスの入口と隣家（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=oFVgP9raVd7NsusGN0RQPg&heading=96&pitch=7&fov=90",
+    "note": "Google Street View 2024-06。赤茶タイルと白い格子状の風除室。右の張出し窓と上の手すり。 上階は画面表示に隠れ、庇と柵の位置は概略。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewstarch": {
+    "no": "071",
+    "name": "071　二層のアーチと高基礎（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=oFVgP9raVd7NsusGN0RQPg&heading=265&pitch=7&fov=90",
+    "note": "Google Street View 2024-06。高床、右側の二層通しのアーチ、左の車庫の上に黒い柵と上下の開口。 手すり奥の踊り場、アーチの曲率と基礎高さは暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewstcream": {
+    "no": "071",
+    "name": "071　南東側からの張出し（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=GOt42-USVzkBQV3l9uxekg&heading=289&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。高床、右側の二層通しのアーチ、左の車庫の上に黒い柵と上下の開口。 手すり奥の踊り場、アーチの曲率と基礎高さは暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewstmeter": {
+    "no": "071",
+    "name": "071　街路の見通し（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=c6r2DTqrA3HqHVjjgSKFvg&heading=244&pitch=8&fov=90",
+    "note": "Google Street View 2024-06。高床、右側の二層通しのアーチ、左の車庫の上に黒い柵と上下の開口。 手すり奥の踊り場、アーチの曲率と基礎高さは暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewstwhite": {
+    "no": "038",
+    "name": "038　西の縦小窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=GOt42-USVzkBQV3l9uxekg&heading=113&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。白壁に黒い小さな縦窓と右側の入口。北に淡色車庫。 車庫は隣棟との間で所属不明。玄関形状と屋根奥は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewstpanel": {
+    "no": "114",
+    "name": "114　横に連続する窓と腰板（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=IOHG3kMZIXbiNJbzQxF6Pg&heading=76&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。薄いグレーの段違いの屋根、上階の連窓と木調腰板、左の白い小窓。 木調部の正確な範囲と設備配管は保留。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewstgreen": {
+    "no": "087",
+    "name": "087　玄関と小窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=IOHG3kMZIXbiNJbzQxF6Pg&heading=266&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。右に濃色ガラスの囲いと袖壁、左に黒枠の窓。南側にも二窓。 上階の範囲と南奥の窓は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewstglaze": {
+    "no": "087",
+    "name": "087　南面とガラス囲い（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=7ZrVWs0Pl9ERqGLMB-Lo7Q&heading=302&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。右に濃色ガラスの囲いと袖壁、左に黒枠の窓。南側にも二窓。 上階の範囲と南奥の窓は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewstshed": {
+    "no": "113",
+    "name": "113　車庫と上段の小窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=7ZrVWs0Pl9ERqGLMB-Lo7Q&heading=109&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。細かいベージュの横張り、左の小窓二枚と右の縦窓、庭木と白い車庫。 低い窓は一部遮蔽。車庫屋根の曲面と奥行は仮。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewstslant": {
+    "no": "113",
+    "name": "113　西に並ぶ黒枠（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=BkJSeVLDGbaljfAmG0j81Q&heading=75&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。細かいベージュの横張り、左の小窓二枚と右の縦窓、庭木と白い車庫。 低い窓は一部遮蔽。車庫屋根の曲面と奥行は仮。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewstdormer": {
+    "no": "125",
+    "name": "125　白い玄関アーチと屋根窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=GOt42-USVzkBQV3l9uxekg&heading=242&pitch=8&fov=90",
+    "note": "Google Street View 2024-06。淡い緑の横張り、切妻の上の小窓、白いアーチの入口。左右に白枠の縦連窓。 北側の小窓数、天窓の奥行、青い物置と舗装は未確定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewebrick": {
+    "no": "051",
+    "name": "051　高床車庫と階段室（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=xvyJy4s1Bx5eIQLpztjVBg&heading=130&pitch=7&fov=90",
+    "note": "Google Street View 2024-06。赤茶の外壁、白い高基礎と西のシャッター。上に出窓、脇に縦長のガラス入口。北の小窓。 ガラスの階段室の奥、北側上階の窓は遮蔽。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewebrickwall": {
+    "no": "051",
+    "name": "051　北側の基礎と塀（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=0rTBscVKID06mtxmL6v2IA&heading=211&pitch=7&fov=90",
+    "note": "Google Street View 2024-06。赤茶の外壁、白い高基礎と西のシャッター。上に出窓、脇に縦長のガラス入口。北の小窓。 ガラスの階段室の奥、北側上階の窓は遮蔽。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewebrickupper": {
+    "no": "051",
+    "name": "051　横長の上段窓と小窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=0rTBscVKID06mtxmL6v2IA&heading=130&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。赤茶の外壁、白い高基礎と西のシャッター。上に出窓、脇に縦長のガラス入口。北の小窓。 ガラスの階段室の奥、北側上階の窓は遮蔽。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewecream": {
+    "no": "022",
+    "name": "022　車庫と右の大窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=eOBLhavvqdT0Z4ySQ7GTXA&heading=15&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。幅の広い鼻隠し。左の車庫上にサッシ囲い、中央に透明の囲い、右の上下窓。 玄関の奥と高低差、囲いの幅は仮。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "revieweglass": {
+    "no": "022",
+    "name": "022　シャッター上の囲い（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=eOBLhavvqdT0Z4ySQ7GTXA&heading=335&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。幅の広い鼻隠し。左の車庫上にサッシ囲い、中央に透明の囲い、右の上下窓。 玄関の奥と高低差、囲いの幅は仮。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "revieweplants": {
+    "no": "122",
+    "name": "122　北の庭木と低塀（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=nF840pOGeJ5ervksTf3itA&heading=202&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。下部モカ、上部淡色。北の縦窓と庇の下の横窓、道路際の低い塀。 樹木で隠れた窓、隣の車庫、給油タンクの所属は未確定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewetank": {
+    "no": "122",
+    "name": "122　北西側の小窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=eOBLhavvqdT0Z4ySQ7GTXA&heading=131&pitch=8&fov=90",
+    "note": "Google Street View 2024-06。下部モカ、上部淡色。北の縦窓と庇の下の横窓、道路際の低い塀。 樹木で隠れた窓、隣の車庫、給油タンクの所属は未確定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewewall": {
+    "no": "021",
+    "name": "021　金属柵と庭（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=jesvpjdgBg2P_AQuSrJDFw&heading=346&pitch=7&fov=90",
+    "note": "Google Street View 2024-06。茶のタイル調、幅のある二階中央窓と左右の二枚窓。塀に金属柵。 登録階数3と視認2段の対応は保留。植栽裏と玄関は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "revieweiron": {
+    "no": "021",
+    "name": "021　西の窓の並び（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=nF840pOGeJ5ervksTf3itA&heading=44&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。茶のタイル調、幅のある二階中央窓と左右の二枚窓。塀に金属柵。 登録階数3と視認2段の対応は保留。植栽裏と玄関は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "revieweblack": {
+    "no": "120",
+    "name": "120　玄関の白い枠と西の窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=jesvpjdgBg2P_AQuSrJDFw&heading=131&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。濃い横張り。白い枠の玄関庇、木色の扉、西の掃き出し窓と二階の二窓。 建替えの可能性と北面上階、物置の寸法は要確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewedoor": {
+    "no": "120",
+    "name": "120　木の扉と小窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=i2vv7KB4ZdaqtmI3Qgmhaw&heading=206&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。濃い横張り。白い枠の玄関庇、木色の扉、西の掃き出し窓と二階の二窓。 建替えの可能性と北面上階、物置の寸法は要確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewevertical": {
+    "no": "072",
+    "name": "072　濃色縦張りと砂利（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=uX7jbhMT3iYfDjLhk36opw&heading=351&pitch=7&fov=90",
+    "note": "Google Street View 2024-06。濃色縦張り、左に小窓が上下。木戸と庇、右上に分割した横窓。前面砂利。 建替えの可能性。現況と旧外周の対応と右下の窓は暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewebay": {
+    "no": "084",
+    "name": "084　切妻と中央窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=eRrnUT6s1RxZSSCsBEyxwQ&heading=357&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。クリーム色の切妻、中央下の大窓と右の二枚窓。庇の左のガラス入口と隣の丸い車庫。 車庫屋根の曲率、屋根の奥の高さは推定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewefold": {
+    "no": "105",
+    "name": "105　高い基礎と北の車庫（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=LGZb21ekAOa5LzIT6jF4BQ&heading=153&pitch=7&fov=90",
+    "note": "Google Street View 2024-06。白い壁の段屋根。北面の高い基礎に暗いシャッター、横長の小窓。西は連窓と青い軒。 西入口は樹木裏。基礎高さと棟の奥行は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewefoldwest": {
+    "no": "105",
+    "name": "105　段屋根の西面（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=eRrnUT6s1RxZSSCsBEyxwQ&heading=116&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。白い壁の段屋根。北面の高い基礎に暗いシャッター、横長の小窓。西は連窓と青い軒。 西入口は樹木裏。基礎高さと棟の奥行は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewepink": {
+    "no": "119",
+    "name": "119　左の車庫と手すり（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=LGZb21ekAOa5LzIT6jF4BQ&heading=330&pitch=7&fov=90",
+    "note": "Google Street View 2024-06。薄桃色の横張り、黒い長い手すりと右のガラス囲い、掃出し窓の上に欄間。 左奥の開口端と車庫の幅は部分確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewepinkdoor": {
+    "no": "119",
+    "name": "119　欄間と右入口（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=LGZb21ekAOa5LzIT6jF4BQ&heading=16&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。薄桃色の横張り、黒い長い手すりと右のガラス囲い、掃出し窓の上に欄間。 左奥の開口端と車庫の幅は部分確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewered": {
+    "no": "133",
+    "name": "133　樹木越しの赤い破風（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=4Ds9iaG8sJEmmulg_tDk7g&heading=355&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。白い外壁。赤い段のある笠木、中央の広い窓と右上階の窓手すり。 樹木で左半分と東面は未確認。木の高さ、低い屋根の張出しは暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "revieweredtree": {
+    "no": "133",
+    "name": "133　上階の手すり（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=4Ds9iaG8sJEmmulg_tDk7g&heading=26&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。白い外壁。赤い段のある笠木、中央の広い窓と右上階の窓手すり。 樹木で左半分と東面は未確認。木の高さ、低い屋根の張出しは暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewcrossmint": {
+    "no": "130",
+    "name": "130　玄関階段と高床車庫（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=zkrZQAFtoEsABJm_edFFWw&heading=225&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。薄緑の横張り。高い基礎内にシャッター、右の屋外階段上に黒い入口と深い庇。上階は縦小窓と横窓。 奥の側面と入口脇のタンク、屋根勾配は保留。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewcrossblue": {
+    "no": "099",
+    "name": "099　南の窓割りと庭（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=xvyJy4s1Bx5eIQLpztjVBg&heading=40&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。青の横張り、白い上下窓。高い基礎と左シャッター。中央玄関前から右へ延びる屋外階段と黒い柵。 地下の窓と庭の支柱、屋根の奥側は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewcrossbluefront": {
+    "no": "099",
+    "name": "099　玄関脇の階段と踊り場（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=zkrZQAFtoEsABJm_edFFWw&heading=109&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。青の横張り、白い上下窓。高い基礎と左シャッター。中央玄関前から右へ延びる屋外階段と黒い柵。 地下の窓と庭の支柱、屋根の奥側は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewcrosstwo": {
+    "no": "126",
+    "name": "126　交差点からの東面の再確認（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=xvyJy4s1Bx5eIQLpztjVBg&heading=303&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。下階は淡い水色の横張り、上階はアイボリー。南西の上下窓、低い塀。 東面は別視点から左の上下窓と右の風除室を追加確認。 東面の庇奥と上階右端、東面と南面の張出し位置は未確定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewcrossbrown": {
+    "no": "124",
+    "name": "124　横窓とカーポート（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=K5Rfavv78-yyBjkm1uCXGw&heading=60&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。上階は濃いチャコール、左寄り横窓と隣の室外機、下階は褐色。幅広いカーポート。 駐車車両の裏、玄関と屋根の奥行、現況と旧棟の同一性は暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewcrossyellow": {
+    "no": "124",
+    "name": "124　外壁の上下色分けと北側（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=Jy80CyqyRCvCKDRIj3TIaA&heading=81&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。上階は濃いチャコール、左寄り横窓と隣の室外機、下階は褐色。幅広いカーポート。 駐車車両の裏、玄関と屋根の奥行、現況と旧棟の同一性は暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewcrosswhite": {
+    "no": "117",
+    "name": "117　右の縦帯と駐車面（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=pgT9ZfZrjLNrvo90QMKhtQ&heading=97&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。白い壁と上下の白い二枚窓、右の濃紺縦帯に細窓。左に奥まった玄関。 北の入口の奥行は暫定。車の後ろの基礎と東側は見えない。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewcrossslit": {
+    "no": "117",
+    "name": "117　上下窓とスリット（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=pgT9ZfZrjLNrvo90QMKhtQ&heading=77&pitch=7&fov=90",
+    "note": "Google Street View 2024-06。白い壁と上下の白い二枚窓、右の濃紺縦帯に細窓。左に奥まった玄関。 北の入口の奥行は暫定。車の後ろの基礎と東側は見えない。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewcrossgrey": {
+    "no": "061",
+    "name": "061　入口と南面（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=vf5W50WEo9KY2jbR9Oqt_Q&heading=296&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。上下で明るさの違う細い石目。入口左寄せ、右に縦の上下小窓、細い庇と玄関前舗装。 上階が北側で後退。南側の窓は斜め視認。旧外周からの変化と建築年に留意。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewcrossrecess": {
+    "no": "061",
+    "name": "061　上階後退と下の小窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=JqknMa5eqVpmo0Cw3LsVuw&heading=258&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。上下で明るさの違う細い石目。入口左寄せ、右に縦の上下小窓、細い庇と玄関前舗装。 上階が北側で後退。南側の窓は斜め視認。旧外周からの変化と建築年に留意。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewcrossstrip": {
+    "no": "108",
+    "name": "108　木調の縦帯と通気車庫（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=JqknMa5eqVpmo0Cw3LsVuw&heading=93&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。白地の右にベージュの縦帯。左に小窓上下、右上の引違い窓と下の扉、黒いカーポートと通気スリット付き車庫。 南側開口は隣家越し。車庫の深さと主屋の対応は要確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewcrossport": {
+    "no": "108",
+    "name": "108　北面からの車庫と西面（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=mMR4PZvlGcy-smWKzoMlkg&heading=110&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。白地の右にベージュの縦帯。左に小窓上下、右上の引違い窓と下の扉、黒いカーポートと通気スリット付き車庫。 南側開口は隣家越し。車庫の深さと主屋の対応は要確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewcrosswood": {
+    "no": "108",
+    "name": "108　正面と隣家の出入り口（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=vf5W50WEo9KY2jbR9Oqt_Q&heading=62&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。白地の右にベージュの縦帯。左に小窓上下、右上の引違い窓と下の扉、黒いカーポートと通気スリット付き車庫。 南側開口は隣家越し。車庫の深さと主屋の対応は要確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewnorthgable": {
+    "no": "052",
+    "name": "052　白い破風とバルコニー（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=FeIkbTM0EmbQjqIDO8rLjw&heading=316&pitch=10&fov=90",
+    "note": "Google Street View 2024-06。濃茶木調、急な三角屋根の白い二重破風、持ち出した奥行のあるベランダ。右に白枠の小窓三つ、左に扉。 バルコニー奥の開口と西側奥の屋根、妻面の見えない左端は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewnorthpeak": {
+    "no": "052",
+    "name": "052　切妻の側面（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=EeGn26szX5QTOH5OXTPCXA&heading=53&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。濃茶木調、急な三角屋根の白い二重破風、持ち出した奥行のあるベランダ。右に白枠の小窓三つ、左に扉。 バルコニー奥の開口と西側奥の屋根、妻面の見えない左端は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewnorthdeck": {
+    "no": "052",
+    "name": "052　デッキの開口と隣家の張出し（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=FeIkbTM0EmbQjqIDO8rLjw&heading=17&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。濃茶木調、急な三角屋根の白い二重破風、持ち出した奥行のあるベランダ。右に白枠の小窓三つ、左に扉。 バルコニー奥の開口と西側奥の屋根、妻面の見えない左端は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewnorthshade": {
+    "no": "032",
+    "name": "032　二本の細窓と入口（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=rYl-z9XlhNy0WhGiRpOAQQ&heading=344&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。淡い外壁と濃い下階、中央玄関、右の細窓二本と左の大開口。石調の塀と手前の物置。 左の張出しの奥行と植栽の裏は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewnorthstep": {
+    "no": "054",
+    "name": "054　基礎に沿う外階段（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=FeIkbTM0EmbQjqIDO8rLjw&heading=147&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。粉褐色横張りの段屋根と高い基礎。中央に黒枠の小窓二つ、張出しと西の黒手すり階段。 西側は隣の車庫で隠れる。階段上のガラス扉と高低差は暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewnorthdouble": {
+    "no": "054",
+    "name": "054　手すりと段違いの屋根（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=EeGn26szX5QTOH5OXTPCXA&heading=127&pitch=7&fov=90",
+    "note": "Google Street View 2024-06。粉褐色横張りの段屋根と高い基礎。中央に黒枠の小窓二つ、張出しと西の黒手すり階段。 西側は隣の車庫で隠れる。階段上のガラス扉と高低差は暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewnorthice": {
+    "no": "126",
+    "name": "126　水色の下階と上下窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=xskn2EdvrkHZllX-TOULvw&heading=282&pitch=7&fov=90",
+    "note": "Google Street View 2024-06。下階は淡い水色の横張り、上階はアイボリー。南西の上下窓、低い塀。 東側の軒と窓右端は画面外。南東隅の開口は不明。 東端は実景と旧外周の相対位置にずれがあり、東向きの比較から除外。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewnorthcornerbay": {
+    "no": "067",
+    "name": "067　切妻と二方向の窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=xskn2EdvrkHZllX-TOULvw&heading=219&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。薄茶レンガ調の切妻。北の細窓・横窓と中段の小窓、東の上下窓と一続きの塀。 東の張り出しと塀の内側、屋根勾配は要確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewnorthtile": {
+    "no": "067",
+    "name": "067　レンガ色の壁と道路側の塀（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=rYl-z9XlhNy0WhGiRpOAQQ&heading=142&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。薄茶レンガ調の切妻。北の細窓・横窓と中段の小窓、東の上下窓と一続きの塀。 東の張り出しと塀の内側、屋根勾配は要確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlaneroofred": {
+    "no": "083",
+    "name": "083　南の赤褐色切妻と玄関小屋根（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=j4vR0rWT_JdQm5NmL31xbA&heading=321&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。茶系の上下張り分け、赤褐色の切妻と玄関小屋根。東の高さ違いの白い三つの小窓、南の軒下の横長三窓。 南左の下窓は樹木越しの部分確認。上階東側、玄関の袖、切妻の勾配と外周段差は暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlanethreewin": {
+    "no": "083",
+    "name": "083　東側の白枠三窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=m2gib3AL_hSUlWNTArXUag&heading=278&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。茶系の上下張り分け、赤褐色の切妻と玄関小屋根。東の高さ違いの白い三つの小窓、南の軒下の横長三窓。 南左の下窓は樹木越しの部分確認。上階東側、玄関の袖、切妻の勾配と外周段差は暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlanerim": {
+    "no": "076",
+    "name": "076　金属の帯と玄関庇（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=m2gib3AL_hSUlWNTArXUag&heading=111&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。淡い黄みの壁、金属の段付き鼻隠しと入口の青い庇、濃い色の扉。庭木とブロック塀。 北隅と玄関横は樹木で遮蔽。玄関へ上る段数は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlanetop": {
+    "no": "076",
+    "name": "076　庭木とブロック塀（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=-AvluDZqOEK1AW1nuAOyAQ&heading=67&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。淡い黄みの壁、金属の段付き鼻隠しと入口の青い庇、濃い色の扉。庭木とブロック塀。 北隅と玄関横は樹木で遮蔽。玄関へ上る段数は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlanescreen": {
+    "no": "028",
+    "name": "028　前面のガラスと車庫（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=m2gib3AL_hSUlWNTArXUag&heading=79&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。西側の暗い車庫開口とガラス張りの列、淡色の幅広い上壁。左の低い塀と刈込。 ガラスの囲いと母屋の奥行、車庫内は未確認。車庫開口は暗色建具で仮表現。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlaneendgarage": {
+    "no": "132",
+    "name": "132　北側シャッター（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=EeGn26szX5QTOH5OXTPCXA&heading=113&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。西の細い縦リブ金属壁、北の暗色シャッター。道路ぎわの細長い建物。 車庫状の外観。用途は未確定。屋根の波形寸法は不明。住宅の窓は付与しない。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlaneribs": {
+    "no": "132",
+    "name": "132　道路際の縦リブ（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=nj-69yjqUYrFp5SmK4_ouw&heading=89&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。西の細い縦リブ金属壁、北の暗色シャッター。道路ぎわの細長い建物。 車庫状の外観。用途は未確定。屋根の波形寸法は不明。住宅の窓は付与しない。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlanesteel": {
+    "no": "132",
+    "name": "132　金属壁南端と庭木（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=nj-69yjqUYrFp5SmK4_ouw&heading=132&pitch=7&fov=90",
+    "note": "Google Street View 2024-06。西の細い縦リブ金属壁、北の暗色シャッター。道路ぎわの細長い建物。 車庫状の外観。用途は未確定。屋根の波形寸法は不明。住宅の窓は付与しない。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewmidgray": {
+    "no": "066",
+    "name": "066　青灰色の西面、赤い車庫と風除室（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=j4vR0rWT_JdQm5NmL31xbA&heading=99&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。青灰色の横張り。西は白い縦窓2つ、暗色の風除室、梯子。南は上下3組と中央の出窓。赤い車庫。 車庫の奥行と敷地境界は暫定。庭側の舗装範囲は保留。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewmidgarden": {
+    "no": "066",
+    "name": "066　南の上下三組の窓、中央の出窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=zrGf4Act3JkxuVP2CJYwqA&heading=57&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。青灰色の横張り。西は白い縦窓2つ、暗色の風除室、梯子。南は上下3組と中央の出窓。赤い車庫。 車庫の奥行と敷地境界は暫定。庭側の舗装範囲は保留。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewmidglaze": {
+    "no": "078",
+    "name": "078　茶色の石目とガラス風除室（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=zrGf4Act3JkxuVP2CJYwqA&heading=276&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。東の黒枠出窓、淡褐色の石目と門前の植栽。 右の風除室と上階窓も確認。左上は未確認。塀の範囲は暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewmidporch": {
+    "no": "034",
+    "name": "034　北西の縦スリットと白壁（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=-2bE-qOUlioWBcjTNmylKw&heading=145&pitch=4&fov=90",
+    "note": "Google Street View 2024-06。北面の白い細窓が上下に並ぶ。西端に縦長の柱状張出し。東側の上下窓、白塀と丸い植栽。 高基礎と東の段差は寸法不明。駐車車両の裏は保留。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewmidlot": {
+    "no": "034",
+    "name": "034　空地を挟んだ西面（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=POEkdLaES6GyRYtDExJNbw&heading=154&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。北面の白い細窓が上下に並ぶ。西端に縦長の柱状張出し。東側の上下窓、白塀と丸い植栽。 高基礎と東の段差は寸法不明。駐車車両の裏は保留。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewmidwhite": {
+    "no": "034",
+    "name": "034　北西角の窓と低塀（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=-2bE-qOUlioWBcjTNmylKw&heading=158&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。北面の白い細窓が上下に並ぶ。西端に縦長の柱状張出し。東側の上下窓、白塀と丸い植栽。 高基礎と東の段差は寸法不明。駐車車両の裏は保留。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewmidwest": {
+    "no": "034",
+    "name": "034　西面と隣接地の年代差（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=-2bE-qOUlioWBcjTNmylKw&heading=194&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。北面の白い細窓が上下に並ぶ。西端に縦長の柱状張出し。東側の上下窓、白塀と丸い植栽。 高基礎と東の段差は寸法不明。駐車車両の裏は保留。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewmiddark": {
+    "no": "074",
+    "name": "074　黒い上下窓と木調の手前の壁（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=-2bE-qOUlioWBcjTNmylKw&heading=331&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。左側は黒に近い石目の上下窓、右手前は木目調、木の玄関戸。 車の後ろと右の壁は未確認。手前の袖の高さは推定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewmidtree": {
+    "no": "080",
+    "name": "080　白い横張りと上段の窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=ufC4jigRNbcxAvCSsbrXgA&heading=338&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。白い横張り、青い鼻隠し、右手のガラス風除室と上下の大窓。 台帳は1階。上段の窓と構造階数の対応は未確認。樹木裏の窓は保留。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewmidpink": {
+    "no": "025",
+    "name": "025　北面窓の大小（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=AsfM5sn6btxvtviNX7ILyA&heading=156&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。北面左に横窓と縦小窓、右に庇の入口と一段奥の上階窓。茶系の細かな壁面。 正面上階の一部は表示欄、下は車で遮蔽。玄関奥と物置の寸法不明。 色は日陰の見え方を加味し、従前の色記録は別に保持。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewmidentry": {
+    "no": "025",
+    "name": "025　右の入口庇と隣家の側面（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=ufC4jigRNbcxAvCSsbrXgA&heading=171&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。北面左に横窓と縦小窓、右に庇の入口と一段奥の上階窓。茶系の細かな壁面。 正面上階の一部は表示欄、下は車で遮蔽。玄関奥と物置の寸法不明。 色は日陰の見え方を加味し、従前の色記録は別に保持。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewmidtile": {
+    "no": "104",
+    "name": "104　前後にずれた窓面（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=AsfM5sn6btxvtviNX7ILyA&heading=342&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。淡いタイル調で左に大きな掃出しと上階窓。右の壁は段差をもつ。 入口引込みと上階の手前の壁は要確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewmidwall": {
+    "no": "090",
+    "name": "090　正面の手すり（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=EeGn26szX5QTOH5OXTPCXA&heading=338&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。薄いクリーム、正面の張出し窓と右の小窓、上階の手すり。低いブロック塀の庭と右脇の通路。 左側は庭木で遮蔽。バルコニーの奥行と右平屋部の輪郭は保留。 右は仮寸法の小型物置。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewmidhood": {
+    "no": "090",
+    "name": "090　出窓と前庭（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=EeGn26szX5QTOH5OXTPCXA&heading=359&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。薄いクリーム、正面の張出し窓と右の小窓、上階の手すり。低いブロック塀の庭と右脇の通路。 左側は庭木で遮蔽。バルコニーの奥行と右平屋部の輪郭は保留。 右は仮寸法の小型物置。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewmidstone": {
+    "no": "112",
+    "name": "112　薄色の壁と茶の縦帯（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=RXHxYK4s-l3Wk0js04poPA&heading=246&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。白い石目の壁、細い茶の縦帯、右の上下二枚窓と枠状の庇。 庇下の奥行と左端の上部は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewmidbay": {
+    "no": "078",
+    "name": "078　東の出窓と門塀（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=zrGf4Act3JkxuVP2CJYwqA&heading=239&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。東の黒枠出窓、淡褐色の石目と門前の植栽。 右の風除室と上階窓も確認。左上は未確認。塀の範囲は暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewmidblue": {
+    "no": "066",
+    "name": "066　赤い車庫と隣家の並び（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=j4vR0rWT_JdQm5NmL31xbA&heading=67&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。青灰色の横張り。西は白い縦窓2つ、暗色の風除室、梯子。南は上下3組と中央の出窓。赤い車庫。 車庫の奥行と敷地境界は暫定。庭側の舗装範囲は保留。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewmidbluefront": {
+    "no": "066",
+    "name": "066　風除室の位置（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=j4vR0rWT_JdQm5NmL31xbA&heading=119&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。青灰色の横張り。西は白い縦窓2つ、暗色の風除室、梯子。南は上下3組と中央の出窓。赤い車庫。 車庫の奥行と敷地境界は暫定。庭側の舗装範囲は保留。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewmidhoney": {
+    "no": "107",
+    "name": "107　上下窓、手すりと玄関（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=y7ePMQQGVJmgpFMCs7W5-Q&heading=340&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。クリーム横張り、右の上下窓と玄関、左の出窓と黒い手すり、東の縦小窓。 玄関脇のベンチ状の設備と植栽裏は不明。屋根奥は暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewmidcedar": {
+    "no": "107",
+    "name": "107　側面の窓と木調住宅の隣接関係（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=MLX9owppDWSUig911vkT_Q&heading=340&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。クリーム横張り、右の上下窓と玄関、左の出窓と黒い手すり、東の縦小窓。 玄関脇のベンチ状の設備と植栽裏は不明。屋根奥は暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewmidwood": {
+    "no": "010",
+    "name": "010　木調の平屋、横長の庭側開口（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=7uqo4wdDPods0WsKGmlAXw&heading=306&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。木調の平屋。薄緑の笠木、濃色の枠、庭に面した大窓と低い塀。 手前の樹木、入口奥と東の窓は部分確認。旧記録の色を参照。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewtwostep": {
+    "no": "029",
+    "name": "029　西の風除室（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=4Gzvwb19vS2XN8WQoOJ2zw&heading=69&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。淡い桃茶色。西に暗い枠の風除室と腰窓、南は低い庇と植栽。 手前の店舗看板と南の張出しの関係は保留。上部と奥の窓は見えない。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewtwobush": {
+    "no": "029",
+    "name": "029　南の下屋（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=RdJUHEuVnPaY8H11jbIuZQ&heading=333&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。淡い桃茶色。西に暗い枠の風除室と腰窓、南は低い庇と植栽。 手前の店舗看板と南の張出しの関係は保留。上部と奥の窓は見えない。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewtwohigh": {
+    "no": "008",
+    "name": "008　外階段・赤い瓦調の縁（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=ZSBEj_oA0jNy9LxjJuWEXw&heading=341&pitch=8&fov=90",
+    "note": "Google Street View 2024-06。赤い段状の瓦調の見切り。左の長い屋外階段とガラス戸、基礎階に複数の車庫、上に柵と大窓。 青いシートの奥、東の階段と車庫開口の幅は不明。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewtwored": {
+    "no": "008",
+    "name": "008　二つの車庫（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=fOhCkncQXT-8oF8PpeRmlw&heading=313&pitch=9&fov=90",
+    "note": "Google Street View 2024-06。赤い段状の瓦調の見切り。左の長い屋外階段とガラス戸、基礎階に複数の車庫、上に柵と大窓。 青いシートの奥、東の階段と車庫開口の幅は不明。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewtwohedge": {
+    "no": "030",
+    "name": "030　庭と戸（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=uJ81LN266RnLEaQ_ZWaRDQ&heading=318&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。淡い壁と太い横の見切り、4分割に見えるガラス戸、赤い煉瓦塀と庭木。 庭木の奥と西の窓は遮蔽。隣の014との境界は推定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewtwodark": {
+    "no": "058",
+    "name": "058　北面の色分けと小窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=uJ81LN266RnLEaQ_ZWaRDQ&heading=144&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。北の濃色と淡い石調の壁の切り替え。小高窓3つと白い欄間のある入口、縦長2窓、下階の横長窓。 西端は一部ぼかし。低い東袖、奥行と上端は要照合。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewtwoyard": {
+    "no": "127",
+    "name": "127　西面の大小窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=JAsyyQa5L5y9bza3x1bhpQ&heading=154&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。淡いピンクの外壁、白枠の切妻風除室。西に大小の白枠窓。 風除室裏と東側は不明。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewtwoglass": {
+    "no": "127",
+    "name": "127　切妻風除室（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=YWuItsjq4JOaYZYeYq1TXw&heading=160&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。淡いピンクの外壁、白枠の切妻風除室。西に大小の白枠窓。 風除室裏と東側は不明。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewtwoside": {
+    "no": "046",
+    "name": "046　東の庇と柵（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=zOg9uO3lTqw_cTLQF22Gew&heading=155&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。角の縦張り下屋、焦茶の窓、脇のタンク2基、東の入口と上の手すり。 東の下屋と上階、西の配管と上部の窓割りは一部不明。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewtwostack": {
+    "no": "046",
+    "name": "046　北の張出しと縦張り（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=zOg9uO3lTqw_cTLQF22Gew&heading=209&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。角の縦張り下屋、焦茶の窓、脇のタンク2基、東の入口と上の手すり。 東の下屋と上階、西の配管と上部の窓割りは一部不明。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewroadaee": {
+    "no": "085",
+    "name": "085　黄土色の壁と窓柵（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=PaIcn73JvBZq6xrSEfHC3g&heading=339&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。黄土の横張り、黒枠の上階窓3組と手すり2組、下階の出窓と玄関前の透明な囲い。 植栽越しの下部、右入口の建具と屋根裏は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewroadaif": {
+    "no": "044",
+    "name": "044　北面の格子（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=PaIcn73JvBZq6xrSEfHC3g&heading=151&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。淡桃色の壁、北側の格子、庇下の戸、横のタンクと茂み。 西側の看板と側面奥は暫定。上階・西側面は保留。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewroadbaj": {
+    "no": "096",
+    "name": "096　長い手すり（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=hWX-zMESVZkJxjbt9-3JDQ&heading=337&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。アイボリーの縦張り、右端の暗い戸、長い淡色手すり。掃出し窓。床前の段は未再現。 屋根奥・玄関の引込み、手すり支柱位置は概略。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewroadbbi": {
+    "no": "063",
+    "name": "063　西面の小窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=mrcPh7WT-FVtFI0lIvwAkg&heading=148&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。煉瓦色の下階、白い帯、淡い上階。張出し中央の陰の深い入口、北の縦窓3つ、左寄りの下階3分割。 入口と小妻の寸法、側壁、階段・通路は仮。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewroadporch": {
+    "no": "096",
+    "name": "096　掃出しと玄関（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=mrcPh7WT-FVtFI0lIvwAkg&heading=335&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。アイボリーの縦張り、右端の暗い戸、長い淡色手すり。掃出し窓。床前の段は未再現。 屋根奥・玄関の引込み、手すり支柱位置は概略。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewroadajg": {
+    "no": "109",
+    "name": "109　白枠の戸（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=mrcPh7WT-FVtFI0lIvwAkg&heading=159&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。灰桃色の壁に暗い縦帯、白い欄間付きのガラス戸と小窓。西面の上下窓。 玄関段と車の背後は暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewroadagd": {
+    "no": "118",
+    "name": "118　中央の張出し（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=XoUZ8QQIcbLFEg3i3HSLSw&heading=338&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。淡い横張りと濃い笠木、張り出した玄関上の白い柵、右の大きな3分割窓。 側面と玄関の引込みは暫定。手前の車庫は別外周。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewroadbaa": {
+    "no": "063",
+    "name": "063　煉瓦色の下階（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=XoUZ8QQIcbLFEg3i3HSLSw&heading=158&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。煉瓦色の下階、白い帯、淡い上階。張出し中央の陰の深い入口、北の縦窓3つ、左寄りの下階3分割。 入口と小妻の寸法、側壁、階段・通路は仮。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewroadadh": {
+    "no": "116",
+    "name": "116　妻と植栽（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=SoelDSbGtSAA7wg8d3pzkg&heading=343&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。青い妻屋根、妻の白枠窓、黒枠掃出し窓と前庭。 小屋と庭木による遮蔽。玄関・下階端・奥行は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewroadbbg": {
+    "no": "024",
+    "name": "024　低い塀と横窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=SoelDSbGtSAA7wg8d3pzkg&heading=159&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。白い横張り、濃茶の見切りと北の横窓、入口前のカーポート、低塀。 カーポート・塀と隣地境界、高低差と背後の窓は不明。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewroadbrick": {
+    "no": "063",
+    "name": "063　小妻と玄関（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=XoUZ8QQIcbLFEg3i3HSLSw&heading=182&pitch=4&fov=90",
+    "note": "Google Street View 2024-06。煉瓦色の下階、白い帯、淡い上階。張出し中央の陰の深い入口、北の縦窓3つ、左寄りの下階3分割。 入口と小妻の寸法、側壁、階段・通路は仮。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewroadwhite": {
+    "no": "037",
+    "name": "037　風除室と庇（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=SoelDSbGtSAA7wg8d3pzkg&heading=185&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。アイボリーの下屋、暗い妻の縁、透明な風除室、腰壁と白いタンク。背後に高い部分。 白い下屋の張出し寸法と背後の棟の境界、玄関奥は未確定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewroadshed": {
+    "no": "116",
+    "name": "116　車庫越しの妻（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=tN_MKkSjt5GQQJeo4aRsgw&heading=342&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。青い妻屋根、妻の白枠窓、黒枠掃出し窓と前庭。 小屋と庭木による遮蔽。玄関・下階端・奥行は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewroadport": {
+    "no": "024",
+    "name": "024　カーポート（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=tN_MKkSjt5GQQJeo4aRsgw&heading=181&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。白い横張り、濃茶の見切りと北の横窓、入口前のカーポート、低塀。 カーポート・塀と隣地境界、高低差と背後の窓は不明。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewroadrose": {
+    "no": "109",
+    "name": "109　縦帯と窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=hWX-zMESVZkJxjbt9-3JDQ&heading=157&pitch=4&fov=90",
+    "note": "Google Street View 2024-06。灰桃色の壁に暗い縦帯、白い欄間付きのガラス戸と小窓。西面の上下窓。 玄関段と車の背後は暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewroadopen": {
+    "no": "044",
+    "name": "044　格子と西面（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=-zXhr84a3H2O9XWvhPdq7Q&heading=165&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。淡桃色の壁、北側の格子、庇下の戸、横のタンクと茂み。 西側の看板と側面奥は暫定。上階・西側面は保留。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewroadtree": {
+    "no": "116",
+    "name": "116　南面の下階（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=SoelDSbGtSAA7wg8d3pzkg&heading=31&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。青い妻屋根、妻の白枠窓、黒枠掃出し窓と前庭。 小屋と庭木による遮蔽。玄関・下階端・奥行は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewroadblue": {
+    "no": "100",
+    "name": "100　植栽の奥の妻（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=tN_MKkSjt5GQQJeo4aRsgw&heading=307&pitch=4&fov=90",
+    "note": "Google Street View 2024-06。濃い青灰の急な切妻、煙突と妻窓。前庭の植栽。 植栽の奥の低層部は形状も窓も未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewroadreturn": {
+    "no": "036",
+    "name": "036　角地の笠木と柵（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=O5Bo3yTO8VStCd1GIYpaOA&heading=122&pitch=4&fov=90",
+    "note": "Google Street View 2024-06。淡色の細かなタイル。左右の低い袖、青緑の鼻隠しと庇、風除室。ブロック上に白い柵。 西面は白枠小窓2つと張出し窓。 二階中央は画面の表示と重なる。塀の透かし模様と袖の奥行は概略。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewroadfence": {
+    "no": "036",
+    "name": "036　西の白枠窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=tzmhvK1VpMxUhn12JfhIDA&heading=54&pitch=3&fov=90",
+    "note": "Google Street View 2024-06。淡色の細かなタイル。左右の低い袖、青緑の鼻隠しと庇、風除室。ブロック上に白い柵。 西面は白枠小窓2つと張出し窓。 二階中央は画面の表示と重なる。塀の透かし模様と袖の奥行は概略。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewnorthpair": {
+    "no": "059",
+    "name": "059　060側面と059の入口（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=ffvgfyjIurwhlfhFmg2qig&heading=204&pitch=7&fov=90",
+    "note": "Google Street View 2024-06。北面の黄土色縦張り、横長の上窓2組、低い小窓2つ、右端ガラス入口、通気口、暗い石積み。 玄関の引込み、後方の屋根勾配・東壁の奥を保留。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewnorthwhite": {
+    "no": "060",
+    "name": "060　北壁面の格子と煙突（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=oTj4gpgeshvpzOMi53JHcA&heading=147&pitch=4&fov=90",
+    "note": "Google Street View 2024-06。白い横張り、北壁の段差と角煙突。北の横窓3つ、面格子と庇、東西の上階開口、赤い腰壁と両脇の上屋。 西側上屋の所属・奥行と側面の隠れた窓、南面と出入口は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewnorthred": {
+    "no": "128",
+    "name": "128　赤茶の縦帯と袖壁（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=1QvwMbBMJb_RTtW00lytJQ&heading=181&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。白地に赤茶色の縦帯、中央高めの正方形窓、下部の小窓と縦長開口、西面の梯子、道路側の小型物置。 左上と車の背後、縦開口の用途・物置の扉形状は要再確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewnorthporch": {
+    "no": "121",
+    "name": "121　風除室と出窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=vqXU41dMRTBk_6p7hHss9Q&heading=156&pitch=4&fov=90",
+    "note": "Google Street View 2024-06。薄いベージュ、北面の上階3連出窓と縦窓、切妻の風除室、基礎前の低木、両側の高窓。 樹木の裏、下階の窓数、西車庫の奥行と南面は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewnorthgold": {
+    "no": "059",
+    "name": "059　黄土色の縦張りと開口（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=ffvgfyjIurwhlfhFmg2qig&heading=152&pitch=4&fov=90",
+    "note": "Google Street View 2024-06。北面の黄土色縦張り、横長の上窓2組、低い小窓2つ、右端ガラス入口、通気口、暗い石積み。 玄関の引込み、後方の屋根勾配・東壁の奥を保留。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewnorthgrey": {
+    "no": "123",
+    "name": "123　白枠の風除室と車庫（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=5yaMiq54_eZryR5kunwS2Q&heading=179&pitch=3&fov=90",
+    "note": "Google Street View 2024-06。濃い青灰色の横張り。左寄りに上下の大小窓、白枠の風除室と濃紺の傾斜庇。西側の白い車庫。 西側妻壁の下階、車庫の曲面と南側は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewnorthwest": {
+    "no": "123",
+    "name": "123　庇と上階窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=5XVgL6YmVxJ4gQXBqf0W4w&heading=198&pitch=4&fov=90",
+    "note": "Google Street View 2024-06。濃い青灰色の横張り。左寄りに上下の大小窓、白枠の風除室と濃紺の傾斜庇。西側の白い車庫。 西側妻壁の下階、車庫の曲面と南側は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewnorthcorner": {
+    "no": "103",
+    "name": "103　交差点の角と木組み（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=jt03rjJ6fdrrOh33ckTLrw&heading=227&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。角の二階建て。ベージュと濃色の水平帯、上階の角窓、北入口の庇、赤茶の木製上屋。 車と木組み背後、上屋の格子・階段段数は未確定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewparkgarage": {
+    "no": "091",
+    "name": "091　東の設備と車庫（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=V54UoWIEljMTbCbeasVDmQ&heading=173&pitch=4&fov=90",
+    "note": "Google Street View 2024-06。北の桃茶の横張り、えんじの立ち上がりと腰壁。東に角タンクと砂利、離れた黒いシャッター。 外周151の位置に上屋。住戸との所有関係、奥行・上屋の取り合い、屋根奥は不明。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewparksteps": {
+    "no": "035",
+    "name": "035　上階の段差と緑の帯（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=C7CzU5PMUPycA4Y5vEOhOg&heading=345&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。上部が一段狭い白い三層、薄緑の見切り。上段2・中段3組の開口。中央の上屋と石積み。 下階の玄関と窓は遮蔽。上階の後退と手すりの奥行は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewparkgarden": {
+    "no": "089",
+    "name": "089　庭・植栽越しの開口（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=hYn95i4Goeg4vKphLqJFcw&heading=11&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。庭越しの薄いベージュ。左上縦長開口と横窓、中央の小さな妻、下階の大窓と植込み。 右端は樹木と隣棟で遮蔽。南面の開口総数、玄関と庭の境界は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewparkgable": {
+    "no": "013",
+    "name": "013　妻屋根とバルコニー（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=r5oUGzTRqmFSR2Z0Wt2OVQ&heading=9&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。南面に緑の横張り、右寄りの妻と屋根付きバルコニー、左の2連出窓と上階の連窓、風除室。 バルコニー内部と東側の窓割りは遮蔽。屋根奥の構造と敷地範囲は仮。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewparkgreen": {
+    "no": "013",
+    "name": "013　連続した出窓と風除室（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=ApyqSnYOgBmuhNulgDDJmA&heading=333&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。南面に緑の横張り、右寄りの妻と屋根付きバルコニー、左の2連出窓と上階の連窓、風除室。 バルコニー内部と東側の窓割りは遮蔽。屋根奥の構造と敷地範囲は仮。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewparkbrick": {
+    "no": "015",
+    "name": "015　赤茶タイルと小窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=ApyqSnYOgBmuhNulgDDJmA&heading=157&pitch=4&fov=90",
+    "note": "Google Street View 2024-06。北の赤茶色タイル風下階、明るい縦張り上階、黒枠の異なる大きさの開口と角形容器。 画面外の上階端と東側の目隠し奥、扉は要再確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewnorthbrick": {
+    "no": "026",
+    "name": "026　北側の小窓とタンク（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=2ITsstDnenrMkff7Y2nehw&heading=185&pitch=3&fov=90",
+    "note": "Google Street View 2024-06。北の小窓2枚、外側の細い縦窓、黄土色のタイルと濃色横帯、角タンク。 上階左は画面で遮蔽。西の玄関側の庇と屋根の奥は不明。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewparkwine": {
+    "no": "091",
+    "name": "091　北面の上部と塀（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=V54UoWIEljMTbCbeasVDmQ&heading=209&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。北の桃茶の横張り、えんじの立ち上がりと腰壁。東に角タンクと砂利、離れた黒いシャッター。 外周151の位置に上屋。住戸との所有関係、奥行・上屋の取り合い、屋根奥は不明。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewparkbeige": {
+    "no": "015",
+    "name": "015　東側の端と隣棟の関係（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=0iZsfbtL-Wh9F_D6TMYMvw&heading=211&pitch=4&fov=90",
+    "note": "Google Street View 2024-06。北の赤茶色タイル風下階、明るい縦張り上階、黒枠の異なる大きさの開口と角形容器。 画面外の上階端と東側の目隠し奥、扉は要再確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewparkbay": {
+    "no": "111",
+    "name": "111　南上階と前面車庫（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=dyPu8ONQBeeBVCDAlLv_zA&heading=20&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。白い外壁、南上階横窓と奥まったバルコニー、東の角形出窓と横長小窓、白い車庫。 南側下階、車庫の曲面、道路から見えない北壁を保留。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewinnerpair": {
+    "no": "111",
+    "name": "111　東面の出窓と103の庭側（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=xP6rCyLIKm5n3f9nNHogPw&heading=274&pitch=4&fov=90",
+    "note": "Google Street View 2024-06。白い外壁、南上階横窓と奥まったバルコニー、東の角形出窓と横長小窓、白い車庫。 南側下階、車庫の曲面、道路から見えない北壁を保留。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "revieweastwall": {
+    "no": "036",
+    "name": "036　北壁と庇（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=jt03rjJ6fdrrOh33ckTLrw&heading=152&pitch=3&fov=90",
+    "note": "Google Street View 2024-06。淡色の細かなタイル。左右の低い袖、青緑の鼻隠しと庇、風除室。ブロック上に白い柵。 二階中央は画面の表示と重なる。塀の透かし模様と袖の奥行は概略。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "revieweastcream": {
+    "no": "036",
+    "name": "036　タイルと塀（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=ie4Fq8CbemdjurBY4sY7Yw&heading=216&pitch=7&fov=90",
+    "note": "Google Street View 2024-06。淡色の細かなタイル。左右の低い袖、青緑の鼻隠しと庇、風除室。ブロック上に白い柵。 二階中央は画面の表示と重なる。塀の透かし模様と袖の奥行は概略。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "revieweaststairs": {
+    "no": "033",
+    "name": "033　高床玄関（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=hWrOOfplzQTUbfhLOcJq3w&heading=189&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。濃い紫褐色、基礎階のシャッターと高い外階段、風除室、角形容器と左出窓。 急な見上げで屋根頂部と玄関奥の戸が不明。上部は平坦な仮形。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "revieweastcellar": {
+    "no": "047",
+    "name": "047　半地下車庫（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=yPjb6tIEzfNHUJ5ck-fa6A&heading=208&pitch=6&fov=90",
+    "note": "Google Street View 2024-06。白い上部と青灰色の見切り。北の梯子・横窓・縦窓と半地下車庫。西側の角タンク。 半地下への下り勾配と開いたシャッター奥は未再現。閉じた仮形で高さを保持。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "revieweastwhite": {
+    "no": "047",
+    "name": "047　梯子（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=yPjb6tIEzfNHUJ5ck-fa6A&heading=147&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。白い上部と青灰色の見切り。北の梯子・横窓・縦窓と半地下車庫。西側の角タンク。 半地下への下り勾配と開いたシャッター奥は未再現。閉じた仮形で高さを保持。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "revieweastgable": {
+    "no": "053",
+    "name": "053　高窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CDqU8-J2yUD_0rNoVYy7KA&heading=169&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。薄いクリーム色。北側の段形張出しと小窓、濃い笠木。東側の庇と木調の玄関。 玄関の引込み、上部の張出し裏と屋根形状は仮。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "revieweastover": {
+    "no": "075",
+    "name": "075　西入口（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=7tk4f04-A4ip2NKiZyJlEQ&heading=194&pitch=4&fov=90",
+    "note": "Google Street View 2024-06。白い外壁と幅広の濃色笠木、上階横窓。西に透明な囲い、前面に白い横向きの車庫。 物置による下階遮蔽。蛇腹状の車庫曲面と西側壁の奥は保留。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "revieweastribs": {
+    "no": "075",
+    "name": "075　横長の車庫と064の窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=MBR6gOa5TZpbP8chMs-ajQ&heading=191&pitch=4&fov=90",
+    "note": "Google Street View 2024-06。白い外壁と幅広の濃色笠木、上階横窓。西に透明な囲い、前面に白い横向きの車庫。 物置による下階遮蔽。蛇腹状の車庫曲面と西側壁の奥は保留。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "revieweastlow": {
+    "no": "073",
+    "name": "073　平屋の板塀（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=7DPt_7KPX54hBmrT7MA68w&heading=184&pitch=2&fov=90",
+    "note": "Google Street View 2024-06。角地の平屋、低い板金屋根、焦茶の壁、北の横長小窓と右の大窓、板塀。 左端の物置と南側、玄関は視認できず。屋根奥は仮。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "revieweastblack": {
+    "no": "073",
+    "name": "073　平屋と隣棟（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=3t1WOLTkU1LYiFfg3kEkQw&heading=170&pitch=4&fov=90",
+    "note": "Google Street View 2024-06。角地の平屋、低い板金屋根、焦茶の壁、北の横長小窓と右の大窓、板塀。 左端の物置と南側、玄関は視認できず。屋根奥は仮。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "revieweastpair": {
+    "no": "018",
+    "name": "018　一体車庫（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=VyHWs8HCMK_a0DR83ULO1g&heading=170&pitch=4&fov=90",
+    "note": "Google Street View 2024-06。紫灰色の横張り、右の一体車庫と上の白枠縦窓、戸と左窓。西に横窓。 側方の入口の奥行・屋根の折れ位置と勾配は仮。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "revieweastbrick": {
+    "no": "057",
+    "name": "057　北側タイル（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=ykP2HuSQh3yEfOabhHrwJw&heading=182&pitch=4&fov=90",
+    "note": "Google Street View 2024-06。赤褐色タイルの壁。北に上3窓・下3窓と計器、左上の凹み。西側の植栽と東の車庫。 凹みの奥、植栽越しの地階、玄関は不明。車庫寸法は暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "revieweastsplit": {
+    "no": "095",
+    "name": "095　北面の段差（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=YYUmY5ifUOR71OImmaSc7w&heading=177&pitch=4&fov=90",
+    "note": "Google Street View 2024-06。折れ返す北面、上部アイボリーと下部焦茶、赤錆色の水切りと窓枠。西側二階の異なる窓4枚。 低い袖の軒高は概算。玄関奥は不明。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "revieweaststep": {
+    "no": "077",
+    "name": "077　北側高窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=FYdUQgd6vHBKDZYd1uqNbg&heading=162&pitch=4&fov=90",
+    "note": "Google Street View 2024-06。白い縦張りと中間帯、上3・下2連の窓。基礎階シャッターと西側の外階段。 下りの傾斜と入口引込みは未確定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "revieweastarc": {
+    "no": "070",
+    "name": "070　独立車庫（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=cN1i0qXDIpJyJJv3c4KVhQ&heading=176&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。角地の灰茶色の壁、白枠縦窓、中央の出窓、前面ブロック塀と脇の褐色車庫。 屋根の折れ、出窓上の三角庇の出と角度、玄関、上階端部は未確定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "revieweastbay": {
+    "no": "070",
+    "name": "070　塀と出窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=2mWumSR1QxIjCg3xvms7xw&heading=217&pitch=4&fov=90",
+    "note": "Google Street View 2024-06。角地の灰茶色の壁、白枠縦窓、中央の出窓、前面ブロック塀と脇の褐色車庫。 屋根の折れ、出窓上の三角庇の出と角度、玄関、上階端部は未確定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "revieweastplum": {
+    "no": "018",
+    "name": "018　高低差のある屋根（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=mZvqNkr-KMExWJ6QPbyLAg&heading=152&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。紫灰色の横張り、右の一体車庫と上の白枠縦窓、戸と左窓。西に横窓。 側方の入口の奥行・屋根の折れ位置と勾配は仮。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "revieweastmeter": {
+    "no": "057",
+    "name": "057　西面と計器（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=SrJlVv2UgCCGxWwGYxRdOQ&heading=150&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。赤褐色タイルの壁。北に上3窓・下3窓と計器、左上の凹み。西側の植栽と東の車庫。 凹みの奥、植栽越しの地階、玄関は不明。車庫寸法は暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "revieweastgarden": {
+    "no": "070",
+    "name": "070　白枠と縦長窓（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=cN1i0qXDIpJyJJv3c4KVhQ&heading=160&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。角地の灰茶色の壁、白枠縦窓、中央の出窓、前面ブロック塀と脇の褐色車庫。 屋根の折れ、出窓上の三角庇の出と角度、玄関、上階端部は未確定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "revieweastreturn": {
+    "no": "095",
+    "name": "095　西壁と北壁（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=q9_EV1be92Gz4RESmNhTIQ&heading=158&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。折れ返す北面、上部アイボリーと下部焦茶、赤錆色の水切りと窓枠。西側二階の異なる窓4枚。 低い袖の軒高は概算。玄関奥は不明。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlaneentry": {
+    "no": "020",
+    "name": "020　東側の張出しと戸（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=G3guktzPEs_o8EbIKoMubw&heading=252&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。明色横張り、東の張出しに黒枠のガラス戸、2枚窓、暗色の庇、低い塀と植栽。南面は中間帯。 植栽の南側・庇上部と北側は不明。袖の出、網戸は概略。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlaneblue": {
+    "no": "101",
+    "name": "101　西側の欄間と煙突（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=G3guktzPEs_o8EbIKoMubw&heading=67&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。角の切妻。青い縦葺きと角煙突。淡桃の側壁に欄間付き白サッシ2組、白い妻に横窓。 車の陰は東隣から照合。掃出し下端と玄関階段は不明。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlanegable": {
+    "no": "101",
+    "name": "101　南の妻と玄関（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=RjiYDdPvua-E-_XEwAwiyg&heading=340&pitch=4&fov=90",
+    "note": "Google Street View 2024-06。角の切妻。青い縦葺きと角煙突。淡桃の側壁に欄間付き白サッシ2組、白い妻に横窓。 車の陰は東隣から照合。掃出し下端と玄関階段は不明。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlanetwin": {
+    "no": "102",
+    "name": "102　南面と隣の切妻（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=m8YyZqcbCSq6v4cXujZ78A&heading=338&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。緑灰色の屋根、茶色横張り、白い中間帯、妻の小出窓と掃出し、右の黒い戸と赤い箱。透かし塀。 西窓奥の範囲と塀内の小屋の大きさ、屋根北側は不明。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlaneporch": {
+    "no": "014",
+    "name": "014　出窓と駐車面（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=e-Zt--a_BcsctomrUbnZ4w&heading=337&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。右の濃色玄関、掃出し窓、左の出窓。上部に手すりと支柱があるバルコニー、室外機、舗装と車庫。 隣との塀と車庫の帰属は仮置き。奥の引き戸と二階の奥行きは暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlanerail": {
+    "no": "014",
+    "name": "014　バルコニーの支柱（再照合）",
+    "listing": true,
+    "ratio": "800/500",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=e-Zt--a_BcsctomrUbnZ4w&heading=312&pitch=5&fov=90",
+    "note": "Google Street View 2024-06。右の濃色玄関、掃出し窓、左の出窓。上部に手すりと支柱があるバルコニー、室外機、舗装と車庫。 隣との塀と車庫の帰属は仮置き。奥の引き戸と二階の奥行きは暫定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewparkroof": {
+    "no": "048",
+    "name": "048　西側・急な金属屋根と煙突（再照合）",
+    "listing": true,
+    "ratio": "800/450",
+    "url": "https://ameblo.jp/heightlegacy/entry-12120520322.html",
+    "note": "公園の背景・2015年9月。写真 kk412-2 048の東軒と煙突・092上階。暫定対応。kk412-2 軒と棟を結ぶ縦の継ぎ目。ピッチと煙突高さ・棟からの離れは推定。 開口の用途・総数、棟の反対面、煙突の寸法、玄関側は不明。切妻の反対勾配は仮。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewparkwall": {
+    "no": "045",
+    "name": "045　南側・下屋と設備、奥の092上階（再照合）",
+    "listing": true,
+    "ratio": "800/450",
+    "url": "https://ameblo.jp/heightlegacy/entry-12120520322.html",
+    "note": "公園の背景・2015年9月。写真 kk412-3 045の北面と右奥の092。暫定対応。kk412-1・3・4 左棟下屋の窓2か所と箱群。透かし塀の手前から見た角形容器、設備の用途と配線未確認。隣棟の設備を除外。 右隣の桃色棟は別外周101。窓を合算しない。上階の奥行、タンクの用途、隣地境界、玄関は未確定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewparkroad": {
+    "no": "068",
+    "name": "068　東側・白い外壁、暗い屋根と車庫（再照合）",
+    "listing": true,
+    "ratio": "800/450",
+    "url": "https://ameblo.jp/heightlegacy/entry-12120520322.html",
+    "note": "公園の背景・2015年9月。写真 kk412-4 068西面と045の下屋。暫定対応。kk412-4・5 上階の窓の下に水平見切り。右端の縦開口は扉状の仮形。車庫と低木の位置は暫定。 道路に沿った植栽とシャッターの帰属、扉の用途、樹木の背後と建物側面は未確認。窓の幅と棟の長さは概算。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewbusfront": {
+    "no": "094",
+    "name": "094　車庫・上階と南隣の外梯子（再照合）",
+    "listing": true,
+    "ratio": "800/600",
+    "url": "https://suumo.jp/tochi/hokkaido_/sc_sapporoshikita/nc_70731388/",
+    "note": "停留所・道路と敷地の並びからの候補。個体未確定。東面に緑の横張り上階と偏った窓、下階に横桟2組。北端の低い下屋、南側のガラス囲いと上階の窓、別棟車庫・低木。 屋根上の短い突出物を追加。種類と奥行は不明。 解体予定の記載があり現存は未確認。資料3階と見かけ2層の差、桟奥、南面奥の開口、屋根・突出物の位置は未確定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewbusside": {
+    "no": "094",
+    "name": "094　南のガラス囲いと窓（再照合）",
+    "listing": true,
+    "ratio": "800/600",
+    "url": "https://suumo.jp/tochi/hokkaido_/sc_sapporoshikita/nc_70731388/",
+    "note": "停留所・道路と敷地の並びからの候補。個体未確定。東面に緑の横張り上階と偏った窓、下階に横桟2組。北端の低い下屋、南側のガラス囲いと上階の窓、別棟車庫・低木。 屋根上の短い突出物を追加。種類と奥行は不明。 解体予定の記載があり現存は未確認。資料3階と見かけ2層の差、桟奥、南面奥の開口、屋根・突出物の位置は未確定。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewbusnorth": {
+    "no": "043",
+    "name": "043　東の妻面・連窓（再照合）",
+    "listing": true,
+    "ratio": "800/600",
+    "url": "https://suumo.jp/tochi/hokkaido_/sc_sapporoshikita/nc_70731388/",
+    "note": "停留所・道路と敷地の並びからの候補。個体未確定。停留所北隣に見える淡い黄系の壁、暗い切妻、妻側の上下の連窓と南面の横窓。 妻窓の区切りは概算。車庫で隠れる低層・奥側の開口、玄関、屋根の返し、白い囲いの帰属。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewbussouth": {
+    "no": "016",
+    "name": "016　北壁の一部と車庫の位置（再照合）",
+    "listing": true,
+    "ratio": "800/600",
+    "url": "https://suumo.jp/tochi/hokkaido_/sc_sapporoshikita/nc_70731388/",
+    "note": "停留所・道路と敷地の並びからの候補。個体未確定。南隣の北壁に外梯子。白い上部と暗い見切り、低い部分。 窓と玄関は画像外。北面の段差の実寸、立上がり、奥の建物との境は未確認。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewestrada": {
+    "no": "007",
+    "name": "007　北面の突起と車庫上の銘板（再照合）",
+    "listing": true,
+    "ratio": "752/536",
+    "url": "https://realestate.yahoo.co.jp/catalog/detail/a14cc8618d97977c1784827c5a30f64b7cc73a8e/",
+    "note": "上部の小さな暗い突起の並びと中段の点状部材、向かって右の銘板。位置と数は写真上の概算、機能・文字は不詳。 上段の開口用途、車庫奥行・内部、入口、他の面、屋上、外装材。写真の層と階数区分は区別。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewberg": {
+    "no": "009",
+    "name": "009　北面の出幅と銘板（再照合）",
+    "listing": true,
+    "ratio": "752/536",
+    "url": "https://www.jogjog.com/rentbknresult/2427310575/",
+    "note": "北面2組の窓の中間に淡色の横長銘板。屋根際と窓脇の小突起は寸法・個数を概算し用途不詳。 階段の寸法、手すりの本数、外廊下奥の戸数、南面・東面奥、屋上。居住階数は元データ通り。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewstairs": {
+    "no": "009",
+    "name": "009　西の階段・廊下の奥（再照合）",
+    "listing": true,
+    "ratio": "752/536",
+    "url": "https://www.jogjog.com/rentbknresult/2427310575/",
+    "note": "外廊下の手すり越しの暗部と白枠を暫定表示。見えない開口の下端・戸数・用途は未確定。シャッター間の袖壁、階段側斜材と廊下下の横長の器具を参照。 階段の寸法、手すりの本数、外廊下奥の戸数、南面・東面奥、屋上。居住階数は元データ通り。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewlumiere": {
+    "no": "049",
+    "name": "049　中央窓と玄関上（再照合）",
+    "listing": true,
+    "ratio": "752/536",
+    "url": "https://www.eheya.net/library/detail/t00140856/",
+    "note": "白い五角形の標章、玄関左右の濃い台付き器具、上部中央横窓の水平桟、妻下の2点。標章文字と器具種類は不明。 側背面、屋根奥の棟、妻の小さな暗色部の用途、玄関内、袖窓の角度、仕上材、駐車場境界。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewtimber": {
+    "no": "081",
+    "name": "081　妻頂部・玄関と板床（再照合）",
+    "listing": true,
+    "ratio": "752/536",
+    "url": "https://saijo-d.com/biorenovation/modelhouse/04/",
+    "note": "施工記録の玄関脇の板床、木製車庫の左の斜材、右奥の斜材、金物を照合。奥側の向き・板寸法は推定。 妻頂部に写る皿状部材は直径・向き・支持形状を仮置き。 敷地の正確な範囲、木部断面、風除室の奥行、北側・側面の仕上げ。図面の開口位置は模式的。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "reviewportwood": {
+    "no": "056",
+    "name": "056　左の軒と081の車庫（再照合）",
+    "listing": true,
+    "ratio": "752/536",
+    "url": "https://saijo-d.com/biorenovation/modelhouse/04/",
+    "note": "焦げ茶の縦張り、上階の窓と東の側窓、張り出した庇と木の目隠し。 南面の軒裏の垂木と上階の連窓。 西半分の開口の全数、地上階、目隠し奥、屋根裏側と屋根形状。 実写カメラの位置・画角は推定。比較合格前。"
+  },
+  "ivory": {
+    "no": "042",
+    "name": "042　南・東面の旧記録",
+    "listing": true,
+    "archive": true,
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=CUjBtnyZjfR2UOPT-Jrs3Q&heading=275",
+    "note": "南側の水平手すりと開口3組、東側の縦長の小窓を含む3組。旧配置から暫定復元。 旧所見の再照合。新規実写なし。手すりの端、玄関、外装材、北・西の壁。"
+  },
+  "blue": {
+    "no": "062",
+    "name": "062　西の窓と切妻の旧記録",
+    "listing": true,
+    "archive": true,
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=ufC4jigRNbcxAvCSsbrXgA&heading=94",
+    "note": "青みのある切妻と西面の上階窓1組を旧記録から暫定復元。 旧所見の再照合。新規実写なし。手前の025による遮蔽、北面の全開口、軒高・屋根勾配、玄関。"
+  },
+  "ochre": {
+    "no": "017",
+    "name": "017　南東側の外階段（暫定）",
+    "listing": true,
+    "archive": false,
+    "url": "https://lifullhomes-index.jp/buildings/b-2902962/",
+    "note": "黄土色の水平張り、白い高基礎、縦に並ぶ窓、外階段上の囲いと側壁の小窓。 写真の可視部分のみ。部分照合。南東という視点は推定。棟全体の階数・築年、階段奥、玄関、北・西面。元の用途・階数は維持。"
+  },
+  "sideview": {
+    "no": "017",
+    "name": "017　側壁の構造確認用（実写なし）",
+    "listing": true,
+    "archive": false,
+    "url": "https://lifullhomes-index.jp/buildings/b-2902962/",
+    "note": "付属配管・階段の確認用に追加したモデル視点。掲載写真は別方向。"
+  },
+  "pairfront": {
+    "no": "041",
+    "name": "041　027・049・041の並び",
+    "listing": true,
+    "archive": false,
+    "url": "https://www.eheya.net/library/detail/t00140856/",
+    "note": "中央049の左に027、右に041。両隣の写った部分だけを比較。下階と両側の敷地は一部未確認。"
+  },
+  "rearleft": {
+    "no": "093",
+    "name": "093　009西側通路奥",
+    "listing": true,
+    "archive": false,
+    "url": "https://www.jogjog.com/rentbknresult/2427310575/",
+    "note": "明るいベージュの壁、上階の小窓・横窓、下階の縦窓と小窓。 写真の可視部分のみ。部分照合。009と外階段の陰、東端、他の面、換気口と窓の区別。"
+  },
+  "rearright": {
+    "no": "086",
+    "name": "086　009北面左奥",
+    "listing": true,
+    "archive": false,
+    "url": "https://www.jogjog.com/rentbknresult/2427310575/",
+    "note": "淡色の壁と上階の横窓・小窓。画面左に一部切れる。 写真の可視部分のみ。部分照合。009に隠れた西側、下階、外構、サッシ形状、他の面。"
+  },
+  "courtyard": {
+    "no": "093",
+    "name": "093　007脇の見通し確認",
+    "listing": true,
+    "archive": false,
+    "url": "https://realestate.yahoo.co.jp/catalog/detail/a14cc8618d97977c1784827c5a30f64b7cc73a8e/",
+    "note": "中央007と左の009の間に093。手前の階段と撮影位置の差で奥の外壁がほとんど隠れるため、採寸には使用せず。"
+  },
+  "timber": {
+    "no": "081",
+    "name": "081　三角妻と玄関（暫定）",
+    "listing": true,
+    "archive": false,
+    "url": "https://saijo-d.com/biorenovation/modelhouse/04/",
+    "note": "施工事例の正面写真と図面にある灰青色の三角妻、中央の2連窓、1階の掃き出しと細窓、壁付けパネル2枚、右の風除室と板戸、左の木製カーポート。 住居表示・外形と写真による暫定対応。精密照合未了。。敷地の正確な範囲、木部断面、風除室の奥行、北側・側面の仕上げ。図面の開口位置は模式的。"
+  },
+  "portwood": {
+    "no": "056",
+    "name": "056　081の車庫と056（暫定）",
+    "listing": true,
+    "archive": false,
+    "url": "https://saijo-d.com/biorenovation/modelhouse/04/",
+    "note": "木製カーポートの斜材・基礎と、左奥の056の縦張りと窓。施工事例の構図による推定。"
+  },
+  "estrada": {
+    "no": "007",
+    "name": "007　北面・開放車庫",
+    "note": "北面の車庫5区画、上部の開口2列と暗色帯を反映。比較後に車庫奥の明るさと奥行表現を修正。 写真の視点・寸法は推定。未確認箇所は上段の開口用途、車庫奥行・内部、入口、他の面、屋上、外装材。写真の層と階数区分は区別。",
+    "url": "https://realestate.yahoo.co.jp/catalog/detail/a14cc8618d97977c1784827c5a30f64b7cc73a8e/",
+    "listing": true
+  },
+  "berg": {
+    "no": "009",
+    "name": "009　北面・シャッター",
+    "note": "北面のシャッター2区画・4窓、西面の外廊下、東面の張出しを反映。比較後に階段の折返しと手すりを修正。 写真の視点・寸法は推定。未確認箇所は階段の寸法、手すりの本数、外廊下奥の戸数、南面・東面奥、屋上。居住階数は元データ通り。",
+    "url": "https://www.jogjog.com/rentbknresult/2427310575/",
+    "listing": true
+  },
+  "stairs": {
+    "no": "009",
+    "name": "009　西面・外階段",
+    "note": "北面のシャッター2区画・4窓、西面の外廊下、東面の張出しを反映。比較後に階段の折返しと手すりを修正。 写真の視点・寸法は推定。未確認箇所は階段の寸法、手すりの本数、外廊下奥の戸数、南面・東面奥、屋上。居住階数は元データ通り。",
+    "url": "https://www.jogjog.com/rentbknresult/2427310575/",
+    "listing": true
+  },
+  "lumiere": {
+    "no": "049",
+    "name": "049　東面・玄関と出窓",
+    "note": "中央のガラス玄関、左右の張出し窓と小庇、駐車区画を反映。比較後に玄関幅と窓の比率を修正。 写真の視点・寸法は推定。未確認箇所は側背面、屋根奥の棟、妻の小さな暗色部の用途、玄関内、袖窓の角度、仕上材、駐車場境界。",
+    "url": "https://www.eheya.net/library/detail/t00140856/",
+    "listing": true
+  },
+  "bay-detail": {
+    "no": "002",
+    "name": "002　出窓の近接",
+    "note": "上階の出窓の側面ガラス、右側の折れ壁のれんが目地と基礎を比較。既存の描画視点を2.2倍に拡大。",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=w4MMWD_3XUs0o7vzgqwpFw&heading=53&pitch=4&fov=58"
+  },
+  "bay": {
+    "no": "002",
+    "name": "002　出窓と外壁",
+    "note": "出窓のガラスと縦枠の陰影。窓の位置と個数は維持。",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=w4MMWD_3XUs0o7vzgqwpFw&heading=53&pitch=4&fov=58"
+  },
+  "corner": {
+    "no": "001",
+    "name": "001　角地",
+    "note": "木塀・基礎と各窓の質感。",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=MUt3g7LNrzOp4QRoktZaGg&heading=31&pitch=3&fov=75"
+  },
+  "south": {
+    "no": "001",
+    "name": "001　南面",
+    "note": "窓の見え方と塀。",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=w4MMWD_3XUs0o7vzgqwpFw&heading=14&pitch=4&fov=90"
+  },
+  "plaster": {
+    "no": "003",
+    "name": "003　外壁",
+    "note": "塗り壁の窓枠とその周囲。",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=gvX8C-Fya17AoKyX7ysElg&heading=99&pitch=8&fov=90"
+  },
+  "porch": {
+    "no": "004",
+    "name": "004　玄関",
+    "note": "玄関ガラスと階段、バルコニー下の支柱。",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=MUt3g7LNrzOp4QRoktZaGg&heading=257&pitch=6&fov=75"
+  },
+  "porch-dusk": {
+    "no": "004",
+    "name": "004　夕方の玄関",
+    "note": "19時40分のモデル内照明。点灯状態は演出。",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=MUt3g7LNrzOp4QRoktZaGg&heading=257&pitch=6&fov=75"
+  },
+  "fold": {
+    "no": "005",
+    "name": "005　風除室",
+    "note": "風除室の側面ガラスとサッシ。",
+    "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=c6r2DTqrA3HqHVjjgSKFvg&heading=306&pitch=5&fov=86"
+  }
+}
+for(const [k,v] of Object.entries(views))$('shot').add(new Option(v.name,k))
+const initial=location.hash.slice(1)
+if(Object.hasOwn(views,initial))$('shot').value=initial
+let temporary
+function show(){
+  const k=$('shot').value, v=views[k]
+  if(temporary)URL.revokeObjectURL(temporary)
+  const f=$('photo').files[0]
+  temporary=f?URL.createObjectURL(f):null
+  $('old').src=temporary||'before/'+k+'.jpg'
+  $('new').src='after/'+k+'.jpg'
+  $('left').textContent=f?'手元の写真':'修正前'
+  $('detail').textContent=v.note
+  $('source').href=v.url
+  $('source').textContent=v.archive?'旧記録の参照地点を開く ↗':v.listing?'外観写真の掲載元を開く ↗':'Google マップで元の参照先を開く ↗'
+  $('camera').href=v.listing?'after/'+k+'.camera.json':'after/audit.json'
+  document.querySelector('figure').style.aspectRatio=v.ratio||(v.listing?'800/668':'1180/576')
+  $('house').href='../../../samples/housing/'+v.no+'.html'
+}
+$('slider').oninput=e=>document.querySelector('figure').style.setProperty('--split',e.target.value+'%')
+$('shot').onchange=()=>{$('photo').value='';location.hash=$('shot').value;show()}
+$('photo').onchange=show
+show()
+</script>
+</html>

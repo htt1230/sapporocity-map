@@ -129,6 +129,52 @@ function varyPaving(shader) {
   }
 }
 
+// The rough textures have a measured mean of 0.77. Use their local deviation,
+// so the panel controls the centre of the distribution, not an upper bound.
+const waterNoise = `
+float asphaltNoise(vec2 p) {
+  vec2 a=floor(p), b=fract(p);
+  b=b*b*(3.-2.*b);
+  return mix(mix(pavingOffset(a).x,pavingOffset(a+vec2(1,0)).x,b.x),
+             mix(pavingOffset(a+vec2(0,1)).x,pavingOffset(a+1.).x,b.x),b.y);
+}`
+
+function pavementResponse(shader,mat,isRoad) {
+  const {water,reflection}=mat.userData
+  shader.uniforms.asphaltWater=water
+  shader.uniforms.asphaltReflection=reflection
+  if(isRoad)shader.fragmentShader=shader.fragmentShader.replace('void main()',waterNoise+'\nvoid main()')
+  const puddles=isRoad ? `
+    // Small persistent hollows, independent of mesh splits and texture scale.
+    if(asphaltWater>.50){
+      vec2 q=worldXZ*vec2(.72,.82);
+      float low=.68*asphaltNoise(q)+.23*asphaltNoise(q*2.85)+.09*asphaltNoise(q*9.);
+      float threshold=mix(.96,.69,smoothstep(.50,.93,asphaltWater));
+      float edge=.026+min(.10,length(fwidth(worldXZ))*.09);
+      pool=smoothstep(threshold-edge,threshold+edge,low)
+        *smoothstep(.50,.87,asphaltWater);
+    }` : ''
+  shader.fragmentShader='uniform float asphaltWater, asphaltReflection;\n'+shader.fragmentShader
+    .replace('#include <lights_physical_fragment>',`
+      float pool=0.;
+      ${puddles}
+      #ifdef USE_ROUGHNESSMAP
+        float grain=clamp((texelRoughness.g-.77)*.75,-.05,.045);
+        roughnessFactor=clamp(roughness+grain,.2,1.);
+      #endif
+      roughnessFactor=mix(roughnessFactor,.29,pool);
+      normal=normalize(mix(normal,nonPerturbedNormal,pool*.89));
+      diffuseColor.rgb*=(1.-.34*asphaltWater)*(1.-.19*pool);
+      #include <lights_physical_fragment>`)
+    .replace('#include <aomap_fragment>',`
+      #include <aomap_fragment>
+      // MeshStandardMaterial has no specularIntensity. Scale only its specular
+      // lobes, including grazing reflections. Keep diffuse sky lighting intact.
+      float glint=mix(mix(.12,.69,asphaltWater),.96,pool);
+      reflectedLight.directSpecular*=glint;
+      reflectedLight.indirectSpecular*=glint*asphaltReflection;`)
+}
+
 async function asphalt(id, { meters, brightness, relief }, loader) {
   const [map, normalMap, roughnessMap] = await Promise.all(
     ['diff', 'nor_gl', 'rough'].map(async (channel) => {
@@ -146,10 +192,13 @@ async function asphalt(id, { meters, brightness, relief }, loader) {
     map,
     normalMap,
     roughnessMap,
+    // Standard has no clear coat. The asphalt and water are both dielectrics.
+    metalness: 0,
+    roughness: .95,
     vertexColors: true,
     side: T.DoubleSide,
   })
-  mat.userData = { meters, normalMap, brightness, relief }
+  mat.userData = { meters, normalMap, brightness, relief, water:{value:0}, reflection:{value:0} }
   return mat
 }
 
@@ -167,19 +216,25 @@ export function setPavement(mats, display, wet) {
     mat.roughness = paint
       ? 0.85
       : T.MathUtils.lerp(display.roughness, display.wetRoughness, wet)
-    mat.envMapIntensity = paint ? 0.3 : display.reflection * T.MathUtils.lerp(1, display.wetReflection, wet)
-    if (paint) continue
+    if (paint) {
+      mat.envMapIntensity = .3
+      continue
+    }
+    // With scene.environment, r180 reads scene.environmentIntensity instead
+    // of mat.envMapIntensity. Apply the local factor in the pavement shader.
+    mat.userData.water.value = wet
+    mat.userData.reflection.value = T.MathUtils.lerp(display.reflection,display.wetReflection,wet)
     for (const tex of [mat.map, normalMap, mat.roughnessMap])
       tex.repeat.setScalar(4 / (meters * display.scale))
-    mat.color.setScalar(brightness * (1 - 0.46 * wet))
+    mat.color.setScalar(brightness)
   }
 }
 
 export async function materials(data, manager, beforeProcedural = () => {}) {
   const loader = new T.TextureLoader(manager)
   const [road, walk] = await Promise.all([
-    asphalt('01', { meters: 2.08, brightness: 1.4, relief: 0.55 }, loader),
-    asphalt('02', { meters: 3, brightness: 1.49, relief: 0.44 }, loader),
+    asphalt('01', { meters: 2.08, brightness: 1.06, relief: 0.55 }, loader),
+    asphalt('02', { meters: 3, brightness: 1.28, relief: 0.44 }, loader),
   ])
   await beforeProcedural()
   const concrete = pavement(155, 941)
@@ -201,6 +256,7 @@ export async function materials(data, manager, beforeProcedural = () => {}) {
           diffuseColor.rgb *= mix(vec3(1.), pavingSample(ageMap,vMapUv*0.27,false).rgb, .52);`,
         )
       varyPaving(shader)
+      pavementResponse(shader,mat,mat===road)
     }
   }
   const ageWalk = walk.onBeforeCompile
@@ -225,6 +281,9 @@ export async function materials(data, manager, beforeProcedural = () => {}) {
       diffuseColor.rgb += sand*vec3(.026,.019,.012);`,
       )
   }
+  // The curb is double sided for viewing. Only the back faces should
+  // cast sun shadows, otherwise the lit bevel shadows itself in diagonal bands.
+  concrete.shadowSide = T.BackSide
   concrete.normalScale.setScalar(0.24)
   concrete.roughness = 0.86
   concrete.color.set(0xfff7e8)
@@ -308,6 +367,7 @@ export async function materials(data, manager, beforeProcedural = () => {}) {
   const slab = standard(0x9a9b9b)
   slab.map = walk.map
   const joint = standard(0x494641)
+  joint.shadowSide = T.BackSide
   const grass = standard(0xffffff, 0.91)
   grass.vertexColors = true
   return {

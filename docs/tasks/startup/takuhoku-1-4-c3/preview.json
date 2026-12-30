@@ -1,0 +1,10 @@
+{
+  "roads": 146,
+  "items": {
+    "drain": 210,
+    "cover": 175,
+    "grass": 138
+  },
+  "issueCount": 0,
+  "examples": []
+}

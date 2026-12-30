@@ -68,7 +68,64 @@ function corrected(lines,edits=[]){
   return {lines:result,free}
 }
 
-export function boundaries(data){
+// Build one graph per boundary class. Never take the nearest arm at a fork.
+// Split coincident edges before testing degree so reversed duplicates vanish.
+export function chains(lines,issues=[]){
+  const nodes=new Map(), segments=new Set()
+  const key=p=>p.join(',')
+  function node(p){
+    const id=key(p)
+    if(!nodes.has(id))nodes.set(id,{p,links:new Set()})
+    return nodes.get(id)
+  }
+  function connect(a,b){
+    if(a===b)return
+    const id=[key(a.p),key(b.p)].sort().join('/')
+    if(segments.has(id))return
+    segments.add(id)
+    a.links.add(b);b.links.add(a)
+  }
+  for(const line of lines)for(let i=1;i<line.length;i++)connect(node(line[i-1]),node(line[i]))
+  const ends=[...nodes.values()].filter(a=>a.links.size===1)
+  const candidates=new Map()
+  for(const a of ends){
+    const others=ends.filter(b=>b!==a&&dist(a.p,b.p)<.025)
+    if(others.length)candidates.set(a,others)
+  }
+  const toward=(a,b)=>{
+    const [n]=a.links
+    const u=a.p[0]-n.p[0],v=a.p[1]-n.p[1]
+    return (u*(b.p[0]-a.p[0])+v*(b.p[1]-a.p[1]))/(dist(a.p,n.p)*dist(a.p,b.p))
+  }
+  for(const [a,matches] of candidates){
+    const [b]=matches
+    if(a.links.size>1)continue
+    if(matches.length===1&&candidates.get(b)?.length===1&&!a.links.has(b)&&
+       toward(a,b)>.7&&toward(b,a)>.7)connect(a,b)
+    else issues.push({reason:'ambiguous-end',point:a.p})
+  }
+  const out=[],degree=new Map([...nodes.values()].map(n=>[n,n.links.size]))
+  function run(n){
+    while(n.links.size){
+      const points=[n.p]
+      let a=n
+      do{
+        const [b]=a.links
+        a.links.delete(b);b.links.delete(a)
+        points.push(b.p);a=b
+      }while(degree.get(a)===2&&a.links.size)
+      out.push(points)
+    }
+  }
+  for(const [n,d] of degree){
+    if(d>2)issues.push({reason:'branch',point:n.p})
+    if(d!==2)run(n)
+  }
+  for(const n of nodes.values())run(n)
+  return out
+}
+
+export function boundaries(data,issues=[]){
   // Match walk_faces.sidewalks: a curb endpoint within the 25 mm
   // topology snap replaces its coincident verge vertex, once, before tracing.
   const endpoints=new Map()
@@ -82,22 +139,34 @@ export function boundaries(data){
     }
   }
   const snap=p=>endpoints.get(cell(p).join(','))?.find(q=>dist(p,q)<.025)??p
-  const lots=corrected(data.edge.map(line=>line.map(snap)),data.manualEdge)
-  const curbs=corrected(data.walk,data.manualWalk)
+  const lots=corrected(chains(data.edge.map(line=>line.map(snap)),issues),data.manualEdge)
+  const curbs=corrected(chains(data.walk,issues),data.manualWalk)
   const edge=index(lots.lines),walk=index(curbs.lines)
   const manualEdge=index(lots.free),manualWalk=index(curbs.free)
-  return (frame,side,expected)=>{
+  const query=(frame,side,expected,walkWidth=0)=>{
     const chosenOuter=manualEdge(frame,side,.45,expected+5)
     const outer=chosenOuter??edge(frame,side,Math.max(1.4,expected-3),expected+3)
-    if(!outer) return
+    if(!outer){
+      // A measured wide sidewalk can put the outer edge outside the
+      // nominal search. Require two real traces bracketing the same side.
+      if(data.surfaceVersion!==1||!walkWidth)return
+      const front=walk(frame,side,Math.max(.35,expected-walkWidth-4),expected)
+      if(!front)return
+      const back=edge(frame,side,front.d+.1,front.d+8)
+      if(back)return {inner:front,outer:back}
+      return
+    }
     const chosenInner=manualWalk(frame,side,.35,outer.d-.03)
-    const inner=chosenInner??walk(frame,side,Math.max(.35,outer.d-5),outer.d-.10)??outer
+    const inner=chosenInner??walk(frame,side,Math.max(.35,outer.d-Math.max(5,walkWidth+.45)),outer.d-.10)??outer
     return {inner,outer,manual:!!(chosenOuter||chosenInner||inner.path.points.edited||outer.path.points.edited)}
   }
+  query.issues=issues
+  return query
 }
 
 // Traverse only connected source vertices. Never bridge separate source paths.
 export function trace(a,b,limit=40){
+  // Paths are maximal non-branching chains, including reversed source features.
   if(!a||!b||a.path!==b.path) return
   const {points,chain}=a.path, L=chain.at(-1)
   let delta=b.s-a.s
@@ -167,16 +236,26 @@ export function fitVerge(sample,from,to,query,sign=1){
   }
 }
 
-export function blocks({buildings,height}){
+export function blocks({buildings,height,heights},material){
   const ring=points=>points.slice(0,-1).map(([x,z])=>new T.Vector2(x,-z))
   const shapes=buildings.map(([outline,...holes])=>{
     const shape=new T.Shape(ring(outline))
     shape.holes=holes.map(h=>new T.Path(ring(h)))
     return shape
   })
-  const geometry=new T.ExtrudeGeometry(shapes,{depth:height,bevelEnabled:false})
+  const geometry=new T.ExtrudeGeometry(shapes,{depth:heights?1:height,bevelEnabled:false})
+  if(heights){
+    // ExtrudeGeometry emits a cap group and a wall group per footprint.
+    // A unit prism with the measured rise keeps one draw call per tile.
+    if(geometry.groups.length!==2*heights.length)throw Error('Missing building group')
+    const p=geometry.attributes.position
+    geometry.groups.forEach(({start,count},i)=>{
+      const rise=heights[i>>1]
+      for(let j=start;j<start+count;j++)p.setZ(j,p.getZ(j)*rise)
+    })
+  }
   geometry.rotateX(-Math.PI/2)
-  const mesh=new T.Mesh(geometry,new T.MeshStandardMaterial({color:0xd7d1c5,roughness:.92}))
+  const mesh=new T.Mesh(geometry,material??new T.MeshStandardMaterial({color:0xd7d1c5,roughness:.92}))
   mesh.name='building'
   mesh.castShadow=mesh.receiveShadow=true
   return mesh

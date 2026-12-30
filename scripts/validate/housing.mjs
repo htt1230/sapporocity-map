@@ -11,11 +11,17 @@ const housing=read(district.housing)
 const {houses,observations}=housing
 const inventory=read(district.sites)
 const survey=read(district.survey)
-assert.equal(inventory.release,read('current.json').release)
+// A surface-only release may reference the same immutable parcel source.
+if(inventory.release!==read('current.json').release){
+  assert.equal(fgd.siteSourceRelease,inventory.release)
+  assert.deepEqual(fgd.buildings,read('releases/'+inventory.release+'/fgd.json').buildings)
+}
 assert.deepEqual(observations,read('housing-observations.json'))
 const {issues,models,entries,sites}=resolveSurvey(fgd,housing,survey,inventory)
 assert.deepEqual(issues,[])
-assert.equal(houses.length,132)
+assert.equal(houses.filter(h=>!h.supplement).length,132)
+assert.equal(houses.length,Object.keys(read('housing-gsi.json')).length)
+assert.equal(houses.length,Object.keys(read('housing-lod1.json')).length)
 assert.equal(Object.keys(models).length,Object.keys(survey.buildings).length)
 assert.ok(Object.keys(models).length>=5)
 const model = residences(fgd,houses,models,sites)
@@ -51,6 +57,8 @@ for(const [id,record] of Object.entries(survey.buildings)){
   const rotated=[...points.slice(1),points[0],points[1]]
   const changed={buildings:{[house.index]:[rotated]}}
   const profile={...house,anchor:points[1]}
+  // Test the actual outline source when the building came from supplementary XML.
+  if(house.supplement)profile.supplement=[rotated]
   const resolve=()=>resolveSurvey(changed,{houses:[profile]},survey)
   const shifted=resolve().models[id]
   for(const [k,wall] of Object.entries(models[id].facades))
@@ -73,7 +81,7 @@ assert.ok(count>0)
 for(const h of houses) {
   assert.ok(['411','412'].includes(h.usage) && h.height>0 && h.floors>0)
   assert.ok(blocked(...(models[h.id]?.shape[0]??h.anchor)))
-  assert.ok(h.front<fgd.buildings[h.index][0].length-1)
+  assert.ok(h.front<(h.supplement??fgd.buildings[h.index])[0].length-1)
 }
 for(const mesh of model.children) {
   for(const a of [...Object.values(mesh.geometry.attributes),mesh.instanceMatrix,mesh.instanceColor])

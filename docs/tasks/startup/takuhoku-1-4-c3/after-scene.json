@@ -1,0 +1,52 @@
+{
+  "roads": 604,
+  "items": {
+    "signal": 11,
+    "pedestrian": 8,
+    "cover": 634,
+    "drain": 615,
+    "pole": 664,
+    "grass": 156,
+    "wire": 1296,
+    "sign": 56
+  },
+  "houses": 72,
+  "details": 5,
+  "equipment": 2491,
+  "issues": [],
+  "areas": {
+    "01102160702": {
+      "mode": "surveyed",
+      "blocks": 0,
+      "grass": 0
+    },
+    "takuhoku-7-8": {
+      "mode": "surveyed",
+      "blocks": 165,
+      "grass": 1
+    },
+    "takuhoku-5": {
+      "mode": "surveyed",
+      "blocks": 76,
+      "grass": 1
+    },
+    "takuhoku-6": {
+      "mode": "surveyed",
+      "blocks": 177,
+      "grass": 1
+    },
+    "takuhoku-1-4-c3": {
+      "mode": "surveyed",
+      "blocks": 0,
+      "grass": 1
+    }
+  },
+  "plateau": {
+    "buildings": 2598,
+    "plateau": 2546,
+    "solidFootprints": 2453,
+    "tiles": 418
+  },
+  "profiles": 6,
+  "approachAdjustments": 1
+}

@@ -1,0 +1,655 @@
+{
+  "frame": "map XYZ metres",
+  "viewport": {
+    "width": 980,
+    "height": 610
+  },
+  "shots": {
+    "caution": {
+      "position": [
+        435.98,
+        1.55,
+        124.72
+      ],
+      "target": [
+        435.81,
+        2.489,
+        117.3
+      ],
+      "verticalFov": 43,
+      "warning": true,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "walkFront": {
+      "position": [
+        436.09,
+        1.73,
+        123.09
+      ],
+      "target": [
+        435.91,
+        2.36,
+        116.3
+      ],
+      "verticalFov": 41,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "doorEast": {
+      "position": [
+        94.88,
+        1.7,
+        157.33
+      ],
+      "target": [
+        90,
+        1.98,
+        153
+      ],
+      "verticalFov": 57,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "forecourt": {
+      "position": [
+        48,
+        1.66,
+        117.9
+      ],
+      "target": [
+        64.54,
+        2.16,
+        127.9
+      ],
+      "verticalFov": 45,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "entranceEast": {
+      "position": [
+        102.34,
+        1.78,
+        160.8
+      ],
+      "target": [
+        87.63,
+        3.92,
+        153.4
+      ],
+      "verticalFov": 51,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "gantry": {
+      "position": [
+        6.61,
+        1.59,
+        137.18
+      ],
+      "target": [
+        0.54,
+        3.73,
+        144.3
+      ],
+      "verticalFov": 51,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "pedestrian": {
+      "position": [
+        435.22,
+        1.81,
+        121.79
+      ],
+      "target": [
+        435.56,
+        2.67,
+        118
+      ],
+      "verticalFov": 49,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "gateApproach": {
+      "position": [
+        9.95,
+        1.51,
+        137.6
+      ],
+      "target": [
+        3.21,
+        3.69,
+        145.1
+      ],
+      "verticalFov": 52,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "gateFace": {
+      "position": [
+        -3.57,
+        1.65,
+        162.9
+      ],
+      "target": [
+        0.33,
+        3.8,
+        155.9
+      ],
+      "verticalFov": 52,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "armDetail": {
+      "position": [
+        8.45,
+        1.65,
+        141.1
+      ],
+      "target": [
+        6.07,
+        1.9,
+        143.33
+      ],
+      "verticalFov": 55,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "eastAlert": {
+      "position": [
+        434.22,
+        1.73,
+        122.6
+      ],
+      "target": [
+        435.1,
+        2.75,
+        117.7
+      ],
+      "verticalFov": 47,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "kosanReverse": {
+      "position": [
+        435.8,
+        1.7,
+        125
+      ],
+      "target": [
+        435.87,
+        1.9,
+        112
+      ],
+      "verticalFov": 42,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "northPhoto": {
+      "position": [
+        52.53,
+        1.84,
+        112.47
+      ],
+      "target": [
+        64.1,
+        2.56,
+        126.8
+      ],
+      "verticalFov": 41,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "southPhoto": {
+      "position": [
+        98.55,
+        1.74,
+        162.42
+      ],
+      "target": [
+        88,
+        3.34,
+        153
+      ],
+      "verticalFov": 51,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "stairs": {
+      "position": [
+        80,
+        1.74,
+        164.2
+      ],
+      "target": [
+        88,
+        5.1,
+        153.1
+      ],
+      "verticalFov": 52,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "southBoard": {
+      "position": [
+        88,
+        2.55,
+        159
+      ],
+      "target": [
+        86,
+        2.54,
+        155.3
+      ],
+      "verticalFov": 45,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "platformOne": {
+      "position": [
+        73,
+        3.01,
+        149.41
+      ],
+      "target": [
+        125,
+        2.7,
+        144.88
+      ],
+      "verticalFov": 59,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "platformTwo": {
+      "position": [
+        128,
+        3.06,
+        134.61
+      ],
+      "target": [
+        74,
+        2.58,
+        139.3
+      ],
+      "verticalFov": 56,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "platforms": {
+      "position": [
+        97,
+        3.1,
+        142.92
+      ],
+      "target": [
+        118,
+        2.33,
+        134
+      ],
+      "verticalFov": 54,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "stationAbove": {
+      "position": [
+        83,
+        83,
+        185
+      ],
+      "target": [
+        83,
+        0,
+        143
+      ],
+      "verticalFov": 61,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "ballast": {
+      "position": [
+        -20,
+        0.45,
+        148.73
+      ],
+      "target": [
+        -20.03,
+        -0.095,
+        148.87
+      ],
+      "verticalFov": 46,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "facade": {
+      "position": [
+        57,
+        2.08,
+        112.1
+      ],
+      "target": [
+        64.8,
+        2.29,
+        128
+      ],
+      "verticalFov": 58,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "side": {
+      "position": [
+        50.7,
+        1.87,
+        111.5
+      ],
+      "target": [
+        64.9,
+        2.45,
+        130
+      ],
+      "verticalFov": 46,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "southEntrance": {
+      "position": [
+        87,
+        1.89,
+        167.53
+      ],
+      "target": [
+        87,
+        4.27,
+        150
+      ],
+      "verticalFov": 58,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "platformEast": {
+      "position": [
+        149.45,
+        3.04,
+        144.96
+      ],
+      "target": [
+        91,
+        2.08,
+        133.3
+      ],
+      "verticalFov": 49,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "gate": {
+      "position": [
+        2,
+        1.69,
+        127
+      ],
+      "target": [
+        0,
+        2.3,
+        148
+      ],
+      "verticalFov": 47,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "lateral": {
+      "position": [
+        -9.5,
+        1.7,
+        151
+      ],
+      "target": [
+        0,
+        1.21,
+        151
+      ],
+      "verticalFov": 58,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "westDeck": {
+      "position": [
+        7.25,
+        1.86,
+        149.71
+      ],
+      "target": [
+        -17,
+        1.37,
+        151.48
+      ],
+      "verticalFov": 58,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "walkDeck": {
+      "position": [
+        435.9,
+        2.36,
+        109.52
+      ],
+      "target": [
+        435.9,
+        1.07,
+        111.45
+      ],
+      "verticalFov": 58,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "paving": {
+      "position": [
+        -4,
+        1.31,
+        146
+      ],
+      "target": [
+        0,
+        0.024,
+        149
+      ],
+      "verticalFov": 58,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "rock": {
+      "position": [
+        -19,
+        0.5,
+        149
+      ],
+      "target": [
+        -18.67,
+        -0.17,
+        149.34
+      ],
+      "verticalFov": 58,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "line": {
+      "position": [
+        -34,
+        1.65,
+        151
+      ],
+      "target": [
+        24,
+        1,
+        146
+      ],
+      "verticalFov": 58,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "detail": {
+      "position": [
+        -12,
+        1,
+        150.3
+      ],
+      "target": [
+        -10,
+        0,
+        149
+      ],
+      "verticalFov": 58,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "overhead": {
+      "position": [
+        9,
+        1.6,
+        148
+      ],
+      "target": [
+        15,
+        7,
+        149
+      ],
+      "verticalFov": 58,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "brackets": {
+      "position": [
+        -10,
+        1.6,
+        149
+      ],
+      "target": [
+        -16,
+        7,
+        151
+      ],
+      "verticalFov": 58,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "north": {
+      "position": [
+        -1,
+        1.7,
+        135
+      ],
+      "target": [
+        -1,
+        2,
+        151
+      ],
+      "verticalFov": 58,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "south": {
+      "position": [
+        -1,
+        1.7,
+        166
+      ],
+      "target": [
+        -1,
+        2,
+        151
+      ],
+      "verticalFov": 58,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "above": {
+      "position": [
+        -1,
+        30,
+        152
+      ],
+      "target": [
+        -1,
+        0,
+        150
+      ],
+      "verticalFov": 58,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "foot": {
+      "position": [
+        435,
+        1.8,
+        101
+      ],
+      "target": [
+        436,
+        1.5,
+        116
+      ],
+      "verticalFov": 58,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "platform": {
+      "position": [
+        33,
+        3.15,
+        142
+      ],
+      "target": [
+        83,
+        2.3,
+        138
+      ],
+      "verticalFov": 58,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "station": {
+      "position": [
+        58,
+        2,
+        119
+      ],
+      "target": [
+        64,
+        2,
+        131
+      ],
+      "verticalFov": 58,
+      "time": "12:00",
+      "weather": "clear"
+    },
+    "night": {
+      "position": [
+        58,
+        2,
+        119
+      ],
+      "target": [
+        64,
+        2,
+        131
+      ],
+      "verticalFov": 58,
+      "time": "22:00",
+      "weather": "clear"
+    },
+    "rain": {
+      "position": [
+        -1,
+        1.7,
+        135
+      ],
+      "target": [
+        -1,
+        2,
+        151
+      ],
+      "verticalFov": 58,
+      "time": "12:00",
+      "weather": "rain"
+    }
+  }
+}

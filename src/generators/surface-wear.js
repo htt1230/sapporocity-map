@@ -36,9 +36,9 @@ export function districtSurface(area, houses, mats, meadow, buildings) {
       for(const p of ring.slice(1))obstructions.lineTo(...p)
       obstructions.closePath()
     }
-    for(const {index,anchor,id} of houses){
+    for(const {index,anchor,id,supplement} of houses){
       if(sites.outlines?.[id]){footprint(sites.outlines[id]);continue}
-      const ring=fgd.buildings[index]?.[0]
+      const ring=(supplement??fgd.buildings[index])?.[0]
       if(ring && Math.hypot(ring[0][0]-anchor[0],ring[0][1]-anchor[1])<=.002)footprint(ring)
     }
     for(const [u,v,w,d,a] of sites.garages){
@@ -131,7 +131,7 @@ export function districtSurface(area, houses, mats, meadow, buildings) {
   const {board,brick,base,gravel,slab,paving}=buildings.userData.surfaces
   for(const mat of [board,brick,base])coat(mat,'wall')
   for(const mat of [gravel,slab,paving])coat(mat,'yard')
-  coat(meadow,'garden')
+  coat(meadow,meadow.userData.aerial?'yard':'garden')
   coat(mats.road,'road')
   coat(mats.line,'paint')
   return {update,visible}

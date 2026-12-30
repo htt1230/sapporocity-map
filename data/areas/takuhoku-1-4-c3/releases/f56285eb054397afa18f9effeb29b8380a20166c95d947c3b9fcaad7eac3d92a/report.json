@@ -1,0 +1,147 @@
+{
+  "surface": {
+    "stats": {
+      "footprints": 2598,
+      "stops": 28,
+      "unknownStop": 13,
+      "drains": 611,
+      "01102160702": {
+        "hit": 1492,
+        "n": 1492
+      },
+      "takuhoku-7-8": {
+        "hit": 5264,
+        "n": 5264
+      },
+      "takuhoku-5": {
+        "hit": 4870,
+        "n": 4870
+      },
+      "takuhoku-6": {
+        "hit": 2832,
+        "n": 2832
+      },
+      "takuhoku-1-4-c3": {
+        "hit": 6466,
+        "n": 6466
+      },
+      "joins": {
+        "stations": 1946,
+        "openings": 1,
+        "profiles": 0,
+        "maxStep": 0.002003027650061995,
+        "boundarySamples": 391873
+      },
+      "reference": [
+        [
+          19,
+          19
+        ],
+        [
+          62,
+          62
+        ]
+      ]
+    },
+    "errors": {},
+    "examples": {},
+    "unknown": {
+      "01102160702": {
+        "walk": 0,
+        "missing": 0,
+        "median": 0,
+        "selectionGaps": 0,
+        "edge": 0,
+        "ambiguous": 0
+      },
+      "takuhoku-7-8": {
+        "walk": 0,
+        "missing": 0,
+        "median": 0,
+        "selectionGaps": 0,
+        "edge": 0,
+        "ambiguous": 0
+      },
+      "takuhoku-5": {
+        "walk": 0,
+        "missing": 0,
+        "median": 0,
+        "selectionGaps": 0,
+        "edge": 0,
+        "ambiguous": 0
+      },
+      "takuhoku-6": {
+        "walk": 0,
+        "missing": 0,
+        "median": 0,
+        "selectionGaps": 0,
+        "edge": 0,
+        "ambiguous": 0
+      },
+      "takuhoku-1-4-c3": {
+        "walk": 0,
+        "missing": 0,
+        "median": 0,
+        "selectionGaps": 0,
+        "edge": 0,
+        "ambiguous": 0
+      }
+    }
+  },
+  "editor": {
+    "districts": 1,
+    "errors": []
+  },
+  "scene": {
+    "roads": 604,
+    "items": {
+      "signal": 11,
+      "pedestrian": 8,
+      "cover": 634,
+      "drain": 615,
+      "pole": 664,
+      "grass": 156,
+      "wire": 1296,
+      "sign": 56
+    },
+    "houses": 72,
+    "details": 5,
+    "equipment": 2491,
+    "issues": [],
+    "areas": {
+      "01102160702": {
+        "mode": "surveyed",
+        "blocks": 0,
+        "grass": 0
+      },
+      "takuhoku-7-8": {
+        "mode": "surveyed",
+        "blocks": 165,
+        "grass": 1
+      },
+      "takuhoku-5": {
+        "mode": "surveyed",
+        "blocks": 76,
+        "grass": 1
+      },
+      "takuhoku-6": {
+        "mode": "surveyed",
+        "blocks": 177,
+        "grass": 1
+      },
+      "takuhoku-1-4-c3": {
+        "mode": "surveyed",
+        "blocks": 0,
+        "grass": 1
+      }
+    },
+    "plateau": {
+      "buildings": 2598,
+      "plateau": 2546,
+      "solidFootprints": 2453,
+      "tiles": 418
+    },
+    "profiles": 6,
+    "approachAdjustments": 1
+  }
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>鉄道設備ライブラリ | sapporocity-map</title>
+  <link rel="stylesheet" href="src/railway/viewer.css">
+</head>
+<body>
+  <header>
+    <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+      <path d="M6 31L13 5M30 31L23 5M9 10H27M7 17H29M5 25H31"/>
+    </svg>
+    <h1>鉄道設備ライブラリ</h1>
+    <a href="index.html#station">地図で見る ↗</a>
+  </header>
+  <aside>
+    <small>学園都市線　/　拓北</small>
+    <nav aria-label="設備を選択"></nav>
+    <a href="docs/railway/index.html">実写と描画の比較 ↗</a>
+  </aside>
+  <main>
+    <canvas id="view" aria-label="設備の3Dプレビュー"></canvas>
+    <section id="heading"><small id="seq"></small><h2 id="name">読み込み中</h2><p id="detail"></p></section>
+    <div id="actions">
+      <button id="reset">初期視点</button><button id="top">俯瞰</button>
+      <button id="night" aria-pressed="false">夜間</button>
+      <button id="rain" aria-pressed="false">濡れ</button>
+      <button id="flash" aria-pressed="false">警報</button>
+      <label id="move">遮断棒 <input type="range" min="0" max="100" value="0" aria-label="遮断棒の閉鎖率"></label>
+    </div>
+    <output id="status" role="status"></output>
+    <footer>ドラッグで回転　/　ホイールで拡大縮小　/　右ドラッグで移動</footer>
+  </main>
+  <script type="module" src="src/railway/viewer.js"></script>
+</body></html>

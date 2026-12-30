@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拓北7条2丁目｜屋根比較・外観撮影台帳</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px 4vw 60px;max-width:1420px;background:#f6f6f2;color:#16312e;font:15px/1.7 system-ui,sans-serif}a{color:#076b62;text-underline-offset:4px}h1,h2{letter-spacing:.02em;line-height:1.3;margin:.4em 0}h1{font-size:clamp(22px,3vw,35px)}h2{font-size:19px}small,.hint{color:#526462}nav,.controls,.links{display:flex;flex-wrap:wrap;align-items:center;gap:12px}nav{justify-content:space-between;border-bottom:1px solid #bbc8c5;padding:0 0 12px}nav strong{letter-spacing:.1em}.controls{background:white;position:sticky;top:0;z-index:3;padding:12px 16px;border-block:1px solid #bbc8c5;margin:20px 0}button,select,input{font:inherit;color:inherit;padding:5px 9px;border:1px solid #a4b8b7;border-radius:5px;background:white;max-width:100%}button{cursor:pointer}input{width:74px}button:hover,button:focus{background:#daf1e9}button:disabled{opacity:.4}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}figure{margin:0}figcaption{font-weight:650;padding:4px 0}.photo{display:block;position:relative}img{display:block;width:100%;aspect-ratio:3/2;object-fit:fill}#pin{position:absolute;border:3px solid white;outline:3px solid #a83315;transform:translate(-50%,-50%);border-radius:50%;width:20px;height:20px;box-shadow:0 2px 12px #000a}article{padding:14px 18px;margin:12px 0;border-radius:6px;background:white;border:1px solid #d9e4df}article.active{border-color:#0c7e6f}article button{font-weight:bold}summary{cursor:pointer}.entry{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}.swatch{display:inline-block;vertical-align:middle;width:24px;height:16px;border:1px solid #0002;border-radius:3px}.row{display:grid;grid-template-columns:50px 130px 1fr;gap:8px;border-top:1px solid #edf1ef;padding:5px 0;font-size:14px;font-variant-numeric:tabular-nums}.tag{background:#ddefe9;padding:2px 8px;border-radius:5px}.hold{background:#fff1d7}.muted{color:#66736e}footer{margin-top:22px;border-top:1px solid #bbc8c5} @media(max-width:670px){body{padding:12px}.grid{grid-template-columns:1fr}.controls{position:static}.row{grid-template-columns:42px 1fr}.row span:last-child{grid-column:2}.entry{gap:7px}}
+</style>
+<nav><strong>札幌市北区　拓北7条2丁目</strong><div class="links"><a href="shots.csv">撮影計画 CSV</a><a href="../../../samples/housing/index.html">住宅一覧</a></div></nav>
+<h1>屋根の描画比較と外観撮影計画</h1>
+<div id="totals"></div>
+<p>同じ位置から北を上にして撮影した通常マップの俯瞰です。屋根の参考色だけを照合しました。色の差は天候・光源・航空写真の撮影時期にも左右されます。壁面・屋根形状の合否には使いません。</p>
+<div class="controls"><button id="prev">前</button><select id="street" aria-label="調査路線"></select><button id="next">次</button>
+<form id="search"><label>家屋番号 <input id="query" inputmode="numeric" pattern="[0-9]{1,3}" placeholder="124" required></label> <button>移動</button></form>
+<a href="#instructions">撮影手順</a></div>
+<h2 id="head"></h2><small id="sid"></small>
+<div class="grid"><figure><figcaption>修正前</figcaption><a class="photo" id="before"><img alt="修正前の俯瞰"></a></figure>
+<figure><figcaption>修正後　<span id="chosen"></span></figcaption><a class="photo" id="after"><img alt="修正後の俯瞰"><b id="pin"></b></a></figure></div>
+<p class="hint">家屋番号を押すと図中に位置を示します。画像を押すと元のレンダリングが開きます。画面には隣の調査路線の棟も写ります。</p>
+<div id="cards"></div>
+<footer id="instructions"><h2>外観の撮り方</h2>
+<p>歩道上の候補は緯度・経度順。矢印の角度は北を0°にした時計回りの撮影方向です。外形の平面計算で遮蔽を調べた目安で、現地の通行可否や塀・植栽は未確認です。候補がない場合は方向だけを示しています。撮影できない場合は保留してください。</p>
+<p>公道の安全な場所から、外周と基礎、軒、屋根端、窓・サッシ、玄関、出窓、バルコニー、車庫・カーポート、フェンス・外構を含めて水平に正面を撮り、左右から斜めの写真も追加します。通りの連続写真では隣棟との境を写してください。私有地への立入りや室内の撮影は避け、顔・表札・ナンバーは伏せます。</p>
+<p>利用許諾のある原画像や動画を survey/inbox/ に保存し、家屋番号、壁面ID、撮影日、位置、向き、画角、権利情報を記録。例　124_W1_正面.jpg。同一画像に複数棟が写る場合は各棟との対応を記録します。</p>
+<p>屋根色は<a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院 全国最新写真（シームレス）</a>を加工。写真の撮影年月は未確認。外周は国土地理院の基盤地図情報、計測高は国土交通省 PLATEAU 札幌市 2020年度に基づきます。</p></footer>
+<script>
+const routes=__DATA__
+const el=k=>document.getElementById(k)
+const select=el('street')
+const houses=routes.flatMap(o=>o.group)
+const shots=houses.flatMap(o=>Object.values(o.walls))
+el('totals').textContent=routes.length+'道路　／　住宅'+houses.length+'棟　／　屋根色反映 '+houses.filter(o=>o.use).length+'棟　／　未照合 '+shots.length+'面（歩道上の候補あり '+shots.filter(s=>s.lat).length+'面）'
+for(const r of routes)select.add(new Option('路線 '+r.key+'　家屋'+r.group[0].no+' ほか　'+r.group.length+'棟',r.key))
+function focusHome(b){
+ el('pin').style.left=b.u+'%';el('pin').style.top=b.v+'%'
+ el('chosen').textContent='家屋'+b.no
+ for(const a of document.querySelectorAll('article'))a.classList.toggle('active',a.id==='b'+b.no)
+ history.replaceState(null,'','#house-'+b.no)
+}
+function display(index,no){
+ select.selectedIndex=index
+ el('prev').disabled=index===0;el('next').disabled=index===routes.length-1
+ const r=routes[index]
+ el('head').textContent='路線 '+r.key+'　'+r.group.map(b=>b.no).join(' ・ ')
+ el('sid').textContent=r.street
+ for(const k of ['before','after']){
+   const a=el(k);a.href=k+'/'+r.key+'.jpg';a.querySelector('img').src=a.href
+ }
+ el('cards').replaceChildren()
+ for(const b of r.group){
+   const box=document.createElement('article')
+   box.id='b'+b.no
+   const tag=b.use?'<span class="swatch" style="background:'+b.color+'"></span> '+b.color:''
+   box.innerHTML='<div class="entry"><button>家屋'+b.no+'</button><span class="tag '+(b.use?'':'hold')+'">'+b.status+'</span>'+tag+
+    '<a href="../../../samples/housing/'+b.no+'.html">3D表示</a><a href="https://maps.gsi.go.jp/#19/'+b.lat+'/'+b.lon+'/&base=seamlessphoto&ls=seamlessphoto&disp=1" target="_blank" rel="noopener">航空写真 ↗</a></div>'
+   box.querySelector('button').onclick=()=>{focusHome(b);el('head').scrollIntoView({block:'center'})}
+   for(const [k,w] of Object.entries(b.walls).sort((a,c)=>Number(!!c[1].lat)-Number(!!a[1].lat))){
+     const row=document.createElement('div')
+     row.className='row'+(w.lat?'':' muted')
+     row.innerHTML='<b>'+k+'</b><span>方位 '+w.heading+'°</span><span>'+(w.lat?'歩道候補　'+w.lat+', '+w.lon+'　約'+w.distance+'m　水平画角 '+w.horizontalFov+'°':'撮影位置は要現地確認')+'</span>'
+     box.append(row)
+   }
+   el('cards').append(box)
+ }
+ focusHome(r.group.find(b=>b.no===no)||r.group[0])
+}
+function go(no){
+ const i=routes.findIndex(r=>r.group.some(b=>b.no===no))
+ if(i<0)return false
+ display(i,no);return true
+}
+select.onchange=()=>display(select.selectedIndex)
+el('prev').onclick=()=>display(select.selectedIndex-1)
+el('next').onclick=()=>display(select.selectedIndex+1)
+el('query').oninput=e=>e.target.setCustomValidity('')
+el('search').onsubmit=e=>{e.preventDefault();if(!go(el('query').value.padStart(3,'0'))){el('query').setCustomValidity('登録された家屋番号を指定してください');el('query').reportValidity()}}
+if(!go(location.hash.slice(7)))go('124')
+</script></html>

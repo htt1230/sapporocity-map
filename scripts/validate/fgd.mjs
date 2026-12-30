@@ -1,3 +1,4 @@
+import {joinDistrict} from '../../src/generators/expansion.js'
 import reporter from "./report.cjs"
 import fs from 'node:fs'
 import * as T from '../../three.module.min.js'
@@ -34,7 +35,7 @@ await reporter.runReport('fgd', ({generated, add}, positionals) => {
     prepareConnections(area,data)
     const legacy=build(data,mats)
     const streets=buildRoads(area,mats,data)
-    legacy.add(streets)
+    joinDistrict(legacy,streets)
     if(fitted){
       rawPaint=[]
       legacy.traverse(mesh=>{

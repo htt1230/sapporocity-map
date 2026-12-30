@@ -1,4 +1,5 @@
-﻿* {
+﻿@import url("./src/bus.css");
+* {
   box-sizing: border-box;
 }
 :root {
@@ -412,4 +413,93 @@ select {
 
 nav button { flex: none; white-space: nowrap; padding-inline: clamp(6px, calc(3vw - 33px), 14px); }
 @media(max-width:680px){.title strong{font-size:0}.title strong::before{content:"拓北";font-size:15px}}
-nav button:nth-child(14), nav button:nth-child(15) { order: -1; }
+nav button:nth-child(14), nav button:nth-child(15), nav button[data-districts] { order: -1; }
+
+#fps:not([hidden]) {
+  position: fixed;
+  left: 14px;
+  bottom: calc(var(--foot) + 92px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 5px 4px 12px;
+  background: #141c26ed;
+  border: 1px solid #ffffff29;
+  border-radius: 10px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: #d4dee9;
+  pointer-events: none;
+}
+#fps strong { font-size: 14px; color: var(--accent); min-width: 65px; }
+#fps button { pointer-events: auto; padding: 5px 9px; background: #ffffff10; }
+#fps button:hover { color: var(--accent); background: #ffffff20; }
+.walking #fps:not([hidden]) { bottom: calc(var(--foot) + 16px); }
+.walking #fps button { display: none; }
+@media (max-width: 360px) {
+  #fps:not([hidden]) { left: 5px; gap: 5px; padding-left: 7px; font-size: 11px; }
+}
+
+/* Issue log: snapshot and pin are created only while reporting. */
+#report-open,#report-toast {
+  position:fixed; right:14px; bottom:calc(var(--foot) + 92px);
+  background:#141c26ed; border:1px solid var(--border); border-radius:10px;
+  padding:8px 12px; font-size:13px; gap:9px;
+}
+
+.driving nav, .driving #axis, .driving #help, .walking #bus-panel,
+.driving #report-open kbd { display: none; }
+.driving footer::before { content: 'ドラッグで視点操作　ホイールでズーム　ダブルクリックで視点リセット'; }
+.driving #report-open, .driving #fps:not([hidden]) { bottom: calc(var(--foot) + 14px); }
+/* Reserve the shared camera bar and the right-hand driving panel. */
+@media (min-width: 821px) {
+  .driving:has(#bus-panel > section:not([hidden])) #report-open {
+    right: calc(clamp(324px,25vw,382px) + 12px);
+  }
+}
+@media (max-width: 1460px) {
+  .driving:has(#bus-panel > section:not([hidden])) #fps:not([hidden]),
+  .driving:has(#bus-panel > section:not([hidden])) #report-open {
+    bottom: calc(var(--foot) + 114px);
+  }
+}
+body:has(#bus-panel) #axis { top: calc(var(--bar) + 62px); }
+
+#report-open kbd { color:var(--accent); font:600 12px system-ui; }
+.walking #report-open { bottom:calc(var(--foot) + 16px); pointer-events:none; }
+#report-toast { z-index:6; bottom:calc(var(--foot) + 142px); color:var(--accent); max-width:90vw; }
+#issue {
+  width:min(560px,96vw); max-height:94dvh; padding:17px 20px; border-radius:15px;
+  background:var(--panel); color:#eff3f8; border:1px solid var(--border); box-shadow:0 18px 70px #0007;
+}
+#issue::backdrop { background:#080e18a6; }
+#issue .issue-row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+#issue .issue-row > :first-child { margin-right:auto; }
+#issue-title { font-size:17px; }
+#issue button,#issue select { background:#ffffff0c; padding:7px 10px; font-size:13px; }
+#issue button:hover { background:#ffffff20; }
+#issue button:disabled { opacity:.5; }
+#issue #issue-save { margin-left:auto; background:var(--accent); color:#102823; font-weight:bold; }
+#issue-preview { position:relative; width:fit-content; margin:12px auto; }
+#issue-image { display:block; max-height:36dvh; max-width:100%; cursor:crosshair; border-radius:7px; }
+#issue-pin { pointer-events:none; position:absolute; width:18px; height:18px; border-radius:50%; background:#ec573b88; border:3px solid white; box-shadow:0 0 0 2px #dc4022,0 1px 5px #000; transform:translate(-50%,-50%); }
+#issue small { color:#b0bdce; }
+#issue-place { font-size:13px; color:var(--accent); font-variant-numeric:tabular-nums; }
+#issue label { margin-top:12px; gap:12px; }
+#issue textarea { margin:10px 0; width:100%; resize:vertical; background:#141a21; font:inherit; padding:10px; border-radius:7px; border:1px solid #ffffff38; }
+#issue-history { margin-top:14px; }
+#issue-list article { padding:12px 0; border-top:1px solid var(--border); margin-top:10px; }
+#issue-list p { white-space:pre-wrap; overflow-wrap:anywhere; margin:6px 0; }
+#issue-message:not(:empty) { margin-top:10px; color:#ffcf88; }
+@media(max-width:620px) {
+  #report-open { bottom:calc(var(--foot) + 134px); right:8px; }
+  #issue { padding:12px; }
+}
+
+.loading-card{width:min(100%,560px);max-height:92vh;overflow:auto}
+#loading-part{width:100%;height:4px;accent-color:var(--accent)}
+#loading-tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:6px 16px;font-size:12px}
+#loading-tasks div{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #ffffff18;color:#aab5c2}
+#loading-tasks [data-state="処理中"]{color:var(--accent)}
+#loading-tasks [data-state="完了"] span{color:#93d6ab}
+#loading-tasks [data-state="失敗"]{color:#ff8087}

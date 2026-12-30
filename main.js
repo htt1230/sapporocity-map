@@ -1,82 +1,66 @@
-import { trimMarkings } from './src/generators/ground.js'
+import { installDrains } from './src/generators/drainage.js'
 import { inspectGround, legacyPoleIssue, planFacilities, placePole } from './src/generators/placement.js'
 import { poleGrass } from './curb-detail.js'
-import { boundaries, blocks } from './src/generators/fgd.js'
-import { load, buildArea, restore, xy } from './src/area.js'
+import { finishDistrict } from './src/generators/expansion.js'
+import { blocks } from './src/generators/fgd.js'
+import { loadNetwork, loadWorld, buildWorld } from './src/world.js'
+import { restore, xy, position } from './src/area.js'
 import { tileDetails } from './src/detail-culling.js'
 import { district } from './src/network.js'
 import { districtSurface } from './src/generators/surface-wear.js'
 import { resolveSurvey, reviewView, mergeReviewed } from './src/generators/housing-survey.js'
+import {streetContext} from './src/generators/street-context.js'
+import {streetProfile} from './src/generators/roof-estimate.js'
+import {outline as houseOutline} from './src/generators/housing-survey.js'
+import {withRoofReview} from './src/generators/roof-review.js'
 import { residences } from './src/generators/housing.js'
 import { local } from './src/geo.js'
 import { prepareConnections } from './src/generators/connections.js'
-import { buildRoads } from './src/generators/roads.js'
 import { siteTerrain } from './src/generators/site-terrain.js'
+import { loadCover, tintLots, plantLots } from './src/generators/land-cover.js'
 import { buildMeadow } from './src/generators/meadow.js'
 import { buildFacilities } from './src/renderer/facilities.js'
 import * as T from './three.module.min.js'
 import { fixtures } from './fixtures.js'
 import { atmosphere } from './atmosphere.js'
 import { ssao } from './ssao.js'
-import { build, buildSteps, Layer } from './model.js'
+import { build, Layer } from './model.js'
 import { materials } from './materials.js'
 import { point } from './surface.js'
 import { panel, restoreSettings } from './panel.js'
+import { railway } from './src/railway/track.js'
+import { issueLog } from './src/issue-log.js'
+import { frameLog } from './src/frame-log.js'
+import { walkSurface } from './src/walk-surface.js'
 import { WalkingMotion } from './walking.js'
 import { projectNorth } from './north-extension.js'
 
-const $ = (selector) => document.querySelector(selector)
-function showProgress(percent, message) {
-  if ($('#loading').classList.contains('loading-error')) return
-  const value = Math.round(percent)
-  $('#loading-progress').value = value
-  $('#loading-percent').textContent = value + '%'
-  $('#loading-stage').textContent = message
+import {initialGround,surroundings,initialMeadow} from './src/initial-ground.js'
+import {completeGround as assemble} from './src/generators/build-ground.js'
+import {prepareView,approachDetails} from './src/startup-view.js'
+import {progress,done,finish} from './src/loading.js'
+const $ = selector=>document.querySelector(selector)
+async function loadingStage(key,message) {
+  progress(key,message)
+  await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)))
 }
-
-// Allow the browser to paint the new status before synchronous geometry or GPU work.
-async function loadingStage(percent, message) {
-  showProgress(percent, message)
-  await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)))
-}
-
-function textureProgress(start, end, title) {
+function textureProgress(key,title){
   const manager = new T.LoadingManager()
-  let failed = 0
-  manager.onError = () => { failed++ }
-  manager.onProgress = (_, loaded, total) => {
-    const complete = loaded - failed
-    showProgress(start + (end - start) * complete / total, title + ' ' + complete + ' / ' + total)
-  }
+  manager.onProgress=(_,n,total)=>progress(key,title,n,total)
   return manager
 }
 
-await loadingStage(5, '交差点データを読み込み中')
-const response = await fetch('./junction.json', { signal: AbortSignal.timeout(30000) })
-if (!response.ok) throw new Error('交差点データ HTTP ' + response.status)
-const data = await response.json()
-const patch = restore()
-let terminalX, terminalZ, eastX, eastZ, westX, westZ
-const northResponse = await fetch('./north-extension.json', { signal: AbortSignal.timeout(30000) })
-if (!northResponse.ok) throw new Error('延伸データ HTTP ' + northResponse.status)
-data.northExtension = { ...await northResponse.json(), bearing: data.bearing }
-const vectorResponse = await fetch('./survey/vector.json', { signal: AbortSignal.timeout(30000) })
-if (!vectorResponse.ok) throw Error('地理院道路線形 HTTP ' + vectorResponse.status)
-data.vectors = await vectorResponse.json()
-;[terminalX, terminalZ] = projectNorth(data.northExtension, [364, 118])
-const eastResponse = await fetch('./survey/sapporo/kita-ku/ainosato/barato-fukui-east-sections.json', { signal: AbortSignal.timeout(30000) })
-if (!eastResponse.ok) throw new Error('東側の延伸データ HTTP ' + eastResponse.status)
-data.eastArterial = await eastResponse.json()
-;[eastX, eastZ] = projectNorth(data.northExtension, [1119 + 256, 240])
-const westResponse = await fetch('./survey/sapporo/kita-ku/barato/barato-fukui-west-sections.json', { signal: AbortSignal.timeout(30000) })
-if (!westResponse.ok) throw new Error('西側の延伸データ HTTP ' + westResponse.status)
-data.westArterial = await westResponse.json()
-;[westX, westZ] = projectNorth(data.northExtension, [-4828, 360])
+await loadingStage('boot', '交差点データを読み込み中')
+let data=await loadNetwork()
+const patch=restore()
+const [terminalX,terminalZ]=projectNorth(data.northExtension,[364,118])
+const [eastX,eastZ]=projectNorth(data.northExtension,[1119+256,240])
+const [westX,westZ]=projectNorth(data.northExtension,[-4828,360])
 data.extension ??= { meters: 100 }
 data.display.headBob ??= true
 data.display.headBobAmount ??= 1
 const defaultSettings = restoreSettings(data)
-await loadingStage(9, 'WebGLを初期化中')
+await loadingStage('boot', 'WebGLを初期化中')
 const scene = new T.Scene()
 const renderer = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' })
 const canvas = renderer.domElement
@@ -127,37 +111,38 @@ plane.material.map = new T.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 
 plane.material.map.needsUpdate = true
 plane.receiveShadow = true
 scene.add(plane)
-await loadingStage(12, '舗装テクスチャを読み込み中 0 / 6')
+done('boot')
+await loadingStage('texture', '舗装テクスチャを読み込み中')
 const mats = await materials(
   data,
-  textureProgress(12, 33, '舗装テクスチャ'),
-  () => loadingStage(35, '舗装・縁石の材質を生成中'),
+  textureProgress('texture', '舗装テクスチャ'),
+  () => loadingStage('texture', '舗装・縁石の材質を生成中'),
 )
-const area = buildArea(await load(data), patch)
-if(area.fgd) data.boundaries=boundaries(area.fgd)
-prepareConnections(area, data)
-await loadingStage(42, '道路メッシュを生成中')
-const meshSteps = buildSteps(data, mats)
-const meshTotal = data.arms.length + 4 + Object.keys(mats).length
-let meshCompleted = 0
-let step = meshSteps.next()
-while (!step.done) {
-  meshCompleted++
-  await loadingStage(42 + 22 * meshCompleted / meshTotal,
-    '道路メッシュ ' + meshCompleted + ' / ' + meshTotal + '　' + step.value)
-  step = meshSteps.next()
-}
-await loadingStage(65, '歩道と道路設備の位置を確定中')
-const housing = area.fgd?.buildings.length && district.housing
+done('texture')
+await loadingStage('zones')
+let source=await loadWorld(data,false,progress)
+done('zones')
+progress('roads')
+const pendingCover=loadCover(district)
+const pendingGround=initialGround(source,patch,mats,progress,defaultSettings.settings)
+const world=buildWorld(source,patch)
+source=null
+data=world.data
+const area=world.renderArea
+await loadingStage('roads', '道路メッシュを生成中')
+const baseHousing = area.fgd?.buildings.length && district.housing
   ? await fetch(new URL(district.housing, district.path)).then(r=>r.json()).catch(e=>{
     console.warn('住宅データを読み込めません', e)
     return null
   }) : null
-const primarySurvey=housing && district.survey ? await fetch(new URL(district.survey,district.path))
+const primarySurvey=baseHousing && district.survey ? await fetch(new URL(district.survey,district.path))
   .then(r=>r.json()).catch(e=>{console.warn('住宅調査データを読み込めません',e);return null}) : null
 const reviewed=primarySurvey && district.reviewed ? await fetch(new URL(district.reviewed,district.path))
   .then(r=>r.json()).catch(e=>{console.warn('住宅の追加確認データを読み込めません',e);return null}) : null
 const survey=mergeReviewed(primarySurvey,reviewed)
+const roofReview=baseHousing && district.roofReview ? await fetch(new URL(district.roofReview,district.path))
+  .then(r=>r.json()).catch(e=>{console.warn('屋根の照合記録を読み込めません',e);return null}) : null
+const housing=withRoofReview(baseHousing,roofReview,survey)
 const review=housing && resolveSurvey(area.fgd,housing,survey,area.sites)
 if(review?.issues.length)console.warn('住宅の輪郭・調査状態を再確認',review.issues)
 if(review){
@@ -165,30 +150,42 @@ if(review){
   const verified=Object.values(review.entries).filter(r=>r.status==='比較検証済み').length
   document.getElementById('housing-progress').textContent=`住宅 ${total}棟　外観反映 ${detail}棟　全体照合済み ${verified}棟 ↗`
 }
-const firstGround=completeGround(step.value)
+const firstGround=await pendingGround??completeGround(build(data,mats))
+done('roads');done('paint')
+await loadingStage('homes')
+area.curb=data.curb
+// The validation/editor frontage is non-enumerable, so bind the original live FGD.
+for(const part of world.parts){
+  const section=firstGround.getObjectByName(part.area===world.primary?'district-roads':'district-'+part.id)
+  if(section?.userData.surfaceMode==='surveyed'&&!section.userData.frontage)
+    Object.defineProperty(section.userData,'frontage',{value:part.area===world.primary?area.fgd:part.area.fgd})
+}
 let terrain=siteTerrain(area,firstGround)
-let buildings = housing ? residences(area.fgd,housing.houses,review.models,review.sites,terrain)
+const streetHouses=housing?.houses.map(h=>streetProfile(h,houseOutline(area.fgd,h),review.models[h.id]))
+if(review){
+  review.sites.context=streetContext(area.fgd,streetHouses,review.models,world)
+  for(const item of review.sites.context)if(item.paving)review.sites.paving.push(...item.paving)
+}
+let buildings = housing ? residences(area.fgd,streetHouses,review.models,review.sites,terrain)
   : area.fgd?.buildings.length ? blocks(area.fgd) : null
-const blocked = (x,z)=>buildings?.visible && buildings.userData.blocked?.(x,z)
+let vegetation
+const blocked=(x,z)=>data.display.buildings&&(
+  vegetation?.userData.blocked(x,z)||
+  buildings?.userData.blocked?.(x,z)||world.parts.some(({area})=>area.blocked?.(x,z)))
+const roadExtent=new T.Box2().setFromPoints(world.roads.flatMap(r=>r.points.map(p=>new T.Vector2(...local(p)))))
 if(buildings){
   buildings.visible=data.display.buildings
   scene.add(buildings)
 }
-function completeGround(network){
-  area.curb=data.curb
-  const streets=buildRoads(area,mats,data)
-  streets.name='district-roads'
-  network.add(streets)
-  trimMarkings(network)
-  network.userData.detail=tileDetails(streets)
-  return network
-}
+function completeGround(network){return assemble(network,world,mats)}
+done('homes',!buildings)
+await loadingStage('equipment')
 let firstSurfaces=inspectGround(firstGround)
 const legacyIssues=[]
-const { updateStreetLights, signals, poleBases, signFace, guidePosition } = await fixtures(
+const { contacts, updateStreetLights, signals, poleBases, signFace, guidePosition } = await fixtures(
   scene, data, mats.concrete,
-  textureProgress(66, 79, '看板テクスチャ'),
-  () => loadingStage(80, '信号機・電柱・電線を生成中'),
+  textureProgress('equipment', '看板テクスチャ'),
+  () => loadingStage('equipment', '信号機・電柱・電線を生成中'),
   area.signalOverrides,
   (x,z,radius,toward,id,roadId,verge)=>{
     const position=placePole([x,z],radius,firstSurfaces,{toward})
@@ -201,18 +198,38 @@ const { updateStreetLights, signals, poleBases, signFace, guidePosition } = awai
 const grass=new Layer()
 poleGrass(grass,firstGround.getObjectByName('walk'),poleBases,data.curb)
 if(grass.positions.length) firstGround.add(grass.mesh('pole-grass',mats.grass))
-let meadow
-function updateMeadow(network){
+let meadow, sampleFloor
+const makeMeadow=network=>buildMeadow(area,network,mats,0,buildings?.visible?buildings:null,terrain)
+function updateMeadow(network,ready){
+  sampleFloor = null
   if(meadow){
     meadow.removeFromParent()
     meadow.traverse(o=>o.geometry?.dispose())
   }
-  meadow=buildMeadow(area,network,mats,0,buildings?.visible?buildings:null,terrain)
+  meadow=ready??makeMeadow(network)
+  tintLots(meadow.getObjectByName('meadow'),landCover,buildings?.userData.surfaces)
+  vegetation?.userData.dispose()
+  vegetation=plantLots(meadow,landCover,buildings,terrain)
+  if(vegetation)scene.add(vegetation)
   network.add(meadow)
+  sampleFloor = walkSurface(network, plane.position.y)
 }
 async function completeNetwork(network, surfaces=inspectGround(network)){
   const {items,issues}=planFacilities(area,surfaces)
-  const equipment=await buildFacilities(items,network,mats,data.signals)
+  await loadingStage('drains')
+  installDrains(network,items,surfaces,mats,issues)
+  done('drains')
+  await loadingStage('rail')
+  const rail=railway(network,world,mats)
+  network.userData.rail=rail?.userData
+  done('rail',!rail)
+  await loadingStage('green')
+  await surroundings(network,world.parts.filter(p=>p.area!==world.primary),mats,items,progress,finishDistrict)
+  const detail=world.parts.map(({area:part,id})=>
+    tileDetails(network.getObjectByName(part===world.primary?'district-roads':'district-'+id)))
+  network.userData.detail=camera=>detail.forEach(update=>update(camera))
+  await loadingStage('equipment')
+  const equipment=await buildFacilities(items.filter(i=>i.kind!=='drain'),network,mats,data.signals,contacts,surfaces,progress)
   network.userData.placementIssues=[...legacyIssues,...issues]
   if(network.userData.placementIssues.length)
     console.warn('道路設備の要確認',network.userData.placementIssues)
@@ -220,28 +237,34 @@ async function completeNetwork(network, surfaces=inspectGround(network)){
 }
 let {model,equipment}=await completeNetwork(firstGround,firstSurfaces)
 firstSurfaces=null
-updateMeadow(model)
+done('equipment')
+await loadingStage('green','街区の地表と歩行面')
+const landCover=await pendingCover
+updateMeadow(model,await initialMeadow(model,buildings,terrain,mats,[housing,survey,area.sites,review?.sites.context],()=>makeMeadow(model)))
+done('green')
 const wear=area.fgd && housing && districtSurface({...area,sites:review.sites},housing.houses,mats,meadow.getObjectByName('meadow')?.material,buildings)
 wear?.update(model)
 scene.add(model,equipment)
 let rebuildVersion = 0
 function release(network, devices) {
   network.traverse(o => o.geometry?.dispose())
+  devices.userData.disposeSignals?.()
   devices.userData.disposeStreetLights?.()
+  devices.userData.disposeBusStops?.()
   devices.traverse(o => {
     if (o.isInstancedMesh) o.dispose()
     if (o.userData.disposeGeometry) o.geometry.dispose()
   })
 }
 
-await loadingStage(85, '空・影・接触陰影を初期化中')
+await loadingStage('shader', '空・影・接触陰影を初期化中')
 let solarAltitude=0
 function updateLights(altitude){
   solarAltitude=altitude
   const dusk=buildings?.userData.surfaces?.glass.userData.dusk
   if(dusk) dusk.value=1-T.MathUtils.smoothstep(altitude,-.12,.03)
   updateStreetLights(altitude)
-  equipment.userData.updateStreetLights(altitude,data.street)
+  equipment.userData.updateStreetLights(altitude,data.street,camera)
 }
 const sky = atmosphere(renderer, scene, data, { ...mats, meadow: model.getObjectByName('meadow')?.material }, sun, plane, signFace, updateLights)
 const renderAO = ssao(renderer)
@@ -282,6 +305,10 @@ function roadControls(){
 }
 function apply() {
   const display = data.display
+  for(const part of world.parts){
+    const blocks=model.getObjectByName('blocks-'+part.id)
+    if(blocks)blocks.visible=display.buildings
+  }
   if(buildings && buildings.visible!==display.buildings){
     buildings.visible=display.buildings
     if (wear) wear.visible.value=+buildings.visible
@@ -302,10 +329,11 @@ function apply() {
       release(model, equipment)
       model = next.model
       equipment = next.equipment
+      prefetch=approachDetails(equipment,camera)
       terrain=siteTerrain(area,model)
       if(housing){
         const previous=buildings
-        buildings=residences(area.fgd,housing.houses,review.models,review.sites,terrain,previous)
+        buildings=residences(area.fgd,streetHouses,review.models,review.sites,terrain,previous)
         buildings.visible=previous.visible
         scene.remove(previous)
         scene.add(buildings)
@@ -378,12 +406,33 @@ const street = views.length
 const photoKey=new URLSearchParams(location.search).get('photo')
 const photo=survey && Object.hasOwn(survey.views,photoKey) && survey.views[photoKey].coordinates ? survey.views[photoKey] : null
 views.push(photo ? reviewView(photo) : district.streetView ?? views[13])
+const overview=views.length
+const expanded=new T.Box2().setFromPoints(world.parts.flatMap(({area})=>
+  area.boundary.map(p=>new T.Vector2(...local(p)))))
+const midpoint=expanded.getCenter(new T.Vector2()),span=expanded.getSize(new T.Vector2())
+views.push([midpoint.x,0,midpoint.y,0,90,span.y])
+const stationViews=[]
+for(const {area} of world.parts){
+  const station=area.railway?.features.find(o=>o.kind==='station')
+  if(!station)continue
+  const [x,z]=station.points[0]
+  const b=document.createElement('button')
+  b.textContent=(station.name??'駅').split(' ')[0]
+  b.dataset.station=area.code
+  document.querySelector('nav').append(b)
+  stationViews.push(views.length)
+  views.push([x,1.5,z,(station.type==='south'?0:180)+28-(station.rotation??0),15,26])
+}
 const focusId = new URLSearchParams(location.search).get('focus')
-const focus = focusId && area.items.find(o => o.id === focusId)
+const selectedRoad=world.roads.find(r=>r.id===focusId)
+const selectedPoint=selectedRoad?local(selectedRoad.points[Math.floor(selectedRoad.points.length/2)]):
+  world.nodes.find(n=>n.id===focusId)?.p
+const focus = focusId && (world.items.find(o=>o.id===focusId)||
+  (selectedPoint&&{...position(selectedPoint),kind:'road',rotation:0}))
 if (focus) {
   const [x, z] = xy(focus)
-  const h = ['signal', 'pedestrian', 'sign'].includes(focus.kind) ? focus.height : 0
-  views.push([x, h, z, 180 + data.bearing - focus.rotation, h ? 6 : 28, h ? 4 : focus.kind === 'pole' ? 20 : 2.8])
+  const h = focus.kind==='busStop' ? focus.height+1.05*focus.scale : ['signal', 'pedestrian', 'sign'].includes(focus.kind) ? focus.height : 0
+  views.push([x, h, z, 180 + data.bearing - focus.rotation, h ? 6 : 28, focus.kind==='busStop' ? 4*focus.scale : h ? 4 : focus.kind==='road'?48:focus.kind === 'pole' ? 20 : 2.8])
 }
 let yaw, pitch, radius, aspect, selected
 const buttons = [...document.querySelectorAll('nav button')]
@@ -437,16 +486,17 @@ function select(n) {
   yaw = az * radians
   pitch = el * radians
   radius = (n === 7 ? Math.max(dist, (Math.max(...data.arms.map(a => a.end)) + data.extension.meters) * 2.7) : dist) / Math.min(1, aspect)
+  if(n===overview)radius=Math.max(span.y*1.4,span.x*1.08/aspect)
   if (n === 4) {
     const drains = data.drains
-    const [i, s, d] = drains.points[drainIndex]
-    const u = data.arms[i].edges[s > 0 ? 1 : 0] - s * (drains.offset + drains.width / 2)
+    const [i, s, d] = drains.points[drainIndex]??drains.points[0]??[0,1,data.arms[0].start]
+    const u = (data.connections?.sections?.arms??data.arms)[i].edges[s > 0 ? 1 : 0] - s * (drains.offset + drains.width / 2)
     const [px, pz] = point(i, u, d)
     target.set(px, 0.01, pz)
     yaw = (-i * 90 - s * 90 + 32) * radians
     radius = Math.max(radius, drains.length * 2.45)
   }
-  camera = n === 1 || n === 2 || (n >= 10 && n <= 12) || n === 14 ? ortho : perspective
+  camera = n === 1 || n === 2 || (n >= 10 && n <= 12) || n === 14 || n===overview ? ortho : perspective
   camera.fov = n === street ? photo?.modelFov??63 : 43
   mark(n)
   orbit()
@@ -458,12 +508,8 @@ function hit(x, y) {
   return ray.intersectObjects(buildings?.visible ? [model,buildings] : [model])[0]?.point
 }
 function floor(x, z) {
-  ray.ray.origin.set(x, 2, z)
-  ray.ray.direction.set(0, -1, 0)
-  const result = ray.intersectObject(model)[0]
-  if (!result) return plane.position.y
-  // Shoes bridge the spaces between steel bars.
-  return result.object.name === 'meadow' || result.object.name.startsWith('yard-') ? result.point.y : Math.max(0, result.point.y)
+  const h=sampleFloor(x,z)
+  return model.userData.rail?.floor(x,z,h)??h
 }
 let drag = null
 canvas.onpointerdown = (e) => {
@@ -517,7 +563,7 @@ canvas.addEventListener('wheel', (e) => {
 const walkFov = 70
 let walkZoomFov = walkFov
 document.addEventListener('wheel', (e) => {
-  if (!walking || !e.deltaY) return
+  if (reporting || !walking || !e.deltaY) return
   e.preventDefault()
   walkZoomFov = T.MathUtils.clamp(walkZoomFov + Math.sign(e.deltaY) * 4, 30, 85)
 }, { passive: false })
@@ -539,7 +585,10 @@ function start() {
 }
 $('#walk').onclick = start
 $('#orbit').onclick = () => (walking ? document.exitPointerLock() : select(0))
-document.addEventListener('pointerlockchange', () => {
+let reporting=false
+document.addEventListener('pointerlockchange', syncPointer)
+function syncPointer(){
+  if(reporting||walking===(document.pointerLockElement===canvas))return
   walking = document.pointerLockElement === canvas
   $('#walk').setAttribute('aria-pressed', walking)
   $('#orbit').setAttribute('aria-pressed', !walking)
@@ -584,15 +633,15 @@ document.addEventListener('pointerlockchange', () => {
     mark(-1)
     orbit()
   }
-})
+}
 document.addEventListener('mousemove', (e) => {
-  if (!walking) return
+  if (reporting || !walking) return
   if (motion.pose.fallen) return
   walkYaw -= e.movementX * 0.0021
   walkPitch = T.MathUtils.clamp(walkPitch - e.movementY * 0.0021, -1.55, 1.55)
 })
 window.onkeydown = (e) => {
-  if (!walking) return
+  if (reporting || !walking) return
   if (e.code === 'KeyF' && !e.repeat) {
     fastMode = !fastMode
     showFastMode()
@@ -605,6 +654,20 @@ window.onkeydown = (e) => {
 }
 window.onkeyup = (e) => keys.delete(e.code)
 window.onblur = () => { keys.clear(); jumpRequested = false }
+function walkFloor(x,z) {
+  const start = performance.now()
+  const y = floor(x,z)
+  monitor.frame.floor += performance.now() - start
+  monitor.frame.floors++
+  return y
+}
+function walkBlocked(x,z) {
+  const start = performance.now()
+  const hit = blocked(x,z)
+  monitor.frame.block += performance.now() - start
+  monitor.frame.blocks++
+  return hit
+}
 function walk(dt) {
   const v = new T.Vector3(+keys.has('KeyD') - keys.has('KeyA'), 0, +keys.has('KeyS') - keys.has('KeyW'))
   const sprinting = !fastMode && v.lengthSq() > 0 && (keys.has('ShiftLeft') || keys.has('ShiftRight'))
@@ -613,14 +676,15 @@ function walk(dt) {
   v.normalize().applyAxisAngle(T.Object3D.DEFAULT_UP, walkYaw).multiplyScalar(speed)
   const extension = data.extension.meters
   const bounds = {
-    blocked,
-    minX: Math.min(-data.arms[3].end - extension - 4, westX - 45),
-    maxX: Math.max(data.arms[1].end + extension + 4, eastX + 42),
-    minZ: Math.min(terminalZ - 26, -520),
-    maxZ: data.arms[2].end + extension + 4,
+    blocked: walkBlocked,
+    minX: Math.min(-data.arms[3].end - extension - 4, westX - 45,roadExtent.min.x-10),
+    maxX: Math.max(data.arms[1].end + extension + 4, eastX + 42,roadExtent.max.x+10),
+    minZ: Math.min(terminalZ - 26, -520,roadExtent.min.y-10),
+    maxZ: Math.max(data.arms[2].end + extension + 4,roadExtent.max.y+10),
   }
   const previousX = motion.x, previousZ = motion.z
-  motion.update(dt, v.x, v.z, jumpRequested, floor, bounds)
+  const falling = motion.fallTime !== null
+  motion.update(dt, v.x, v.z, jumpRequested, walkFloor, bounds)
   jumpRequested = false
   const pose = motion.pose
   const fov = Math.min(85, walkZoomFov + (fastMode ? 10 : sprintWeight * 5))
@@ -640,6 +704,11 @@ function walk(dt) {
   const roll = pose.roll + Math.sin(stepPhase) * 0.012 * stepWeight * bobAmount
   camera.position.set(pose.x + Math.cos(walkYaw) * sway, pose.y + rise, pose.z - Math.sin(walkYaw) * sway)
   camera.rotation.set(T.MathUtils.clamp(walkPitch + pose.pitch, -1.55, 1.55), walkYaw, roll, 'YXZ')
+  if (falling) return monitor.frame.floors ? '滑走' : '転倒'
+  if (pose.fallen) return '転倒開始'
+  if (!pose.grounded) return 'ジャンプ'
+  if (!v.lengthSq()) return '静止'
+  return fastMode ? '超速' : sprinting ? 'ダッシュ' : '歩行'
 }
 function axes() {
   const ctx = $('#axis').getContext('2d')
@@ -688,27 +757,49 @@ function openStreet() {
 buttons[street].onclick = openStreet
 resize()
 if (housing && location.hash === '#housing') openStreet()
-else select(focus ? views.length - 1 : 13)
-let previous = 0
+else select(focus ? views.length - 1 : location.hash==='#station'&&stationViews.length?stationViews[0]:location.hash==='#districts'?overview:13)
+let previous = 0, monitor, prefetch=approachDetails(equipment,camera)
+let driveBus
+function activeCamera() {
+  return driveBus?.camera ?? camera
+}
 function renderFrame(time) {
+  const camera = activeCamera()
+  if(reporting)return
+  if(monitor)prefetch()
+  monitor?.begin(time)
   const elapsed = previous ? (time - previous) / 1000 : 0
-  const dt = Math.min(0.066, elapsed)
+  const dt = T.MathUtils.clamp(elapsed, 0, 0.066)
   previous = time
   const relight = sky.update(elapsed, settingsDirty)
   const legacyChanged = signals(time / 1000)
-  const switched = equipment.userData.signals(time / 1000) || legacyChanged
+  const driving = driveBus?.(dt)
+  const switched = equipment.userData.signals(time / 1000,camera) || legacyChanged
+  if(driving){
+    dirty=true
+    renderer.info.reset()
+    renderer.info.autoReset=false
+  }
   if (!dirty && !walking && !relight && !switched) return
   if (settingsDirty) {
     apply()
     settingsDirty = false
   }
-  if (walking) walk(dt)
+  let mode = driving ? 'バス運転' : '観察'
+  if (walking) {
+    const start = performance.now()
+    mode = walk(dt)
+    monitor.frame.move = performance.now() - start
+  }
+  if(walking||dirty)equipment.userData.updateStreetLights(solarAltitude,data.street,camera)
   // Keep the observer's zoom distance from obscuring the entire cut in fog.
-  scene.fog.density = sky.fogDensity * (walking ? 1 : Math.min(1, 23 / radius))
+  scene.fog.density = sky.fogDensity * (walking || driving ? 1 : Math.min(1, 23 / radius))
   model.userData.detail(camera)
+  vegetation?.userData.detail(camera)
+  model.userData.rail?.update(camera,time,solarAltitude<0,sky.wetness)
   if (buildings?.visible) buildings.userData.detail?.(camera)
   // Keep the high-resolution shadow crop around a street-level observer.
-  const follow = buildings?.visible && camera.isPerspectiveCamera && camera.position.y < 25
+  const follow = data.display.buildings && camera.isPerspectiveCamera && camera.position.y < 25
   const shadowRadius=follow?48:26
   if(sun.shadow.camera.right!==shadowRadius){
     Object.assign(sun.shadow.camera,{left:-shadowRadius,right:shadowRadius,top:shadowRadius,bottom:-shadowRadius})
@@ -723,18 +814,90 @@ function renderFrame(time) {
     sun.position.add(sun.target.position)
     renderer.shadowMap.needsUpdate=true
   }
+  const shadow = renderer.shadowMap.enabled && renderer.shadowMap.needsUpdate
+  const drawStart = performance.now()
   if (data.display.ao && renderAO) renderAO(scene, camera)
   else renderer.render(scene, camera)
-  if (!walking) axes()
+  if(driving){
+    driveBus.measure(renderer.info.render.triangles)
+    renderer.info.autoReset=true
+  }
+  monitor?.end(mode, camera, drawStart, shadow)
+  if (!walking && !driving) axes()
   dirty = false
 }
 
-await loadingStage(90, '環境光・空の反射を計算中')
+await loadingStage('shader', '環境光・空の反射を計算中')
 sky.update(0, true)
 apply()
 settingsDirty = false
-await loadingStage(96, '最初の描画・シェーダーを準備中')
+await loadingStage('shader', '最初の描画・シェーダーを準備中')
+model.userData.detail(camera)
+if(buildings?.visible)buildings.userData.detail?.(camera)
+await prepareView(renderer,scene,camera,data.display.ao&&renderAO?.prepare)
+done('shader')
+await loadingStage('frame')
 renderFrame(performance.now())
-await loadingStage(100, '読み込み完了')
+await new Promise(requestAnimationFrame)
+finish()
 $('#loading').hidden = true
+monitor = frameLog($('#fps'))
+issueLog({
+  world,
+  pause(){
+    reporting=true
+    driveBus?.releaseInput()
+    keys.clear()
+    drag=null
+    jumpRequested=false
+    if(document.pointerLockElement===canvas)document.exitPointerLock()
+  },
+  capture(){
+    const camera = activeCamera()
+    if(data.display.ao && renderAO)renderAO(scene,camera)
+    else renderer.render(scene,camera)
+    const {x,z}=camera.position
+    return {canvas,camera:camera.clone(),roots:[model,equipment,buildings],
+      foot:new T.Vector3(x,floor(x,z),z),
+      context:{mode:driveBus?.camera?'バス運転':walking?(monitor.frame.mode??'歩行'):'観察',
+        fps:parseFloat($('#fps strong').textContent)||null,
+        clock:{...data.clock},weather:{...data.weather},display:{...data.display}}}
+  },
+  resume(){
+    reporting=false
+    dirty=true
+    previous=0
+    monitor.resume()
+    if(walking&&document.pointerLockElement!==canvas){
+      try{canvas.requestPointerLock()?.catch(syncPointer)}catch{syncPointer()}
+    }
+  }
+})
 renderer.setAnimationLoop(renderFrame)
+if(location.search.includes('bus=1')){
+  const {installBus}=await import('./src/bus.js')
+  driveBus=installBus(scene,renderer,floor,blocked,{
+    ground:()=>model, pavement:[mats.road,mats.line,mats.walk],
+    weather:()=>({dusk:1-T.MathUtils.smoothstep(solarAltitude,-.12,.03),wetness:sky.wetness}),
+    posts(){
+      const posts=poleBases.slice()
+      for(const item of equipment.children){
+        if(['pole','signal','pedestrian','sign','busStop','streetLight'].includes(item.userData.kind)){
+          posts.push(item.position)
+        }
+      }
+      return posts
+    },
+    canDrive:()=>!walking && !reporting && !document.pointerLockElement,
+    refresh(driving=false){
+      $('#orbit').setAttribute('aria-pressed',!driving&&!walking)
+      drag=null
+      keys.clear()
+      dirty=true
+      renderer.shadowMap.needsUpdate=true
+    }
+  })
+  for(const button of [$('#walk'),$('#orbit')]){
+    button.addEventListener('click',()=>driveBus.leave(),true)
+  }
+}

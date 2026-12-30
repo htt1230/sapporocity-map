@@ -1,0 +1,66 @@
+[
+  {
+    "id": "01102160702",
+    "directory": "takuhoku-7-2",
+    "name": "拓北7条2丁目",
+    "fgd": true
+  },
+  {
+    "id": "takuhoku-7-8",
+    "name": "拓北7・8条（拡張）",
+    "directory": "takuhoku-7-8",
+    "fgd": true,
+    "bounds": [
+      141.374057,
+      43.15623,
+      141.388425,
+      43.16012
+    ],
+    "plateau": "plateau.json"
+  },
+  {
+    "id": "takuhoku-5",
+    "name": "拓北5条",
+    "directory": "takuhoku-5",
+    "fgd": true,
+    "bounds": [
+      141.373559,
+      43.152994,
+      141.388129,
+      43.155557
+    ],
+    "plateau": "plateau.json"
+  },
+  {
+    "id": "takuhoku-6",
+    "name": "拓北6条",
+    "directory": "takuhoku-6",
+    "fgd": true,
+    "bounds": [
+      141.373093,
+      43.154214,
+      141.387727,
+      43.157403
+    ],
+    "railReplaces": [
+      "20260625-50895-15534-s-28318",
+      "20260625-50895-15534-s-28322",
+      "20260625-50895-15534-s-28744",
+      "20260625-50895-15534-s-28743",
+      "20260625-50895-15534-s-28330"
+    ],
+    "plateau": "plateau.json"
+  },
+  {
+    "id": "takuhoku-1-4-c3",
+    "name": "拓北1〜4条3丁目",
+    "directory": "takuhoku-1-4-c3",
+    "fgd": true,
+    "bounds": [
+      141.378412,
+      43.147068,
+      141.383068,
+      43.153733
+    ]
+  }
+]

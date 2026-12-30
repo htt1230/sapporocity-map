@@ -1,3 +1,5 @@
+import { arterialSignals } from '../barato-fukui-signal-plan.js'
+import { arterialLayout } from '../arterial.js'
 import { junctionSignals } from '../barato-fukui-fixtures.js'
 
 // Corner and approach directions were checked in the June 2024 panorama.
@@ -12,6 +14,10 @@ export const stations = [
 const pedestrianLayouts = ['split', 'paired', 'paired', 'paired']
 export const signalFacing = { west: -Math.PI / 2, east: Math.PI / 2, south: 0 }
 export const centralVehicleId = i => 'legacy:takuhoku:vehicle:' + i
+export function stationPlate(id){
+  const station=stations.find((v,i)=>centralVehicleId(i)===id)
+  return station?{label:station[2],confirmed:true}:undefined
+}
 export const northernVehicleId = i => 'legacy:himawari:vehicle:' + i
 export const centralSpan = i => i % 2 ? 2.72 : 2.95
 
@@ -30,7 +36,8 @@ function vehicle(id, mast, yaw, arm, axis, junction, postHeight, ground = 0) {
   return { id, mast, local: [arm, 0.246], yaw, axis, arm, junction, height: 6.18, postHeight, ground, kind: 'signal' }
 }
 
-export function legacySignals(layouts) {
+export const arterialSignalId=plan=>'legacy:arterial:'+plan.site+':'+plan.approach
+export function legacySignals(layouts,data) {
   const records = []
   stations.forEach(([x, z], i) => {
     const mast = [x, z]
@@ -46,5 +53,13 @@ export function legacySignals(layouts) {
   })
   junctionSignals.forEach(({ mast, approach, yaw = signalFacing[approach], span, phase, ground }, i) =>
     records.push(vehicle(northernVehicleId(i), mast, yaw, span, phase, [0, -313], 7.5, ground)))
+  for(const side of ['east','west']){
+    if(!data?.[side+'Arterial'])continue
+    const layout=arterialLayout(data,side==='west')
+    for(const plan of arterialSignals(layout).filter(p=>p.confirmed)){
+      records.push(vehicle(arterialSignalId(plan),plan.mast,plan.yaw,plan.span,plan.phase,
+        layout.axis.point(plan.station),7.5,plan.ground))
+    }
+  }
   return records
 }

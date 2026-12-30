@@ -12,6 +12,7 @@ function registerSections(data,indices){
   const corners=data.corners.map(c=>({...c,cut:[...c.cut]}))
   for(const index of indices){
     const arm=arms[index]
+    if(arm.edit?.points||arm.edit?.width||arm.edit?.left!=null||arm.edit?.right!=null)continue
     const frame={p:point(index,0,arm.end),tangent:point(index,0,1)}
     for(const [j,side] of [-1,1].entries()){
       const h=data.boundaries(frame,side,Math.abs(arm.back[j]))
@@ -77,8 +78,10 @@ export function prepareConnections(area, data, plan = connections) {
       const hit=data.boundaries?.(frame,i?1:-1,Math.abs(arm.back[i]-arm.center))
       return {inner:at(arm.edges[i]),outer:at(arm.back[i]),hit,amount:0,low:data.curb.low}
     }
-    const port = { road, t: frame.tangent.map(v => -v), left: side(1), right: side(0),
-      center: frame.p, at, axis, length, existing: true, lineWidth: data.markings.centerWidth }
+    const paintReference=axis.paintReference?.(length)
+    const paint=paintReference?.(length)
+    const port = { road,paintReference,paint:paint&&{p:paint.p,t:paint.t.map(v=>-v)}, t: frame.tangent.map(v => -v), left: side(1), right: side(0),
+      center: paint?.p??frame.p, at, axis, length, existing: true, lineWidth: data.markings.centerWidth }
     arms.set(index, port)
     inherited.add(roadId)
     if (!road.cutStart) ports.set(String(node), port)

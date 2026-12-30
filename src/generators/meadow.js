@@ -2,8 +2,35 @@ import * as T from '../../three.module.min.js'
 import { siteTerrain } from './site-terrain.js'
 import { local } from '../geo.js'
 
+// A clipped lot contains long, narrow fragments. Weight the normal of
+// each incident face by area at shared vertices instead of giving a
+// submillimetre sliver an independent lighting discontinuity.
+function grassNormals(g){
+  const pos=g.attributes.position,keys=new Map(),ids=new Uint32Array(pos.count)
+  const a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3()
+  const sums=new Float32Array(pos.count*3)
+  for(let i=0;i<pos.count;i+=3){
+    a.fromBufferAttribute(pos,i)
+    b.fromBufferAttribute(pos,i+1)
+    c.fromBufferAttribute(pos,i+2)
+    b.sub(a).cross(c.sub(a))
+    for(let j=i;j<i+3;j++){
+      const key=pos.getX(j)+','+pos.getZ(j)
+      if(!keys.has(key))keys.set(key,j*3)
+      const k=ids[j]=keys.get(key)
+      sums[k]+=b.x;sums[k+1]+=b.y;sums[k+2]+=b.z
+    }
+  }
+  const normals=new T.BufferAttribute(new Float32Array(sums.length),3)
+  for(let i=0;i<ids.length;i++){
+    a.fromArray(sums,ids[i]).normalize()
+    normals.setXYZ(i,a.x,a.y,a.z)
+  }
+  g.setAttribute('normal',normals)
+}
+
 const cellSize = 4
-const surfaceName = /(?:^|-)(?:road|walk|concrete|joint|slab|building)$/
+const surfaceName = /(?:^|-)(?:road|walk|concrete|joint|slab|building|void|rail-bed)$/
 const areaEpsilon = 1e-8
 const materials = new WeakMap()
 
@@ -39,11 +66,12 @@ function noise(x, z, scale, seed) {
 }
 
 // Split a convex polygon at a directed line, preserving the shared edge.
-function split(points, a, b) {
+function split(points, a, b, pad=0) {
+  const offset=pad*Math.hypot(a[0]-b[0],a[1]-b[1])
   const inside = [], outside = []
   for (let i = 0; i < points.length; i++) {
     const p = points[i], q = points[(i + 1) % points.length]
-    const u = cross(a, b, p), v = cross(a, b, q)
+    const u = cross(a, b, p)+offset, v = cross(a, b, q)+offset
     if (u >= 0) inside.push(p)
     if (u <= 0) outside.push(p)
     if (u * v < 0) {
@@ -62,7 +90,7 @@ function polygon(points) {
   return Math.abs(size) >= areaEpsilon ? { points, box: bounds(points) } : undefined
 }
 
-function subtract(remaining, fragment, { triangle, box }) {
+function subtract(remaining, fragment, { triangle, box }, pad=0) {
   let { points } = fragment
   if (!overlaps(fragment.box, box)) {
     remaining.push(fragment)
@@ -71,13 +99,15 @@ function subtract(remaining, fragment, { triangle, box }) {
   // Reject a triangle wholly to one side before splitting, so unrelated edges
   // do not increase the number of fragments.
   for (let i = 0; i < 3; i++) {
-    if (points.every(p => cross(triangle[i], triangle[(i + 1) % 3], p) <= 0)) {
+    const a=triangle[i],b=triangle[(i+1)%3]
+    const offset=pad*Math.hypot(a[0]-b[0],a[1]-b[1])
+    if (points.every(p => cross(a,b,p) <= -offset)) {
       remaining.push(fragment)
       return
     }
   }
   for (let i = 0; i < 3 && points.length >= 3; i++) {
-    const [inside, outside] = split(points, triangle[i], triangle[(i + 1) % 3])
+    const [inside, outside] = split(points, triangle[i], triangle[(i + 1) % 3],pad)
     const part = polygon(outside)
     if (part) remaining.push(part)
     points = inside
@@ -88,9 +118,33 @@ function subtract(remaining, fragment, { triangle, box }) {
 function indexRoadFootprints(group, extent) {
   const cells = new Map()
   const point = new T.Vector3()
+  function insert(triangle){
+    const size = cross(...triangle)
+    if (Math.abs(size) < areaEpsilon) return
+    if (size < 0) triangle.reverse()
+    const box = bounds(triangle)
+    if (!overlaps(box, extent)) return
+    const footprint = { triangle, box }
+    for (let x = cell(Math.max(box[0], extent[0])); x <= cell(Math.min(box[2], extent[2])); x++) {
+      for (let z = cell(Math.max(box[1], extent[1])); z <= cell(Math.min(box[3], extent[3])); z++) {
+        const key = x + ',' + z
+        if (!cells.has(key)) cells.set(key, [])
+        cells.get(key).push(footprint)
+      }
+    }
+  }
+  // Cover LOD and visibility must never expose meadow inside a utility opening.
+  for(const [x,z,r,square,rotation=0] of group.userData.coverFootprints??[]){
+    const count=square?4:32, radius=r/Math.cos(Math.PI/count)
+    const at=i=>{
+      const angle=(2*i+1)*Math.PI/count+rotation
+      return [x+radius*Math.cos(angle),z+radius*Math.sin(angle)]
+    }
+    for(let i=0;i<count;i++)insert([[x,z],at(i),at(i+1)])
+  }
   group.updateWorldMatrix(true, true)
   group.traverseVisible(mesh => {
-    if (!mesh.isMesh || !surfaceName.test(mesh.name)) return
+    if (!mesh.isMesh || (mesh.userData.rail ? !['rail-bed','rail-apron','rail-rubber'].includes(mesh.name) : !surfaceName.test(mesh.name))) return
     const { geometry, matrixWorld } = mesh
     if (!geometry.boundingBox) geometry.computeBoundingBox()
     const { min, max } = geometry.boundingBox.clone().applyMatrix4(matrixWorld)
@@ -104,25 +158,13 @@ function indexRoadFootprints(group, extent) {
     const end = Math.min(start + geometry.drawRange.count, index?.count ?? position.count)
     for (let i = start; i < end - 2; i += 3) {
       const triangle = [vertex(i), vertex(i + 1), vertex(i + 2)]
-      const size = cross(...triangle)
-      if (Math.abs(size) < areaEpsilon) continue
-      if (size < 0) triangle.reverse()
-      const box = bounds(triangle)
-      if (!overlaps(box, extent)) continue
-      const footprint = { triangle, box }
-      for (let x = cell(Math.max(box[0], extent[0])); x <= cell(Math.min(box[2], extent[2])); x++) {
-        for (let z = cell(Math.max(box[1], extent[1])); z <= cell(Math.min(box[3], extent[3])); z++) {
-          const key = x + ',' + z
-          if (!cells.has(key)) cells.set(key, [])
-          cells.get(key).push(footprint)
-        }
-      }
+      insert(triangle)
     }
   })
   return cells
 }
 
-function meadowMaterial(grass) {
+export function meadowMaterial(grass) {
   if (materials.has(grass)) return materials.get(grass)
   // A repeatable close-range grain fades through mipmaps. Broader patches
   // come from world-coordinate vertex colours rather than a repeated tile.
@@ -145,7 +187,8 @@ function meadowMaterial(grass) {
   return material
 }
 
-function indexMeadowPicking(mesh, spans) {
+export function indexMeadowPicking(mesh, spans) {
+  mesh.meadowSpans=spans
   const inverse = new T.Matrix4(), ray = new T.Ray(), point = new T.Vector3()
   const normal = new T.Vector3(0, 1, 0)
   const positions = mesh.geometry.attributes.position
@@ -184,6 +227,7 @@ function indexMeadowPicking(mesh, spans) {
 export function buildMeadow(area, mergedGround, mats, groundY = 0, buildings, field=siteTerrain(area,mergedGround,groundY)) {
   const group = new T.Group()
   group.name = 'District meadow'
+  group.userData.generator='src/generators/meadow.js'
   const contour = area.boundary.map(p => new T.Vector2(...local(p)))
   const triangles = T.ShapeUtils.triangulateShape(contour, [])
   const ring = contour.map(p => p.toArray())
@@ -272,9 +316,13 @@ export function buildMeadow(area, mergedGround, mats, groundY = 0, buildings, fi
         if (!fragment) continue
         let polygons = [fragment]
         const key = x + ',' + z
+        // Reserve one Float32 unit for rounding on either face of a cut.
+        // Without it, a sliver between two roads can expand across both.
+        const pad=area.fgd?.surfaceVersion===1
+          ? 2**(Math.floor(Math.log2(Math.max(1,...corners.flat().map(Math.abs))))-23) : 0
         for (const road of cells.get(key) ?? []) {
           const remaining = []
-          for (const poly of polygons) subtract(remaining, poly, road)
+          for (const poly of polygons) subtract(remaining, poly, road,pad)
           polygons = remaining
           if (!polygons.length) break
         }
@@ -291,8 +339,33 @@ export function buildMeadow(area, mergedGround, mats, groundY = 0, buildings, fi
       }
     }
   }
+  // Float32 storage can round a clipped point back into the road.
+  // Use the closest representable exterior coordinate, shared by all
+  // neighbouring fragments. Never move an original road vertex.
+  const converted=new WeakMap()
+  function exterior(p){
+    if(converted.has(p))return converted.get(p)
+    const a=Math.fround(p[0]),b=Math.fround(p[1])
+    if(a===p[0]&&b===p[1])return p
+    const inside=([x,z])=>{
+      for(const {triangle:t,box:r} of cells.get(cell(x)+','+cell(z))??[]){
+        if(x<r[0]||z<r[1]||x>r[2]||z>r[3])continue
+        if(cross(t[0],t[1],[x,z])>0&&cross(t[1],t[2],[x,z])>0&&cross(t[2],t[0],[x,z])>0)return true
+      }
+      return false
+    }
+    let out=[a,b]
+    if(inside(out)){
+      const step=x=>Math.pow(2,Math.floor(Math.log2(Math.abs(x)||1))-23)
+      const dist=([x,z])=>Math.hypot(x-p[0],z-p[1])
+      const options=[-1,0,1].flatMap(i=>[-1,0,1].map(j=>[Math.fround(a+i*step(a)),Math.fround(b+j*step(b))]))
+      out=options.sort((x,y)=>dist(x)-dist(y)).find(q=>!inside(q))??out
+    }
+    converted.set(p,out)
+    return out
+  }
   for(const {poly:points,target,key} of fragments){
-    const poly=conform(points)
+    const poly=area.fgd?.surfaceVersion===1?conform(points).map(exterior):conform(points)
     const {positions,colors,uv,scale,spans}=target
     const firstVertex=positions.length/3
     for (let i = 1; i < poly.length - 1; i++) {
@@ -321,7 +394,8 @@ export function buildMeadow(area, mergedGround, mats, groundY = 0, buildings, fi
     geometry.setAttribute('position', new T.Float32BufferAttribute(positions, 3))
     geometry.setAttribute('uv', new T.Float32BufferAttribute(uv, 2))
     geometry.setAttribute('color', new T.Float32BufferAttribute(colors, 3))
-    geometry.computeVertexNormals()
+    if(name==='meadow')grassNormals(geometry)
+    else geometry.computeVertexNormals()
     const mesh = new T.Mesh(geometry, material)
     mesh.name = name
     mesh.receiveShadow = true

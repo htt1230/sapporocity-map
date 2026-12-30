@@ -1,0 +1,44 @@
+{
+  "area": "takuhoku-6",
+  "previous": null,
+  "source": "scraping/fgd_boundaries.geojson",
+  "evidence": {
+    "ward": "FGD AdmArea 01102",
+    "towns": [
+      "01102160601",
+      "01102160602",
+      "01102160603",
+      "01102160604",
+      "01102160605"
+    ],
+    "source": {
+      "boundary": "R2 r2ka01102",
+      "commBdry": 0,
+      "axis": "FGD RdEdg medial axis",
+      "excluded": []
+    },
+    "missingTiles": [
+      [
+        58506,
+        24041
+      ],
+      [
+        58506,
+        24042
+      ]
+    ],
+    "signalNodes": {
+      "1435385678": [
+        141.3804342,
+        43.156854
+      ]
+    },
+    "fgdSignals": 0,
+    "rdcl": 160
+  },
+  "verified": {
+    "fgd.json": "cc81af2b546745e3d57c778547204acb8d46e0936d2a3c6dadcd81177172b726",
+    "roads.json": "1a2e36e1f0f9f0737d1f833dcd9adacb3a442b095291968af7970a1ccb88d8ff",
+    "traffic.json": "2b6c60cc435e4b94b51d7b743ad60de20d1867b4c49350e55a8741e0425247fd"
+  }
+}

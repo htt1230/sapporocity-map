@@ -1,4 +1,5 @@
 import * as T from '../../three.module.min.js'
+import { previewDrain } from '../generators/drainage.js'
 import { addManholes } from '../../manhole.js'
 import { tuft } from '../../curb-detail.js'
 import { box, mesh, metal, rod, shared } from './facility-parts.js'
@@ -152,7 +153,7 @@ class SurfaceDetail {
   }
 }
 
-export function surfaceFixture(group, model, mats) {
+export function surfaceFixture(group, model, mats, item) {
   if (model === 'round') {
     const geometry = shared('surface/round', () => {
       const layer = new SurfaceDetail()
@@ -174,22 +175,7 @@ export function surfaceFixture(group, model, mats) {
       }
     }
   } else {
-    const grate = mats.iron ?? metal(0x966f54, 0.79, 0.28)
-    for (const x of [-0.219, 0.219]) box(group, grate, x, 0.002, 0, 0.022, 0.015, 0.31)
-    for (const z of [-0.144, 0.144]) box(group, grate, 0, 0.002, z, 0.42, 0.015, 0.022)
-    const slots = model === 'slotted-grate'
-    const fine = model === 'fine-grate'
-    if (slots) {
-      for (let row = -4; row <= 4; row++)
-        box(group, grate, 0, 0.004, row * 0.031, 0.42, 0.011, 0.019)
-    } else {
-      const count = fine ? 16 : 7
-      const pitch = fine ? 0.012 : 0.026
-      for (let i = -count; i <= count; i++)
-        box(group, grate, i * pitch, 0.004, 0, fine ? 0.006 : 0.009, 0.011, 0.27)
-    }
-    if (!slots) for (const z of [-0.069, 0, 0.069]) box(group, grate, 0, 0.004, z, 0.42, 0.011, 0.007)
-    box(group, dark, 0, -0.002, 0, 0.426, 0.006, 0.280)
+    previewDrain(group,model,mats,item)
   }
 }
 

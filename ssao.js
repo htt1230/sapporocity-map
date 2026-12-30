@@ -55,7 +55,7 @@ export function ssao(renderer) {
   const quad = new T.Mesh(new T.PlaneGeometry(2, 2), material)
   const screen = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1)
   const size = new T.Vector2()
-  return (scene, camera) => {
+  const draw = (scene, camera) => {
     renderer.getDrawingBufferSize(size)
     target.setSize(size.x, size.y)
     uniforms.pixel.value.set(1 / size.x, 1 / size.y)
@@ -65,4 +65,17 @@ export function ssao(renderer) {
     renderer.setRenderTarget(null)
     renderer.render(quad, screen)
   }
+  // The offscreen pass uses linear output. Compiling for the canvas first
+  // creates different programs and forces synchronous linking on first use.
+  draw.prepare=async(scene,camera)=>{
+    const previous=renderer.getRenderTarget()
+    try{
+      renderer.getDrawingBufferSize(size)
+      target.setSize(size.x,size.y)
+      renderer.setRenderTarget(target)
+      await renderer.compileAsync(scene,camera)
+    }finally{renderer.setRenderTarget(previous)}
+    await renderer.compileAsync(quad,screen)
+  }
+  return draw
 }

@@ -1,4 +1,4 @@
-import { fitVerge, trace } from './src/generators/fgd.js'
+import { boundaries, fitVerge, trace } from './src/generators/fgd.js'
 import { approach, profile, ease, stripes as dashIntervals } from './alignment.js'
 import * as T from './three.module.min.js'
 import { clamp, mix } from './surface.js'
@@ -14,6 +14,43 @@ export function projectNorth(corridor, [px, py]) {
     -east * Math.sin(angle) - north * Math.cos(angle)]
 }
 
+// One transverse survey for the far verge of a T junction and both arms.
+// Work in the junction frame until the approach has reached its own axis.
+// Never extrapolate across turns or use it over an edited approach.
+export function throughVerge(data) {
+  const corridor=data.northExtension
+  if(!data.arterialBoundaries||!data.frontages||!data.eastArterial||!data.westArterial)return
+  for(const id of ['barato-fukui-east','barato-fukui-west']){
+    const e=data.roadChanges?.[id]
+    if(e&&(e.width||e.points||e.left!=null||e.right!=null))return
+  }
+  const query=boundaries(data.arterialBoundaries)
+  const {medianZ,farBack,cuts}=corridor.arterialJoin
+  const lo=Math.floor(cuts[0][0])-68,hi=Math.ceil(cuts[1][0])+68
+  const rows=[]
+  let last
+  for(let x=lo;x<=hi;x++){
+    const h=query({p:[x,medianZ],tangent:[1,0]},-1,medianZ-farBack,5)
+    if(!h||h.inner===h.outer||Math.min(h.inner.parallel,h.outer.parallel)<.98)continue
+    const pair=[medianZ-h.inner.d,medianZ-h.outer.d]
+    if(Math.abs(pair[1]-farBack)>1.5||h.outer.d-h.inner.d<.5)continue
+    if(last!==undefined){
+      const n=x-last
+      if(n>10||pair.some((v,i)=>Math.abs(v-rows[last-lo][i])>.12*n))return
+      for(let k=1;k<n;k++)rows[last+k-lo]=pair.map((v,i)=>mix(rows[last-lo][i],v,k/n))
+    }
+    rows[x-lo]=pair
+    last=x
+  }
+  if(!rows[0]||last!==hi)return
+  return (inner,outer,t=1)=>[inner,outer].map(([x,z],i)=>{
+    const n=Math.floor(x)
+    if(n<lo||n>=hi)return [x,z]
+    const measured=mix(rows[n-lo][i],rows[n+1-lo][i],x-n)
+    return [x,mix(z,measured,t)]
+  })
+}
+
 export function northAlignment(data) {
   const corridor = data.northExtension
   const arm = data.arms[0]
@@ -25,6 +62,7 @@ export function northAlignment(data) {
   const target=project([(last[1]+last[2])/2,last[0]])[0]
   const raw=data.vectors.north.filter(p=>-p[1]<end)
   const axis = approach([...raw,[target,-end]],[origin,-arm.end],[0,-1],{tolerance:0.85,registrationTolerance:1.25})
+  const edit=data.roadChanges?.himawari??{}
   const widths = profile([half,half,arm.edges[0]-arm.back[0],arm.back[1]-arm.edges[1]],corridor.widths)
   // This arm's fixed junctions and pole records are indexed by local northing.
   // Invert the monotone northing rather than treating raw vertices as stations.
@@ -39,21 +77,37 @@ export function northAlignment(data) {
   function originalSection(d) {
     const x = center(d)
     const [left,right,west,east]=widths(station(d))
-    return [x-left,x+right,x-left-west,x+right+east]
+    const w=ease((d-arm.end)/18)*ease((end-d)/18)
+    const delta=((edit.width??(left+right))-left-right)*w/2
+    return [x-left-delta,x+right+delta,x-left-delta-mix(west,edit.left??west,w),x+right+delta+mix(east,edit.right??east,w)]
   }
   const fitted=fitVerge(d=>{
     const x=center(d)
     return {frame:{p:[x,-d],tangent:[0,-1],offset:u=>[x+u,-d]},
       points:originalSection(d).map(u=>[u,-d])}
-  },arm.end,end,data.boundaries)
-  const section=d=>fitted(d).points.map(p=>p[0])
+  },arm.end,end,edit.width||edit.points||edit.left!=null||edit.right!=null?null:data.boundaries)
+  // The primary district ends before the alignment does. Use both traces
+  // from adjoining surveys before creating the carriageway and paint.
+  const neighbors=data.frontages?.filter(f=>!f.primary)
+  const adjacent=!(edit.width||edit.points||edit.left!=null||edit.right!=null)
+    &&surveyProfile(neighbors,s=>fitted(s+arm.end),end-arm.end,10,true)
+  const section=d=>{
+    const p=fitted(d).points
+    const s=d-arm.end
+    if(!adjacent||s<=0||d>=end)return p.map(q=>q[0])
+    const adjusted=adjacent(s,p)
+    const weight=ease(Math.min(1,(end-d)/12))
+    return p.map(([x],i)=>mix(x,adjusted[i][0],weight))
+  }
   return { center, section, end, axis }
 }
 
+import {crownWeight,surveyProfile} from './src/generators/frontage.js'
 export function addNorthExtension(group, data, mats, Layer, sidewalk, wall) {
   const corridor = data.northExtension
   const arm = data.arms[0]
-  const k = data.curb
+  const edit=data.roadChanges?.himawari??{}
+  const k={...data.curb,width:edit.curbWidth??data.curb.width,height:edit.curbHeight??data.curb.height}
   const project = (p) => projectNorth(corridor, p)
   const { center, section:original, end } = northAlignment(data)
   // Retain the surveyed crown and approach outside the branch connections.
@@ -117,12 +171,17 @@ export function addNorthExtension(group, data, mats, Layer, sidewalk, wall) {
       if (!layer.positions.length) continue
       const mesh = layer.mesh(name, mats[name==='center-line'?'line':name])
       mesh.name = 'north-' + name
+      mesh.userData.generator='north-extension.js'
       group.add(mesh)
     }
   }
+  const grade=crownWeight(data.frontages,{frame(s){
+    const d=arm.end+s, x=center(d)
+    return {p:[x,-d],offset:u=>[x+u,-d]}
+  }},Math.max(...arm.edges.map(Math.abs)),end-arm.end)
   function height(x, d, edges = section(d)) {
     const inset = Math.max(0, Math.min(x - edges[0], edges[1] - x))
-    return (data.slope * inset + 0.018 * Math.min(1, inset / 1.2)) * clamp((end - d) / 9)
+    return (data.slope * inset + 0.018 * Math.min(1, inset / 1.2)) * clamp((end - d) / 9) * grade(d-arm.end)
   }
   function roadRow(d) {
     const edges = section(d)
@@ -166,10 +225,10 @@ export function addNorthExtension(group, data, mats, Layer, sidewalk, wall) {
         const d = mix(from, to, t)
         const x = mix(roadCenter(from) + offset(from), roadCenter(to) + offset(to), t) + lateral
         const crown = mix(a[5][1], b[5][1], t)
-        const slope = data.slope * clamp((end - d) / 9)
+        const slope = data.slope * clamp((end - d) / 9) * grade(d-arm.end)
         return [x, crown - Math.abs(x - mix(a[5][0], b[5][0], t)) * slope + 0.001, -d]
       }
-      for (const [begin, finish] of stripes) {
+      if(!edit.paint)for (const [begin, finish] of stripes) {
         const lo = Math.max(begin, chainage[j]), hi = Math.min(finish, chainage[j+1])
         if (hi <= lo) continue
         for (const edge of [-1, 1]) {
@@ -256,7 +315,7 @@ export function addNorthExtension(group, data, mats, Layer, sidewalk, wall) {
     const outer = [...north, ...south.reverse()]
     fill(layers.road, [...mouth,...outer])
     // Stop bars on the two incoming side streets at the staggered crossroads.
-    if (from > 165 && from < 180) {
+    if (!data.roadChanges?.['himawari:branch:'+index]?.paint&&from>165&&from<180) {
       const x = section((from + to) / 2)[side] + (side ? 1 : -1) * 5.4
       const z = (cutNorth[1] + cutSouth[1]) / 2
       const edge = side ? cutSouth[1] - 0.2 : cutNorth[1] + 0.2
@@ -299,13 +358,17 @@ export function addNorthExtension(group, data, mats, Layer, sidewalk, wall) {
     return edge.concat(exit.slice(1))
   }
   const farEdge=[]
+  const through=throughVerge(data)
   // Across the T junction the far sidewalk and both median noses follow the arterial.
-  sidewalk(t => ({
-    inner: [mix(outline[4][0],outline[5][0],t),mix(outline[4][1],outline[5][1],ease(t))],
-    outer: [mix(outline[4][0],outline[5][0],t), tie.farBack],
+  sidewalk(t => {
+    const x=mix(outline[4][0],outline[5][0],t)
+    const inner=[x,mix(outline[4][1],outline[5][1],ease(t))],outer=[x,tie.farBack]
+    const pair=through?.(inner,outer)
+    return {inner:pair?.[0]??inner,outer:pair?.[1]??outer,
     amount: clamp(1 - (Math.min(Math.abs(t-0.30),Math.abs(t-0.72))*47 - 2) / k.transition),
     low: k.low,
-  }), layers, k, 0, null, [], 0, { simple: true, outline: farEdge, spacing: 0.3, endCap: !data.eastArterial })
+    }
+  }, layers, k, 0, null, [], 0, { simple: true, outline: farEdge, spacing: 0.3, endCap: !data.eastArterial })
   const leftExit=terminalCorner(0), rightExit=terminalCorner(1).reverse()
   const terminal=[...leftExit,...farEdge,...rightExit]
   fill(layers.road,terminal)
@@ -325,7 +388,7 @@ export function addNorthExtension(group, data, mats, Layer, sidewalk, wall) {
     if (data.westArterial && a === leftExit.at(-1) && b === farEdge[0]) continue
     wall(layers.slab, [a[0],0,a[1]], [b[0],0,b[1]])
   }
-  for (const [a,b,c,d] of corridor.terminalCrossings) {
+  if(!edit.paint)for (const [a,b,c,d] of corridor.terminalCrossings) {
     const blend = (a,b,t) => a.map((v,i) => mix(v,b[i],t))
     const bars = a[0] === 343 ? 12 : 18
     for (let i=0;i<bars;i++) {
@@ -336,7 +399,7 @@ export function addNorthExtension(group, data, mats, Layer, sidewalk, wall) {
       paint(band, a[0] === 343)
     }
   }
-  for (const line of corridor.terminalStopLines) {
+  if(!edit.paint)for (const line of corridor.terminalStopLines) {
     if (line[0][1] < 149) {
       paint(line)
       continue

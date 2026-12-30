@@ -1,0 +1,32 @@
+{
+  "073": {
+    "before": 76.58,
+    "after": 11.67,
+    "sampleCount": 100
+  },
+  "100": {
+    "before": 69.7,
+    "after": 7.45,
+    "sampleCount": 100
+  },
+  "081": {
+    "before": 58.84,
+    "after": 8.23,
+    "sampleCount": 100
+  },
+  "063": {
+    "before": 46.9,
+    "after": 11.53,
+    "sampleCount": 100
+  },
+  "101": {
+    "before": 54.28,
+    "after": 9.68,
+    "sampleCount": 100
+  },
+  "131": {
+    "before": 55.05,
+    "after": 8.93,
+    "sampleCount": 100
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "camera": {
+    "view_id": "拓北駅1番ホーム東端",
+    "reference_id": "platformPhoto",
+    "coordinate_system": "map XYZ metres, Y up, XYZ Euler",
+    "position": [
+      149.45,
+      3.04,
+      144.96
+    ],
+    "rotation_deg_xyz": [
+      -4.706703825228384,
+      78.68115789032039,
+      4.61555864990833
+    ],
+    "vertical_fov_deg": 49,
+    "focal_length_mm": null,
+    "resolution": [
+      980,
+      510
+    ],
+    "lighting": "晴天、正午",
+    "capture_notes": "実写2017年、カメラと画角は近似"
+  },
+  "photo_crop": null,
+  "analysis_size": [
+    980,
+    510
+  ],
+  "overlap": [
+    36,
+    0,
+    944,
+    510
+  ],
+  "conditions": "実写2017年、晴天正午のモデル。位置・画角・明るさは近似。",
+  "inputs": {
+    "photo": {
+      "file": "../../platform-ref.jpg",
+      "sha256": "4a196bf9539905990916d338d426548ba686340abf13a0ae68dcbb31bed0c6f5",
+      "resolution": [
+        792,
+        445
+      ]
+    },
+    "before": {
+      "file": "../before.jpg",
+      "sha256": "9f4c9014fdddcfc7789a7c0d8c9377bf99e9590a440e7443f306ba91e972ab59",
+      "resolution": [
+        980,
+        510
+      ]
+    },
+    "after": {
+      "file": "../intermediate.jpg",
+      "sha256": "7361d5122cbd990d3b5484904dc668316b51864db21f52472885adcf5c096680",
+      "resolution": [
+        980,
+        510
+      ]
+    }
+  },
+  "metrics": {
+    "before": {
+      "rgb_mae_255": 51.306,
+      "edge_f1_2px": 0.646
+    },
+    "after": {
+      "rgb_mae_255": 51.332,
+      "edge_f1_2px": 0.6461
+    }
+  },
+  "images": {
+    "photo": {
+      "file": "photo.png",
+      "sha256": "85e259db2145b5711d16f1ddf37e18211ac27b18ba330aaff595170a67848f0c"
+    },
+    "before": {
+      "file": "before.png",
+      "sha256": "1f685252ca734e8e7ec7466aee9c86e4c5fc34bd3c9e8df439090120f2803945"
+    },
+    "diff_before": {
+      "file": "diff_before.png",
+      "sha256": "0001751e187466839da4a7e1d1b95d630083bc771a87b673dd6c62e99ee4af7f"
+    },
+    "after": {
+      "file": "after.png",
+      "sha256": "6d942ff4f3e8805980e2e805a3f05a6de53406491385163135cfdaa93840223c"
+    },
+    "diff_after": {
+      "file": "diff_after.png",
+      "sha256": "96a4ad3e0fca1bd2390e6d64a8a6106b4e65b7f5f79798ba35b1a319c2a1b2dc"
+    },
+    "edges": {
+      "file": "edges.png",
+      "sha256": "241292aab1cc6f730233dcd7412b138978d02a085c998040e92287b84a932f1f"
+    }
+  }
+}

@@ -1,0 +1,1836 @@
+{
+  "v_ky23mlae1": {
+    "shape": "vla",
+    "body": "一体型",
+    "material": "アルミ",
+    "mm": {
+      "width": 403,
+      "height": 1190,
+      "depth": 212,
+      "lens": 300,
+      "pitch": 370,
+      "hoodLength": 360,
+      "corner": 49
+    },
+    "hood": "曲面・後端立上り",
+    "optics": "bulb",
+    "rings": 0,
+    "views": [
+      "個別扉、下端に水平リブ",
+      "背面三段の斜面",
+      "蒲鉾状の三つの張り出し",
+      "上下中央軸・端面の張り出し"
+    ],
+    "mount": "上下中央軸・端面の張り出し",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅165 高さ487 径約122 px。側面 厚さ約42 pxを別画像で読取。",
+    "lensBasis": "図鑑記載の公称径"
+  },
+  "h_kot14sutk55": {
+    "shape": "flat2",
+    "body": "フラット",
+    "material": "金属製",
+    "mm": {
+      "width": 987,
+      "height": 332,
+      "depth": 54,
+      "lens": 250,
+      "pitch": 325,
+      "hoodLength": 0,
+      "corner": 48
+    },
+    "hood": "フードレス",
+    "optics": "diffuse",
+    "rings": [
+      7,
+      7,
+      6
+    ],
+    "views": [
+      "丸隅の一枚板と細い黒縁",
+      "薄い二重の端面",
+      "平滑、端部に狭い段差",
+      "両端ステー、右寄りに配線"
+    ],
+    "mount": "両端ステー、右寄りに配線",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅204 高さ70 径52 px。下面の厚み約12 px。",
+    "lensBasis": "図鑑記載の公称径"
+  },
+  "ya_kyt14mspk32_3": {
+    "shape": "vspArrow",
+    "body": "一体型",
+    "material": "ステンレス",
+    "mm": {
+      "width": 1140,
+      "height": 375,
+      "depth": 92,
+      "lens": 300,
+      "pitch": 352,
+      "hoodLength": 318,
+      "corner": 84
+    },
+    "hood": "扁平な切り欠き",
+    "optics": "arrow",
+    "rings": 48,
+    "views": [
+      "三灯一枚扉",
+      "後縁の段、薄い斜め庇",
+      "横長のプレスリブ",
+      "下面に穴列と配線口"
+    ],
+    "mount": "下面に穴列と配線口",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅211 高さ69 径56 px。下面 幅213 庇の出約61 px。",
+    "lensBasis": "図鑑記載の公称径"
+  },
+  "ho_ky30la11": {
+    "shape": "pla",
+    "body": "一体型",
+    "material": "金属製",
+    "mm": {
+      "width": 345,
+      "height": 658,
+      "depth": 211,
+      "lens": 250,
+      "pitch": 312,
+      "hoodLength": 188,
+      "corner": 46
+    },
+    "hood": "角形・前端傾斜",
+    "optics": "bulb",
+    "rings": 0,
+    "views": [
+      "二窓の共通枠",
+      "上下が絞られた台形",
+      "中央の縦長の張り出しと下部銘板",
+      "上下の中央接続部"
+    ],
+    "mount": "上下の中央接続部",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅82 高さ155 開口約59 px。側面 厚さ約48 庇約41 px。絶対値は暫定。",
+    "lensBasis": "地図側の既存形状と写真比率から仮置き"
+  },
+  "v_kyumac1": {
+    "shape": "vac",
+    "body": "一体型",
+    "material": "アルミ",
+    "mm": {
+      "width": 402,
+      "height": 1200,
+      "depth": 184,
+      "lens": 300,
+      "pitch": 369,
+      "hoodLength": 350,
+      "corner": 52
+    },
+    "hood": "長庇・湾曲切り欠き",
+    "optics": "bulb",
+    "rings": 0,
+    "views": [
+      "三つの円縁、下端の段差",
+      "一続きの台形断面",
+      "縦長の張り出し・下端に窪み",
+      "上下中央軸と背面支持"
+    ],
+    "mount": "上下中央軸と背面支持",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅168 高さ500 径約124 px。側面は別画像で厚さ約32 px。",
+    "lensBasis": "図鑑記載の公称径"
+  },
+  "v_kyumatk1": {
+    "shape": "vat",
+    "body": "分割型",
+    "material": "アルミ",
+    "mm": {
+      "width": 360,
+      "height": 1065,
+      "depth": 107,
+      "lens": 300,
+      "pitch": 350,
+      "hoodLength": 355,
+      "corner": 15
+    },
+    "hood": "湾曲した長庇",
+    "optics": "star",
+    "rings": 9,
+    "views": [
+      "三枚の角形パネル",
+      "分割ごとに湾曲した背面",
+      "中央箱に配線口・銘板",
+      "端部に台形の取付座"
+    ],
+    "mount": "端部に台形の取付座",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅64 高さ188 径約53 px。側面 厚み約20 庇約63 px。",
+    "lensBasis": "図鑑記載の公称径"
+  },
+  "v_kyt14mspk2": {
+    "shape": "vsp",
+    "body": "一体型",
+    "material": "ステンレス",
+    "mm": {
+      "width": 380,
+      "height": 1135,
+      "depth": 90,
+      "lens": 300,
+      "pitch": 352,
+      "hoodLength": 276,
+      "corner": 74
+    },
+    "hood": "先端が細い短庇",
+    "optics": "rings",
+    "rings": 9,
+    "views": [
+      "外枠と一枚蓋",
+      "一体の薄い側壁に穴列",
+      "縦長のプレスリブ三列",
+      "上下の回転座"
+    ],
+    "mount": "上下の回転座",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅59 高さ178 径約47 px。下面 厚み約14 庇約43 px。",
+    "lensBasis": "図鑑記載の公称径"
+  },
+  "v_kyt14mssk2": {
+    "shape": "vss",
+    "body": "分割型",
+    "material": "ステンレス",
+    "mm": {
+      "width": 355,
+      "height": 1054,
+      "depth": 85,
+      "lens": 300,
+      "pitch": 350,
+      "hoodLength": 136,
+      "corner": 13
+    },
+    "hood": "短庇・角寄りの天端",
+    "optics": "rings",
+    "rings": 9,
+    "views": [
+      "各扉にヒンジ、ラッチ",
+      "細い後縁の折返し",
+      "中央箱に引込口",
+      "角形の取付座"
+    ],
+    "mount": "角形の取付座",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅54 高さ165 径約47 px。側面 庇約21 px。",
+    "lensBasis": "図鑑記載の公称径"
+  },
+  "v_kot14mutk32": {
+    "shape": "flat1",
+    "body": "フラット",
+    "material": "金属製",
+    "mm": {
+      "width": 403,
+      "height": 1152,
+      "depth": 52,
+      "lens": 300,
+      "pitch": 353,
+      "hoodLength": 0,
+      "corner": 69
+    },
+    "hood": "フードレス",
+    "optics": "diffuse",
+    "rings": 9,
+    "views": [
+      "細い金属縁と広い上下余白",
+      "薄い積層側面",
+      "背面下寄りの配線口",
+      "小型円座と締結部"
+    ],
+    "mount": "小型円座と締結部",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅60 高さ168 径44 px。側面 厚み約8 px。",
+    "lensBasis": "図鑑記載の公称径"
+  },
+  "h_sdt14mhl1c2": {
+    "shape": "hoodless",
+    "body": "フラット",
+    "material": "金属製",
+    "mm": {
+      "width": 1240,
+      "height": 421,
+      "depth": 105,
+      "lens": 300,
+      "pitch": 380,
+      "hoodLength": 0,
+      "corner": 52
+    },
+    "hood": "フードレス",
+    "optics": "diffuse",
+    "rings": 7,
+    "views": [
+      "左右に弧を描く端",
+      "金属地の側壁と薄い白面",
+      "上下に長い折返し",
+      "端面の接続板"
+    ],
+    "mount": "端面の接続板",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅190 高さ64 径46 px。下面の厚み約16 px。",
+    "lensBasis": "図鑑記載の公称径"
+  },
+  "h_nst14s1189": {
+    "shape": "ed1189",
+    "body": "薄型",
+    "material": "金属製",
+    "mm": {
+      "width": 1090,
+      "height": 320,
+      "depth": 52,
+      "lens": 250,
+      "pitch": 301,
+      "hoodLength": 228,
+      "corner": 8
+    },
+    "hood": "短い角庇・下部切り欠き",
+    "optics": "rings",
+    "rings": 7,
+    "views": [
+      "中央扉の外に両端の延長板",
+      "浅い箱、側方に留具",
+      "上下の細いフランジ",
+      "二点取付座"
+    ],
+    "mount": "二点取付座",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅185 高さ54 径42 px。下面 幅150 厚み約7 px。",
+    "lensBasis": "図鑑記載の公称径"
+  },
+  "v_ko0sscl": {
+    "shape": "cycle",
+    "body": "八角型",
+    "material": "金属製",
+    "mm": {
+      "width": 273,
+      "height": 746,
+      "depth": 149,
+      "lens": 200,
+      "pitch": 239,
+      "hoodLength": 210,
+      "corner": 64
+    },
+    "hood": "下開き深庇",
+    "optics": "prism",
+    "rings": 0,
+    "views": [
+      "上下隅を切った八角",
+      "直線側面と三つの蝶番",
+      "平らな裏蓋と銘板",
+      "上下の管接続"
+    ],
+    "mount": "上下の管接続",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅51 高さ141 径38 px。側面 厚み約29 px。",
+    "lensBasis": "図鑑記載の公称径"
+  },
+  "h_ks23mla1": {
+    "shape": "vlaH",
+    "body": "一体型",
+    "material": "アルミ",
+    "mm": {
+      "width": 1103,
+      "height": 381,
+      "depth": 196,
+      "lens": 300,
+      "pitch": 349,
+      "hoodLength": 356,
+      "corner": 59
+    },
+    "hood": "長庇・側部曲面",
+    "optics": "bulb",
+    "rings": 0,
+    "views": [
+      "丸みのある両端に三つの扉",
+      "厚い側板",
+      "三分割の膨らみ",
+      "下面の細かい締結列と右寄りの導入口"
+    ],
+    "mount": "下面の細かい締結列と右寄りの導入口",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅187 高さ64 径51 px。下面 厚み約33 庇約60 px。",
+    "lensBasis": "図鑑記載の公称径"
+  },
+  "h_ko0sk10": {
+    "shape": "square",
+    "body": "角型",
+    "material": "金属製",
+    "mm": {
+      "width": 955,
+      "height": 330,
+      "depth": 155,
+      "lens": 250,
+      "pitch": 310,
+      "hoodLength": 374,
+      "corner": 9
+    },
+    "hood": "黒色全周・上端張り出し",
+    "optics": "bulb",
+    "rings": 0,
+    "views": [
+      "矩形三灯に全周の黒庇",
+      "直線側壁",
+      "三つの角錐台と水平の取付枠",
+      "平滑な下面と両端金具"
+    ],
+    "mount": "平滑な下面と両端金具",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅151 高さ52 径約40 px。下面 幅157 庇長約61 px。",
+    "lensBasis": "図鑑記載の公称径"
+  },
+  "h_ko24mp2z": {
+    "shape": "p2",
+    "body": "丸型",
+    "material": "樹脂",
+    "mm": {
+      "width": 1130,
+      "height": 384,
+      "depth": 178,
+      "lens": 300,
+      "pitch": 352,
+      "hoodLength": 348,
+      "corner": 165
+    },
+    "hood": "側面が波形・外側は淡色",
+    "optics": "bulb",
+    "rings": 0,
+    "views": [
+      "両端が丸い一枚筐体",
+      "浅い後退面",
+      "水平に細長く絞られた裏蓋",
+      "灯室間に三角補強"
+    ],
+    "mount": "灯室間に三角補強",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅170 高さ57 径45 px。下面 幅182 庇長約55 px。",
+    "lensBasis": "図鑑記載の公称径"
+  },
+  "h_nsum1133a": {
+    "shape": "ed1133",
+    "body": "分割型",
+    "material": "アルミ",
+    "mm": {
+      "width": 1060,
+      "height": 355,
+      "depth": 82,
+      "lens": 300,
+      "pitch": 332,
+      "hoodLength": 114,
+      "corner": 40
+    },
+    "hood": "短庇・黒い外周縁",
+    "optics": "rings",
+    "rings": 9,
+    "views": [
+      "外隅を落とした三枚扉",
+      "上端と下端を面取り",
+      "三つの独立した折面",
+      "中央通線・扉の下端に小さな窪み"
+    ],
+    "mount": "中央通線・扉の下端に小さな窪み",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅183 高さ61 径約52 px。下面 幅179 庇長約19 px。",
+    "lensBasis": "図鑑記載の公称径"
+  },
+  "h_nst14m1176g": {
+    "shape": "ed1176",
+    "body": "分割型",
+    "material": "アルミ",
+    "mm": {
+      "width": 1070,
+      "height": 388,
+      "depth": 118,
+      "lens": 300,
+      "pitch": 350,
+      "hoodLength": 145,
+      "corner": 33
+    },
+    "hood": "短庇・丸みのある輪郭",
+    "optics": "rings",
+    "rings": 10,
+    "views": [
+      "大きな角丸外枠の内側に三つの蓋",
+      "各箱の後方を絞る",
+      "低い曲面の山が三つ",
+      "背面寄りへ湾曲した端部"
+    ],
+    "mount": "背面寄りへ湾曲した端部",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅168 高さ61 径約47 px。下面 幅167 奥行約18 px。",
+    "lensBasis": "図鑑記載の公称径"
+  },
+  "h_mt0mf10": {
+    "shape": "frp",
+    "body": "一体型",
+    "material": "FRP",
+    "mm": {
+      "width": 1110,
+      "height": 403,
+      "depth": 202,
+      "lens": 300,
+      "pitch": 351,
+      "hoodLength": 399,
+      "corner": 185
+    },
+    "hood": "長い半周庇と暗い内面",
+    "optics": "bulb",
+    "rings": 0,
+    "views": [
+      "FRPの丸端と縦の隔壁",
+      "丸い肩と平坦な側板",
+      "横長の丸い裏蓋",
+      "円座の下側にラッチ"
+    ],
+    "mount": "円座の下側にラッチ",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅170 高さ61 径約46 px。下面 幅182 庇長約66 px。",
+    "lensBasis": "図鑑記載の公称径"
+  },
+  "h_sb0mp11": {
+    "shape": "sankyo",
+    "body": "丸型",
+    "material": "樹脂",
+    "mm": {
+      "width": 1100,
+      "height": 373,
+      "depth": 146,
+      "lens": 300,
+      "pitch": 336,
+      "hoodLength": 317,
+      "corner": 172
+    },
+    "hood": "後端に立上り・切欠き",
+    "optics": "bulb",
+    "rings": 0,
+    "views": [
+      "丸い外周に段付きの三灯枠",
+      "背面に向かって細くなる",
+      "横長の一体成形",
+      "右寄りの導入口と三つの下留具"
+    ],
+    "mount": "右寄りの導入口と三つの下留具",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅180 高さ60 径約49 px。下面 幅182 庇長約52 px。",
+    "lensBasis": "図鑑記載の公称径"
+  },
+  "h_swumak1": {
+    "shape": "seiwa",
+    "body": "分割型",
+    "material": "アルミ",
+    "mm": {
+      "width": 1175,
+      "height": 374,
+      "depth": 189,
+      "lens": 300,
+      "pitch": 362,
+      "hoodLength": 318,
+      "corner": 38
+    },
+    "hood": "大きく切り欠いた側面",
+    "optics": "rings",
+    "rings": 8,
+    "views": [
+      "両端に余白、三枚の丸隅扉",
+      "台形の後部箱",
+      "独立した三つの突出部",
+      "下面の正面寄りに固定ねじ"
+    ],
+    "mount": "下面の正面寄りに固定ねじ",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅178 高さ56 径約45 px。下面 幅172 庇長約46 px。",
+    "lensBasis": "図鑑記載の公称径"
+  },
+  "v_ky23mkode1b": {
+    "shape": "koD",
+    "body": "分割型",
+    "material": "金属製",
+    "mm": {
+      "width": 369,
+      "height": 1110,
+      "depth": 197,
+      "lens": 300,
+      "pitch": 347,
+      "hoodLength": 370,
+      "corner": 72
+    },
+    "hood": "上段が長く中下段は短い",
+    "optics": "bulb",
+    "rings": 0,
+    "views": [
+      "上下に丸い端板、三つの角扉",
+      "三灯の金具と深い側面",
+      "横方向に二本の継ぎ目",
+      "下面に軸と留め金"
+    ],
+    "mount": "下面に軸と留め金",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅53 高さ156 径約42 px。上段庇は側面で約52 px、中下段は約39 px。",
+    "lensBasis": "図鑑記載の公称径",
+    "oem": "小糸工業（筐体）",
+    "hoodLengths": [
+      370,
+      278,
+      278
+    ]
+  },
+  "v_kyumkode2b": {
+    "shape": "koD2",
+    "body": "分割型",
+    "material": "金属製",
+    "mm": {
+      "width": 373,
+      "height": 1110,
+      "depth": 207,
+      "lens": 300,
+      "pitch": 345,
+      "hoodLength": 360,
+      "corner": 76
+    },
+    "hood": "上段に長庇、中下段は短い切欠き",
+    "optics": "bulb",
+    "rings": 0,
+    "views": [
+      "上下を弧状に成形、各扉は角形",
+      "側面の配線穴と短い庇",
+      "縦の取付金具と水平分割線",
+      "円形の支持座"
+    ],
+    "mount": "円形の支持座",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅51 高さ153 径約41 px。上段約51 px、中下段約39 px。",
+    "lensBasis": "図鑑記載の公称径",
+    "oem": "小糸工業（筐体）",
+    "hoodLengths": [
+      360,
+      278,
+      278
+    ]
+  },
+  "v_ky23mla1": {
+    "shape": "vlaGrid",
+    "body": "一体型",
+    "material": "アルミ",
+    "mm": {
+      "width": 402,
+      "height": 1190,
+      "depth": 211,
+      "lens": 300,
+      "pitch": 365,
+      "hoodLength": 356,
+      "corner": 42
+    },
+    "hood": "長い半周庇",
+    "optics": "bulb",
+    "rings": 0,
+    "views": [
+      "角扉と格子状レンズ",
+      "厚い背板と斜面",
+      "三つの突起が連なる",
+      "端板中央に取付座"
+    ],
+    "mount": "端板中央に取付座",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅167 高さ495 径約123 px。側面は別画像で厚さ約28 px。",
+    "lensBasis": "図鑑記載の公称径"
+  },
+  "v_kyt14mssk3": {
+    "shape": "vssPress",
+    "body": "分割型",
+    "material": "ステンレス",
+    "mm": {
+      "width": 367,
+      "height": 1069,
+      "depth": 83,
+      "lens": 300,
+      "pitch": 355,
+      "hoodLength": 323,
+      "corner": 18
+    },
+    "hood": "長庇・先端の曲線",
+    "optics": "diamond",
+    "rings": [
+      7,
+      8,
+      6
+    ],
+    "views": [
+      "各灯ごとに四角い枠",
+      "白い長庇と薄い側板",
+      "三灯それぞれに三本のプレス",
+      "上下面の取付板"
+    ],
+    "mount": "上下面の取付板",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅53 高さ154 径約43 px。側面 庇長約47 px。",
+    "lensBasis": "図鑑記載の公称径"
+  },
+  "v_kyk22sssk4": {
+    "shape": "vssSmall",
+    "body": "分割型",
+    "material": "アルミ",
+    "mm": {
+      "width": 304,
+      "height": 907,
+      "depth": 77,
+      "lens": 250,
+      "pitch": 301,
+      "hoodLength": 191,
+      "corner": 13
+    },
+    "hood": "短庇・半円開口",
+    "optics": "diamond",
+    "rings": [
+      6,
+      6,
+      5
+    ],
+    "views": [
+      "細い黒枠、三枚扉",
+      "短く湾曲した庇",
+      "小型のプレスと中央配線口",
+      "小径取付金具"
+    ],
+    "mount": "小径取付金具",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅51 高さ147 径約41 px。側面 庇長約30 px。",
+    "lensBasis": "図鑑記載の公称径"
+  },
+  "v_kyt14mspk3": {
+    "shape": "vspPress",
+    "body": "一体型",
+    "material": "ステンレス",
+    "mm": {
+      "width": 381,
+      "height": 1130,
+      "depth": 91,
+      "lens": 300,
+      "pitch": 350,
+      "hoodLength": 351,
+      "corner": 74
+    },
+    "hood": "長庇・側面波形",
+    "optics": "diamond",
+    "rings": [
+      7,
+      8,
+      6
+    ],
+    "views": [
+      "一枚枠と丸い隅",
+      "側面の穴と長庇",
+      "中央が長い三列のリブ",
+      "端板中央に軸"
+    ],
+    "mount": "端板中央に軸",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅51 高さ149 径約40 px。庇は側面で約46 px。",
+    "lensBasis": "図鑑記載の公称径"
+  },
+  "v_kot14sutk44": {
+    "shape": "flatV2",
+    "body": "フラット",
+    "material": "金属製",
+    "mm": {
+      "width": 336,
+      "height": 968,
+      "depth": 55,
+      "lens": 250,
+      "pitch": 318,
+      "hoodLength": 0,
+      "corner": 48
+    },
+    "hood": "フードレス",
+    "optics": "diffuse",
+    "rings": 7,
+    "views": [
+      "薄い黒縁と角丸の平面",
+      "弓状支持金具に接続する薄板",
+      "右上に配線口、左側に銘板",
+      "底面の回転軸"
+    ],
+    "mount": "底面の回転軸",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅172 高さ493 径約127 px。斜め側面で厚さ約9 px。",
+    "lensBasis": "図鑑記載の公称径"
+  },
+  "ya_kot14sutc22_1": {
+    "shape": "flatOne",
+    "body": "フラット",
+    "material": "金属製",
+    "mm": {
+      "width": 315,
+      "height": 338,
+      "depth": 51,
+      "lens": 250,
+      "pitch": null,
+      "hoodLength": 0,
+      "corner": 51
+    },
+    "hood": "フードレス",
+    "optics": "arrowDiffuse",
+    "rings": 0,
+    "views": [
+      "縦長の丸隅板と右矢印",
+      "二重の薄い縁",
+      "下部左寄りに銘板",
+      "下中央に留具"
+    ],
+    "mount": "下中央に留具",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅135 高さ145 径約108 px。傾斜した側板で約22 px。",
+    "lensBasis": "図鑑記載の公称径",
+    "directions": [
+      "right"
+    ]
+  },
+  "ya_kyt14mspk32_1": {
+    "shape": "vspOne",
+    "body": "一体型",
+    "material": "ステンレス",
+    "mm": {
+      "width": 356,
+      "height": 393,
+      "depth": 95,
+      "lens": 300,
+      "pitch": null,
+      "hoodLength": 310,
+      "corner": 32
+    },
+    "hood": "丸い先端と大きな切り欠き",
+    "optics": "arrow",
+    "rings": 48,
+    "views": [
+      "一つの円窓と矩形の一枚扉",
+      "薄い側板下方の留具",
+      "横リブ三本と下寄りの銘板",
+      "平滑な下面と端部金具"
+    ],
+    "mount": "平滑な下面と端部金具",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅130 高さ144 径約110 px。側面 庇の出約110 px。",
+    "lensBasis": "図鑑記載の公称径",
+    "directions": [
+      "right"
+    ]
+  },
+  "ya_seumtk2_1": {
+    "shape": "seiwaArrow",
+    "body": "分割型",
+    "material": "アルミ",
+    "mm": {
+      "width": 362,
+      "height": 372,
+      "depth": 93,
+      "lens": 300,
+      "pitch": null,
+      "hoodLength": 312,
+      "corner": 51
+    },
+    "hood": "中央段に落ち込みがある長庇",
+    "optics": "arrow",
+    "rings": 0,
+    "views": [
+      "丸い四隅と側面フランジ",
+      "左右側板の二枚の蓋",
+      "大きい円形の浅い成形部",
+      "丸い打ち抜きと小さなねじ"
+    ],
+    "mount": "丸い打ち抜きと小さなねじ",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅130 高さ129 径約105 px。側面 庇約103 px。",
+    "lensBasis": "図鑑記載の公称径",
+    "directions": [
+      "right"
+    ]
+  },
+  "ya_seumtk2_2": {
+    "shape": "seiwaArrow",
+    "body": "分割型",
+    "material": "アルミ",
+    "mm": {
+      "width": 714,
+      "height": 371,
+      "depth": 94,
+      "lens": 300,
+      "pitch": 352,
+      "hoodLength": 310,
+      "corner": 49
+    },
+    "hood": "直進と右折の長庇",
+    "optics": "arrow",
+    "rings": 0,
+    "views": [
+      "二連角丸扉、中央に縦線",
+      "穴付き側板",
+      "平坦な二枚の背面蓋",
+      "中央の境目に導入口"
+    ],
+    "mount": "中央の境目に導入口",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅105 高さ54 径約44 px。下面に二分割の境界。",
+    "lensBasis": "図鑑記載の公称径",
+    "directions": [
+      "straight",
+      "right"
+    ]
+  },
+  "ya_seumtk2_3": {
+    "shape": "seiwaArrow",
+    "body": "分割型",
+    "material": "アルミ",
+    "mm": {
+      "width": 1078,
+      "height": 373,
+      "depth": 94,
+      "lens": 300,
+      "pitch": 352,
+      "hoodLength": 315,
+      "corner": 51
+    },
+    "hood": "三組の独立した長庇",
+    "optics": "arrow",
+    "rings": 0,
+    "views": [
+      "三連角丸扉",
+      "両端と中央に締結板",
+      "背面に取付棒が重なる",
+      "各箱底に小さな穴"
+    ],
+    "mount": "各箱底に小さな穴",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅164 高さ56 径約45 px。下面奥行約15 px。",
+    "lensBasis": "図鑑記載の公称径",
+    "directions": [
+      "left",
+      "straight",
+      "right"
+    ]
+  },
+  "ya_ko0sk10_1": {
+    "shape": "squareArrow",
+    "body": "角型",
+    "material": "金属製",
+    "mm": {
+      "width": 323,
+      "height": 331,
+      "depth": 175,
+      "lens": 250,
+      "pitch": null,
+      "hoodLength": 328,
+      "corner": 7
+    },
+    "hood": "短い下切り欠き・内面黒",
+    "optics": "arrowBulb",
+    "rings": 0,
+    "views": [
+      "全幅の角板に黒い円窓",
+      "長い半円庇",
+      "矩形の錐台と下辺二点の留具",
+      "端部に固定ねじ"
+    ],
+    "mount": "端部に固定ねじ",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅132 高さ136 径約102 px。側面 長さ約105 px。",
+    "lensBasis": "図鑑記載の公称径",
+    "directions": [
+      "right"
+    ]
+  },
+  "ya_ko23mk31_1": {
+    "shape": "squareArrow2",
+    "body": "角型",
+    "material": "金属製",
+    "mm": {
+      "width": 347,
+      "height": 365,
+      "depth": 193,
+      "lens": 300,
+      "pitch": null,
+      "hoodLength": 323,
+      "corner": 6
+    },
+    "hood": "斜めに切れた半円庇",
+    "optics": "arrowBulb",
+    "rings": 0,
+    "views": [
+      "一枚角板の中央に大径レンズ",
+      "下端が斜行する庇",
+      "角錐台と下辺中央の留具",
+      "円形の接続口"
+    ],
+    "mount": "円形の接続口",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅142 高さ148 径約122 px。側面 長さ約104 px。",
+    "lensBasis": "図鑑記載の公称径",
+    "directions": [
+      "right"
+    ]
+  },
+  "ya_ko24mp22_3": {
+    "shape": "pArrow",
+    "body": "丸型",
+    "material": "樹脂",
+    "mm": {
+      "width": 1118,
+      "height": 386,
+      "depth": 183,
+      "lens": 300,
+      "pitch": 347,
+      "hoodLength": 320,
+      "corner": 173
+    },
+    "hood": "上側を覆う白い庇",
+    "optics": "arrowBulb",
+    "rings": 0,
+    "views": [
+      "三連の丸い扉・斜め三方向",
+      "側面中央に突き出た座",
+      "背面中央に配線口、上寄りの銘板",
+      "下面は一体成形"
+    ],
+    "mount": "下面は一体成形",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅179 高さ61 径約48 px。斜め矢印の角度は写真推定。",
+    "lensBasis": "図鑑記載の公称径",
+    "directions": [
+      "down-left",
+      "up-left",
+      "up-right"
+    ]
+  },
+  "ho_kot14t11c4j8": {
+    "shape": "pvt1",
+    "body": "薄型",
+    "material": "金属製",
+    "mm": {
+      "width": 352,
+      "height": 685,
+      "depth": 133,
+      "lens": 246,
+      "pitch": 322,
+      "hoodLength": 58,
+      "corner": 34
+    },
+    "hood": "短い直線角庇",
+    "optics": "pedDiffuse",
+    "rings": 0,
+    "views": [
+      "一体の平坦な二灯枠・上下に8目盛",
+      "垂直な裏板",
+      "なだらかな外周と中央銘板",
+      "金属管受け"
+    ],
+    "mount": "金属管受け",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅199 高さ387 開口約138 px。絶対寸法は暫定。",
+    "lensBasis": "地図側の既存形状と写真比率から仮置き",
+    "countdown": 8
+  },
+  "ho_kot14t22k3j8": {
+    "shape": "pvt2",
+    "body": "薄型",
+    "material": "金属製",
+    "mm": {
+      "width": 363,
+      "height": 701,
+      "depth": 130,
+      "lens": 250,
+      "pitch": 331,
+      "hoodLength": 135,
+      "corner": 70
+    },
+    "hood": "側方が斜めの短庇",
+    "optics": "pedDots",
+    "rings": 0,
+    "views": [
+      "角丸の二窓、上下に8目盛",
+      "前縁と背板の合わせ目",
+      "上下の丸い背板、下側の銘板",
+      "端面の取付座"
+    ],
+    "mount": "端面の取付座",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅213 高さ412 開口約147 px。絶対寸法は暫定。",
+    "lensBasis": "地図側の既存形状と写真比率から仮置き",
+    "countdown": 8
+  },
+  "ho_nst14_1346a1": {
+    "shape": "ed1346",
+    "body": "薄型",
+    "material": "金属製",
+    "mm": {
+      "width": 360,
+      "height": 708,
+      "depth": 133,
+      "lens": 250,
+      "pitch": 342,
+      "hoodLength": 75,
+      "corner": 66
+    },
+    "hood": "側方を絞った黒い内面",
+    "optics": "pedDots",
+    "rings": 0,
+    "views": [
+      "厚い枠の二窓と露出素子",
+      "上辺の稜線と側面金具",
+      "中央の長い背面板",
+      "管状取付部"
+    ],
+    "mount": "管状取付部",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅205 高さ404 開口約145 px。絶対寸法は暫定。",
+    "lensBasis": "地図側の既存形状と写真比率から仮置き"
+  },
+  "ho_nst141343": {
+    "shape": "ed1343",
+    "body": "薄型",
+    "material": "金属製",
+    "mm": {
+      "width": 365,
+      "height": 722,
+      "depth": 75,
+      "lens": 250,
+      "pitch": 338,
+      "hoodLength": 70,
+      "corner": 5
+    },
+    "hood": "短い金属庇",
+    "optics": "pedDiffuse",
+    "rings": 0,
+    "views": [
+      "試作の角張った外枠・露出ねじ",
+      "薄い二枚板",
+      "一枚の平坦な背板",
+      "下端の取付板"
+    ],
+    "mount": "下端の取付板",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅68 高さ135 開口約47 px。絶対寸法は暫定。",
+    "lensBasis": "地図側の既存形状と写真比率から仮置き"
+  },
+  "ho_ko0d20": {
+    "shape": "rice",
+    "body": "一体型",
+    "material": "金属製",
+    "mm": {
+      "width": 346,
+      "height": 679,
+      "depth": 254,
+      "lens": 249,
+      "pitch": 312,
+      "hoodLength": 211,
+      "corner": 86
+    },
+    "hood": "側面が斜めの深い角庇",
+    "optics": "bulb",
+    "rings": 0,
+    "views": [
+      "広い上下隅の二窓",
+      "深い傾斜面、丸い背面",
+      "中央へ向かって丸い山形",
+      "円形ソケット"
+    ],
+    "mount": "円形ソケット",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅69 高さ136 開口約50 px。絶対寸法は暫定。",
+    "lensBasis": "地図側の既存形状と写真比率から仮置き"
+  },
+  "ho_ky0s11": {
+    "shape": "bento",
+    "body": "角型",
+    "material": "金属製",
+    "mm": {
+      "width": 341,
+      "height": 669,
+      "depth": 207,
+      "lens": 250,
+      "pitch": 300,
+      "hoodLength": 40,
+      "corner": 48
+    },
+    "hood": "白い内面、浅い前蓋",
+    "optics": "bulb",
+    "rings": 0,
+    "views": [
+      "共通の蓋に2窓、側方金具",
+      "箱状で側面に蝶番",
+      "丸隅の蓋に小さな銘板",
+      "上下に張り出し"
+    ],
+    "mount": "上下に張り出し",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅68 高さ133 開口約50 px。絶対寸法は暫定。",
+    "lensBasis": "地図側の既存形状と写真比率から仮置き"
+  },
+  "ho_nsu1320a": {
+    "shape": "hex",
+    "body": "六角型",
+    "material": "アルミ",
+    "mm": {
+      "width": 349,
+      "height": 655,
+      "depth": 216,
+      "lens": 250,
+      "pitch": 307,
+      "hoodLength": 178,
+      "corner": 51
+    },
+    "hood": "黒い内面と斜めの側板",
+    "optics": "pedDiffuse",
+    "rings": 0,
+    "views": [
+      "角丸の二窓と共通扉",
+      "背板上下の折面",
+      "六角の断面・中央に細い平面",
+      "下側の軸受"
+    ],
+    "mount": "下側の軸受",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅70 高さ132 開口約51 px。絶対寸法は暫定。",
+    "lensBasis": "地図側の既存形状と写真比率から仮置き"
+  },
+  "v_kot14mde2b": {
+    "shape": "koD3",
+    "body": "一体型",
+    "material": "アルミ",
+    "mm": {
+      "width": 382,
+      "height": 1135,
+      "depth": 201,
+      "lens": 300,
+      "pitch": 352,
+      "hoodLength": 376,
+      "corner": 95
+    },
+    "hood": "上段のみ深い後期D型庇",
+    "optics": "bulb",
+    "rings": 0,
+    "views": [
+      "弧を描く上下端と三つの角扉",
+      "二列の小穴と円形の穴",
+      "中央に帯状金具・上下の傾斜",
+      "底端に突出する取付座"
+    ],
+    "mount": "底端に突出する取付座",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅56 高さ166 径約44 px。上段側面約55 px、中下段約44 px。",
+    "lensBasis": "図鑑記載の公称径",
+    "hoodLengths": [
+      376,
+      304,
+      304
+    ]
+  },
+  "v_sd0man1": {
+    "shape": "sdSplit",
+    "body": "分割型",
+    "material": "アルミ",
+    "mm": {
+      "width": 380,
+      "height": 1210,
+      "depth": 208,
+      "lens": 300,
+      "pitch": 372,
+      "hoodLength": 401,
+      "corner": 135
+    },
+    "hood": "上段長庇と下二つの短庇",
+    "optics": "multi",
+    "rings": 0,
+    "views": [
+      "最上部と最下部は半円形",
+      "各灯の背面に斜面",
+      "三つの丸い凸面と中央に導入口",
+      "下の扉は下端が半円状"
+    ],
+    "mount": "下の扉は下端が半円状",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅52 高さ164 径約41 px。上段側面で約58 px、中下段約43 px。",
+    "lensBasis": "図鑑記載の公称径",
+    "hoodLengths": [
+      401,
+      304,
+      304
+    ]
+  },
+  "v_sdumt2e2b": {
+    "shape": "sdThin",
+    "body": "薄型",
+    "material": "アルミ",
+    "mm": {
+      "width": 379,
+      "height": 1165,
+      "depth": 175,
+      "lens": 300,
+      "pitch": 366,
+      "hoodLength": 339,
+      "corner": 41
+    },
+    "hood": "先端の丸い長短二種の庇",
+    "optics": "bulb",
+    "rings": 0,
+    "views": [
+      "窓の左右に帯状の段差",
+      "薄板の背面に突出した反射器収納部",
+      "三つの小さな凸部",
+      "下側端面の軸と段付き飾り"
+    ],
+    "mount": "下側端面の軸と段付き飾り",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅53 高さ161 径約42 px。側面の突出部を含む厚さ約25 px。",
+    "lensBasis": "図鑑記載の公称径",
+    "hoodLengths": [
+      339,
+      295,
+      295
+    ]
+  },
+  "v_sdt14mhl1c2": {
+    "shape": "sdBare",
+    "body": "一体型",
+    "material": "金属製",
+    "mm": {
+      "width": 416,
+      "height": 1238,
+      "depth": 93,
+      "lens": 300,
+      "pitch": 376,
+      "hoodLength": 0,
+      "corner": 65
+    },
+    "hood": "フードレス",
+    "optics": "diffuse",
+    "rings": 7,
+    "views": [
+      "上下が緩やかな弧で黒縁は細い",
+      "薄い側板とレンズの膨らみ",
+      "薄い平らな背板",
+      "中央に回転座と狭い留具"
+    ],
+    "mount": "中央に回転座と狭い留具",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅57 高さ168 径約41 px。斜め側面 厚さ約13 px。",
+    "lensBasis": "図鑑記載の公称径"
+  },
+  "h_se0mnss21": {
+    "shape": "nsRound",
+    "body": "丸型",
+    "material": "金属製",
+    "mm": {
+      "width": 1160,
+      "height": 423,
+      "depth": 184,
+      "lens": 300,
+      "pitch": 381,
+      "hoodLength": 365,
+      "corner": 172
+    },
+    "hood": "波型長庇・上縁の切込み",
+    "optics": "bulb",
+    "rings": 0,
+    "views": [
+      "丸い端と外付け下ラッチ",
+      "側方に薄い板と厚い曲面",
+      "横に長い箱と右後方の別灯",
+      "下面の導入口が左寄り"
+    ],
+    "mount": "下面の導入口が左寄り",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅184 高さ68 径約48 px。下面から幅と庇長を確認。付加灯は別物として除外。",
+    "lensBasis": "図鑑記載の公称径",
+    "oem": "日本信号（筐体）"
+  },
+  "h_nwt14sns1191": {
+    "shape": "ed1191",
+    "body": "一体型",
+    "material": "金属製",
+    "mm": {
+      "width": 971,
+      "height": 337,
+      "depth": 86,
+      "lens": 250,
+      "pitch": 286,
+      "hoodLength": 0,
+      "corner": 74
+    },
+    "hood": "フードレス・浅い立縁",
+    "optics": "diamond",
+    "rings": [
+      6,
+      7,
+      7
+    ],
+    "views": [
+      "厚い二重の角丸外枠",
+      "突き出した三つの窓",
+      "横長の背板と下端の留具",
+      "二点の取付座"
+    ],
+    "mount": "二点の取付座",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅186 高さ65 径約48 px。側板約17 px。",
+    "lensBasis": "図鑑記載の公称径",
+    "oem": "日本信号（筐体）",
+    "plate": {
+      "product": "ED1191A 81000001",
+      "date": "平成30年12月",
+      "note": "銘板 2018年12月。詳細本文の製造年月および追番桁数に相違あり。"
+    }
+  },
+  "h_om0sp10": {
+    "shape": "omRound",
+    "body": "丸型",
+    "material": "樹脂",
+    "mm": {
+      "width": 1010,
+      "height": 345,
+      "depth": 144,
+      "lens": 250,
+      "pitch": 313,
+      "hoodLength": 361,
+      "corner": 144
+    },
+    "hood": "深い全周庇・下の幅広いスリット",
+    "optics": "bulb",
+    "rings": 0,
+    "views": [
+      "丸い両端と前方へ張り出した窓",
+      "三つの長い全周庇",
+      "水平に一連の浅い凸部",
+      "窓の下に大きく開いた縦溝"
+    ],
+    "mount": "窓の下に大きく開いた縦溝",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅181 高さ60 径約45 px。下面で約65 pxの庇。",
+    "lensBasis": "図鑑記載の公称径",
+    "oem": "三協高分子（筐体）"
+  },
+  "h_rk0sk10": {
+    "shape": "riku",
+    "body": "角型",
+    "material": "金属製",
+    "mm": {
+      "width": 957,
+      "height": 322,
+      "depth": 161,
+      "lens": 250,
+      "pitch": 310,
+      "hoodLength": 358,
+      "corner": 6
+    },
+    "hood": "上縁の長い半周庇",
+    "optics": "bulb",
+    "rings": 0,
+    "views": [
+      "三灯の平たい角板",
+      "側方の留具と薄い庇",
+      "三室の錐面と中央の銘板",
+      "端面の分割線と小穴"
+    ],
+    "mount": "端面の分割線と小穴",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅155 高さ52 径約41 px。庇は下面で約59 px。",
+    "lensBasis": "図鑑記載の公称径",
+    "oem": "小糸工業（筐体）"
+  },
+  "h_skumnstk1": {
+    "shape": "stl",
+    "body": "分割型",
+    "material": "アルミ",
+    "mm": {
+      "width": 1100,
+      "height": 371,
+      "depth": 104,
+      "lens": 300,
+      "pitch": 336,
+      "hoodLength": 172,
+      "corner": 35
+    },
+    "hood": "短い丸庇と外周の細い金属縁",
+    "optics": "rings",
+    "rings": 9,
+    "views": [
+      "各灯の面取りと左右の張出し",
+      "薄い扉・中間長の庇",
+      "三枚に分かれた角形裏蓋",
+      "底面の縁と六角ボルト"
+    ],
+    "mount": "底面の縁と六角ボルト",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅177 高さ60 径約48 px。下面 厚さ約16 庇長約27 px。",
+    "lensBasis": "図鑑記載の公称径",
+    "oem": "日本信号（筐体）"
+  },
+  "h_kgt14sns1191": {
+    "shape": "ed1191",
+    "body": "一体型",
+    "material": "金属製",
+    "mm": {
+      "width": 971,
+      "height": 337,
+      "depth": 86,
+      "lens": 250,
+      "pitch": 286,
+      "hoodLength": 0,
+      "corner": 74
+    },
+    "hood": "フードレス・浅い立縁",
+    "optics": "diamond",
+    "rings": [
+      6,
+      7,
+      7
+    ],
+    "views": [
+      "二段の外枠と浅い丸縁",
+      "浅く張り出す窓",
+      "上下フランジと横長の裏蓋",
+      "下端二点の座と引込口"
+    ],
+    "mount": "下端二点の座と引込口",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅177 高さ61 径約45 px。同じED1191Aの銘板、外枠、側面、光学配列と背面を比較。",
+    "lensBasis": "図鑑記載の公称径",
+    "oem": "日本信号（筐体）"
+  },
+  "h_kgt14sns1221": {
+    "shape": "ed1221",
+    "body": "一体型",
+    "material": "金属製",
+    "mm": {
+      "width": 972,
+      "height": 337,
+      "depth": 55,
+      "lens": 250,
+      "pitch": 291,
+      "hoodLength": 0,
+      "corner": 68
+    },
+    "hood": "フードレス・黒い立縁",
+    "optics": "diamond",
+    "rings": [
+      6,
+      7,
+      7
+    ],
+    "views": [
+      "薄い外枠と黒い縁",
+      "薄い断面と扉の小さい立上り",
+      "平滑な背面とヒンジ",
+      "下面のラッチ二箇所"
+    ],
+    "mount": "下面のラッチ二箇所",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅178 高さ62 径約46 px。下面で約10 pxの厚み。",
+    "lensBasis": "図鑑記載の公称径",
+    "oem": "日本信号（筐体）"
+  },
+  "n_nw0spvx4_2": {
+    "shape": "suspended",
+    "body": "懸垂型",
+    "material": "金属製",
+    "mm": {
+      "width": 1070,
+      "height": 530,
+      "depth": 1070,
+      "lens": 250,
+      "pitch": 335,
+      "hoodLength": 309,
+      "corner": 11
+    },
+    "hood": "四面の上部に半周の長庇",
+    "optics": "bulb",
+    "rings": 0,
+    "views": [
+      "各面に三色を水平配置、下に帯",
+      "角柱に挟まれる三灯",
+      "四方向の対称配置",
+      "中央の角穴を囲む四対の斜めの人物窓"
+    ],
+    "mount": "中央の角穴を囲む四対の斜めの人物窓",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅190 高さ91 径約44 px。下面で角穴の幅は外周の約半分。斜面角は暫定。",
+    "lensBasis": "図鑑記載の公称径",
+    "faces": 4
+  },
+  "3v_ns23mdzde1b": {
+    "shape": "dzRound",
+    "body": "一体型",
+    "material": "アルミ",
+    "mm": {
+      "width": 386,
+      "height": 1192,
+      "depth": 224,
+      "lens": 300,
+      "pitch": 358,
+      "hoodLength": 384,
+      "corner": 175
+    },
+    "hood": "上段だけ長い庇、側面に段差",
+    "optics": "bulb",
+    "rings": 0,
+    "views": [
+      "丸い上下端と中段の水平継ぎ目",
+      "側方のふくらみと張出し",
+      "縦長の丸い裏板に支持棒",
+      "円い下端と小さい接続座"
+    ],
+    "mount": "円い下端と小さい接続座",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅51 高さ158 径約40 px。側面で上段は約53 px、中下段約39 px。",
+    "lensBasis": "図鑑記載の公称径",
+    "oem": "信号電材（筐体）",
+    "hoodLengths": [
+      384,
+      282,
+      282
+    ]
+  },
+  "v_rk23mdzde1b": {
+    "shape": "dzRound",
+    "body": "一体型",
+    "material": "アルミ",
+    "mm": {
+      "width": 386,
+      "height": 1192,
+      "depth": 224,
+      "lens": 300,
+      "pitch": 358,
+      "hoodLength": 384,
+      "corner": 175
+    },
+    "hood": "上段だけ長い庇、段付き側面",
+    "optics": "bulb",
+    "rings": 0,
+    "views": [
+      "上下端が半円で中段は角形",
+      "二列の小穴と扉の側面",
+      "中央に配線口のある丸い裏板",
+      "中央軸と下端の曲面"
+    ],
+    "mount": "中央軸と下端の曲面",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅53 高さ160 径約41 px。同じ電材製一体型の形状を両個体の四面で比較。",
+    "lensBasis": "図鑑記載の公称径",
+    "oem": "信号電材（筐体）",
+    "hoodLengths": [
+      384,
+      282,
+      282
+    ]
+  },
+  "v_ksgt14ns1191b": {
+    "shape": "edV1",
+    "body": "一体型",
+    "material": "金属製",
+    "mm": {
+      "width": 349,
+      "height": 971,
+      "depth": 89,
+      "lens": 250,
+      "pitch": 303,
+      "hoodLength": 0,
+      "corner": 68
+    },
+    "hood": "フードレス・低い黒縁",
+    "optics": "diamond",
+    "rings": [
+      7,
+      7,
+      6
+    ],
+    "views": [
+      "前板の一周に段差",
+      "上下一対の留具と浅い窓",
+      "横長の補強リブ五本",
+      "軸は端面中央"
+    ],
+    "mount": "軸は端面中央",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅59 高さ162 径約42 px。側面は約15 px。",
+    "lensBasis": "図鑑記載の公称径",
+    "oem": "日本信号（筐体）",
+    "plate": {
+      "product": "ED1194B+82000001",
+      "date": "令和2年1月",
+      "note": "掲載見出しの1191Bと説明の平成29年9月に相違。写真の銘板を仮採用、要確認。"
+    }
+  },
+  "v_ksgt14ns1221a": {
+    "shape": "edV2",
+    "body": "一体型",
+    "material": "金属製",
+    "mm": {
+      "width": 350,
+      "height": 978,
+      "depth": 58,
+      "lens": 250,
+      "pitch": 305,
+      "hoodLength": 0,
+      "corner": 69
+    },
+    "hood": "フードレス・深い黒縁",
+    "optics": "diamond",
+    "rings": [
+      7,
+      7,
+      6
+    ],
+    "views": [
+      "上端下端が大きい丸隅",
+      "薄い側面と深い窓",
+      "平らな背面と端部の留具",
+      "小型の端面取付金具"
+    ],
+    "mount": "小型の端面取付金具",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅57 高さ160 径約41 px。側板は約9 px。",
+    "lensBasis": "図鑑記載の公称径",
+    "oem": "日本信号（筐体）"
+  },
+  "v_newt14sns1191b": {
+    "shape": "edV1",
+    "body": "一体型",
+    "material": "金属製",
+    "mm": {
+      "width": 349,
+      "height": 971,
+      "depth": 89,
+      "lens": 250,
+      "pitch": 303,
+      "hoodLength": 0,
+      "corner": 68
+    },
+    "hood": "フードレス・低い黒縁",
+    "optics": "diamond",
+    "rings": [
+      6,
+      6,
+      5
+    ],
+    "views": [
+      "前板の一周に段差",
+      "上下一対の留具と浅い窓",
+      "横長の補強リブ五本",
+      "軸は端面中央"
+    ],
+    "mount": "軸は端面中央",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅57 高さ159 径約41 px。側板と背面の横リブは同系の関西シグナル製と照合。",
+    "lensBasis": "図鑑記載の公称径",
+    "oem": "日本信号（筐体）"
+  },
+  "h_ko24msp21": {
+    "shape": "p2",
+    "body": "丸型",
+    "material": "樹脂",
+    "mm": {
+      "width": 1117,
+      "height": 374,
+      "depth": 173,
+      "lens": 250,
+      "pitch": 345,
+      "hoodLength": 342,
+      "corner": 167
+    },
+    "hood": "異径の三灯と長庇",
+    "optics": "bulb",
+    "rings": [
+      2,
+      2,
+      0
+    ],
+    "views": [
+      "青黄の小窓と赤の大窓、扉間の補強",
+      "三灯ごとに異なる曲率",
+      "横長の一枚背板",
+      "中央に配線口と下端金具"
+    ],
+    "mount": "中央に配線口と下端金具",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅182 高さ61 青開口約40 px。赤は約49 px。",
+    "lensBasis": "図鑑記載の公称径",
+    "diameters": [
+      250,
+      250,
+      300
+    ]
+  },
+  "h_ns0msp1e": {
+    "shape": "sankyo",
+    "body": "丸型",
+    "material": "樹脂",
+    "mm": {
+      "width": 1118,
+      "height": 378,
+      "depth": 155,
+      "lens": 250,
+      "pitch": 347,
+      "hoodLength": 311,
+      "corner": 169
+    },
+    "hood": "異径の三灯と後端に切込み",
+    "optics": "bulb",
+    "rings": [
+      4,
+      4,
+      4
+    ],
+    "views": [
+      "赤が大径、扉の上下に留め金",
+      "上に広い深庇",
+      "角丸の背面と中央銘板",
+      "下端に固定金具と穴列"
+    ],
+    "mount": "下端に固定金具と穴列",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅186 高さ62 青開口約41 px。赤は約50 px。",
+    "lensBasis": "図鑑記載の公称径",
+    "diameters": [
+      250,
+      250,
+      300
+    ],
+    "oem": "三協高分子（筐体）"
+  },
+  "h_om0msp11": {
+    "shape": "sankyo",
+    "body": "丸型",
+    "material": "樹脂",
+    "mm": {
+      "width": 1118,
+      "height": 378,
+      "depth": 155,
+      "lens": 250,
+      "pitch": 347,
+      "hoodLength": 337,
+      "corner": 169
+    },
+    "hood": "異径の三灯と淡い塗装の長庇",
+    "optics": "bulb",
+    "rings": [
+      1,
+      1,
+      1
+    ],
+    "views": [
+      "左と中央が小径、格子状網目",
+      "長い庇と平滑な側板",
+      "背面中央から配線",
+      "下面の穴列と扉留具"
+    ],
+    "mount": "下面の穴列と扉留具",
+    "paint": "淡灰色系・写真近似",
+    "reference": "正面 幅185 高さ62 青開口約41 px。赤は約50 px。",
+    "lensBasis": "図鑑記載の公称径",
+    "diameters": [
+      250,
+      250,
+      300
+    ],
+    "oem": "三協高分子（筐体）"
+  }
+}

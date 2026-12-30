@@ -1,0 +1,53 @@
+{
+  "target_id": "sassho-takuhoku-platform",
+  "scope": "rework",
+  "manifest": "manifest.json",
+  "final_environment": "index.html、Chrome、Playwright、980×510、晴天正午",
+  "final_observation": "全設備シーンを2回再描画し、外観を写真と並べて比較。視点は近似。",
+  "scores": {
+    "shape": null,
+    "dimensions": null,
+    "parts": null,
+    "materials": null,
+    "details": null,
+    "signage": null,
+    "rendering": null
+  },
+  "na_reasons": {},
+  "checks": {
+    "identity": "unknown",
+    "dimensions": "unknown",
+    "silhouette": "unknown",
+    "major_parts": "unknown",
+    "invented_equipment": "unknown",
+    "lettering": "unknown",
+    "duplicate_mesh": "unknown",
+    "burial": "unknown",
+    "floating": "unknown",
+    "photo_comparison": "pass"
+  },
+  "iterations": [
+    {
+      "comparison": "iteration1/comparison.json",
+      "observed": "柱と梁が茶色で実写の青緑系と異なる。",
+      "change": "上屋の柱と梁に既存の青緑系材質を適用。",
+      "result": "青緑系に変化。撮影・照明条件に差がある。"
+    },
+    {
+      "comparison": "iteration2/comparison.json",
+      "observed": "対向ホーム上屋下の背面が開放され、2017年写真と異なる。",
+      "change": "対向ホームの推定途中開放設定を除外。",
+      "result": "見える範囲に背面壁が表示された。現況の終端は未確認。"
+    }
+  ],
+  "remaining": [
+    "駅名標の書体と文字輪郭は未調査。写真取得はHTTP 429。",
+    "屋根・柱・梁と点字ブロックの形状や寸法の実写照合が不足。",
+    "背面壁の現況と終端は推定。",
+    "駅舎・鉄道設備の詳細修正は未実施。"
+  ],
+  "blockers": [
+    "駅名標とホームの主要形状の十分な比較が未完了。"
+  ],
+  "cycle_exception": null
+}

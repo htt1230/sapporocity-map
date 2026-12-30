@@ -1,0 +1,158 @@
+{
+  "date": "2026-12-29",
+  "file": "survey/sapporo/kita-ku/takuhoku/takuhoku-7-2-viewer-diagnostic-20261229.json",
+  "release": "ac257c31bffa8449e3d03f6a4d375bbc9dea047b56dd1707b55c9ac1cf3aea7f",
+  "reason": "street-view-display-diagnostic",
+  "newCounts": {
+    "technicalChecks": 2,
+    "visualIdentifications": 0,
+    "modelUpdates": 0,
+    "verified": 0
+  },
+  "nextRoute": "25",
+  "requires": "家屋001南面を通常表示Chromeで目視し左右の並びを照合する。表示計測だけで個別調査済みにしない。",
+  "script": "scripts/validate/housing-street-view.mjs",
+  "before": "survey/sapporo/kita-ku/takuhoku/takuhoku-7-2-paired-roofs-20261229.json",
+  "reference": {
+    "head": "8d5d7af",
+    "sameViews": true,
+    "initialLocations": 7,
+    "initialDirections": 9,
+    "initialHouses": 10,
+    "primaryViews": 6,
+    "primaryHouses": 5,
+    "priorEvidence": "2026-12-26 23:42, 23:55 / 12-27 00:23, 00:34 JST の住宅調査コマンドと撮影日表示の記録。通常表示、クリックの有無、待機時間、JPEG出力の記録あり。過去のChrome版と各画像のAI受領状況は未確定。"
+  },
+  "environment": {
+    "chrome": "159.0.8154.113",
+    "playwright": "1.67.0-alpha-2026-12-17",
+    "locale": "ja-JP",
+    "viewport": [
+      1180,
+      676
+    ],
+    "window": [
+      1080,
+      780
+    ],
+    "modelImageInput": false,
+    "ownWebGL2Control": {
+      "rgba": [
+        0,
+        255,
+        0,
+        255
+      ],
+      "error": 0
+    }
+  },
+  "a_b": {
+    "house": "001",
+    "sameRequestedFov": 105,
+    "initialHeading": 14,
+    "headless": {
+      "status": 403,
+      "imageResponses": 0,
+      "location": [
+        0,
+        0
+      ],
+      "observedSec": 44.9,
+      "noImagery": true
+    },
+    "headed": {
+      "imageResponses": 7,
+      "capture": "2024-06",
+      "position": [
+        43.1573469,
+        141.3792075
+      ],
+      "settledSec": 10.7,
+      "actualFov": 90
+    }
+  },
+  "notes": [
+    "元のheadless + SwiftShader構成ではタイル応答403 PERMISSION_DENIED。方位とズームだけ変化。拒否判定の内部理由は不明。",
+    "通常表示でも初期化時に計測フックを入れた試行では1画像・座標0,0で未成立。影響の因果関係は未確定。描画計測はロード後のみ。",
+    "地図画像の保存・画素取得なし。技術的表示検査と住宅目視の判定を分離。"
+  ],
+  "checklist": {
+    "streets": 40,
+    "total": 133,
+    "reference": 5,
+    "proposed": 71,
+    "streetSeedOnly": 57
+  },
+  "tests": [
+    {
+      "no": "001",
+      "id": "bldg_af209944-3290-4c39-81a4-8968dd73697d",
+      "wall": "W0",
+      "click": false,
+      "camera": [
+        43.1573469,
+        141.3792075,
+        90,
+        14,
+        94
+      ],
+      "capture": "2024-06",
+      "gpu": [
+        {
+          "beforeImages": 8,
+          "afterImages": 10,
+          "drawsWithTexture": 701,
+          "uploads": 2
+        },
+        {
+          "beforeImages": 7,
+          "afterImages": 9,
+          "drawsWithTexture": 723,
+          "uploads": 2
+        }
+      ],
+      "after": [
+        61.5,
+        21.66,
+        94.34
+      ],
+      "holdMode": {
+        "seconds": 10.4,
+        "imageResponses": 7
+      },
+      "readyForVisualReview": true,
+      "houseConfirmed": false
+    },
+    {
+      "no": "124",
+      "id": "bldg_6b0df769-9dde-4b8e-9e65-85ed7a24d0d5",
+      "wall": "W1",
+      "click": true,
+      "camera": [
+        43.1574549,
+        141.3790319,
+        75,
+        51.16,
+        95.63
+      ],
+      "capture": "2024-06",
+      "offsetMetres": 5,
+      "seconds": 26,
+      "gpu": [
+        {
+          "beforeImages": 9,
+          "afterImages": 15,
+          "drawsWithTexture": 1117,
+          "uploads": 6
+        }
+      ],
+      "after": [
+        48.9,
+        57.09,
+        95.89
+      ],
+      "readyForVisualReview": true,
+      "houseConfirmed": false
+    }
+  ]
+}

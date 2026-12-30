@@ -14,9 +14,10 @@ async function draw(item,angle=0.26,thumbnail=false){
     ...item, rotation:186.3, legacyUnchanged:false, useLegacyArm:false, useLegacyPost:false,
     ...(signal&&thumbnail?{arm:0,post:false,height:3}:{}),
   }],new T.Group())
+  try {
   scene.add(object)
   const box=new T.Box3().setFromObject(object)
-  if(box.isEmpty())return null
+  if(box.isEmpty()){object.userData.disposeBusStops?.();return null}
   const center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3())
   const camera=new T.PerspectiveCamera(32,thumbnail?1:1.65,.005,200)
   camera.position.set(Math.sin(angle),['drain','cover','grass'].includes(item.kind)?1.45:.24,Math.cos(angle))
@@ -25,33 +26,41 @@ async function draw(item,angle=0.26,thumbnail=false){
   renderer.setSize(thumbnail?144:528,thumbnail?144:320,false)
   renderer.render(scene,camera)
   const image=renderer.domElement.toDataURL()
-  object.traverse(o=>{if(o.isInstancedMesh)o.dispose()})
   return image
+  } finally {
+    object.userData.disposeBusStops?.()
+    object.userData.disposeSignals?.()
+    object.userData.disposeStreetLights?.()
+    object.traverse(o=>{if(o.isInstancedMesh)o.dispose()})
+  }
 }
 export async function preview(host,thumbs,item,options,pick){
   const img=document.createElement('img')
   img.style.cssText='width:100%;height:100%;object-fit:contain;touch-action:none;cursor:grab'
-  let angle=.27
+  let angle=.27, revision=0, frame
   const refresh=async()=>{
+    const id=++revision
     const url=await draw(item,angle)
+    if(id!==revision||img.parentNode!==host)return
     if(url)img.src=url
     else host.textContent='モデルまたは設定値が未指定です'
   }
   img.draggable=false
   img.onpointerdown=e=>img.setPointerCapture(e.pointerId)
-  img.onpointermove=e=>{if(img.hasPointerCapture(e.pointerId)){angle+=e.movementX*.025;refresh()}}
+  img.onpointermove=e=>{if(img.hasPointerCapture(e.pointerId)){angle+=e.movementX*.025;cancelAnimationFrame(frame);frame=requestAnimationFrame(refresh)}}
   host.append(img)
   await refresh()
   for(const m of options){
-    if(!host.isConnected)return
+    if(!host.isConnected||img.parentNode!==host)return
     const b=document.createElement('button')
     b.disabled=m.disabled??false
     if(item.modelId===m.id)b.className='active'
     b.onclick=()=>pick(m.id)
     if(!m.disabled){
       const key=[m.id,item.orientation,item.hood,item.arrow].join(':')
-      if(!cache.has(key))cache.set(key,m.thumbnail||await draw({...item,modelId:m.id},.15,true))
-      if(cache.get(key)){const icon=new Image();icon.src=cache.get(key);b.append(icon)}
+      const iconSource=m.thumbnail||cache.get(key)||await draw({...item,arrowHead:null,modelId:m.id},.15,true)
+      if(item.kind!=='busStop')cache.set(key,iconSource)
+      if(iconSource){const icon=new Image();icon.src=iconSource;b.append(icon)}
     }
     b.append(m.name+(m.fallback?'（従来形状）':''))
     thumbs.append(b)

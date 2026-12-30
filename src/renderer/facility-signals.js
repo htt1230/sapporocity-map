@@ -37,7 +37,8 @@ export function facilitySignals(mats, preview = false) {
   }) : metal(0xb4b2ac, 0.85, 0.05)
   function signal(group, item, model, height, scale) {
     const arm = item.arm ?? 0
-    const mastZ = -(item.mountZ ?? (arm ? 0.246 : 0))
+    const mastZ = -(item.mountZ ?? (arm ? 0.246 : model.postDepth??0))
+    group.userData.postZ=mastZ
     const walk = item.kind === 'pedestrian'
     const mast = new T.Group()
     mast.position.set(-arm, 0, mastZ)
@@ -57,9 +58,10 @@ export function facilitySignals(mats, preview = false) {
           rod(mast, steel, [arm, y, -mastZ - 0.085], [arm, height + dy * 0.76, -mastZ - 0.085], 0.025 * scale)
         }
       } else {
-        buildArm(mast, arm, null, height)
+        buildArm(mast, arm, model.locality, height)
       }
     }
+    if (model.mountOnly) return
     if (model.object) {
       const head = model.object.clone(true)
       head.position.set(0, height, 0)

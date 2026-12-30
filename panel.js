@@ -37,7 +37,13 @@ function applyProfile(data, profile) {
 export function restoreSettings(data) {
   const defaults = settingsProfile(data)
   try {
-    applyProfile(data, JSON.parse(localStorage.getItem(settingsKey)))
+    const saved=JSON.parse(localStorage.getItem(settingsKey))
+    const d=saved?.settings?.display
+    // Adopt the new pavement defaults only for a complete, untouched legacy set.
+    if(d?.roughness===1 && d.reflection===.18 && d.wetReflection===.25 && d.wetRoughness===.82){
+      for(const k of ['roughness','reflection','wetReflection','wetRoughness'])delete d[k]
+    }
+    applyProfile(data,saved)
   } catch {
     // Storage can be disabled and previously saved JSON can be malformed.
   }
@@ -232,7 +238,7 @@ export function panel(data, defaults, updateModel) {
           '種類',
           ['雨水桝・普通目', '雨水桝・細目', '並列スリット型', '横断側溝型', '集水桝型', 'コンクリート蓋', '鋳鉄蓋・長穴3列'],
         ],
-        ['finish', '金属の色', ['種類に合わせる', '茶色・さび', '銀色・めっき']],
+        ['finish', '金属の色', ['標準・さび鉄', '茶色・さび', '銀色・めっき']],
         ['width', '幅', 0.25, 0.65, 0.01, 'mm'],
         ['length', '長さ', 0.35, 1.2, 0.01, 'mm'],
         ['thickness', '蓋の厚さ', 0.02, 0.09, 0.005, 'mm'],
@@ -259,8 +265,8 @@ export function panel(data, defaults, updateModel) {
         ['normals', 'Normal Map'],
         ['normal', '法線強度', 0, 1.5, 0.01],
         ['roughness', '粗さ', 0.2, 1, 0.01],
-        ['reflection', '環境反射', 0, 1, 0.01],
-        ['wetReflection', '雨天時の反射', 0, 1, 0.01],
+        ['reflection', '乾燥時の環境反射', 0, 1, 0.01],
+        ['wetReflection', '雨天時の環境反射', 0, 1, 0.01],
         ['wetRoughness', '雨天時の粗さ', 0.5, 1, 0.01],
         ['scale', 'テクスチャ倍率', 0.5, 2, 0.05],
       ],

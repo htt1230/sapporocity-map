@@ -75,7 +75,7 @@ export function finishes(){
   const board=relief('board',.95,.45),brick=relief('brick',.98,.57)
   const base=relief('concrete',1,.48),tin=relief('tin',.69,.46,.32)
   const timber=relief('timber',.89,.39),gravel=relief('gravel',1,.74),slab=relief('slab',.96,.38)
-  const glass=new T.MeshStandardMaterial({metalness:.31,roughness:.17,envMapIntensity:1.7})
+  const glass=new T.MeshStandardMaterial({metalness:0,roughness:.14,envMapIntensity:1.15})
   // Each window has an opaque internal layer behind the reflection. No
   // transparency sorting between rooms. Creases soften with distance.
   // Procedural evening light. Position gives a stable mix of lit and dark
@@ -84,12 +84,31 @@ export function finishes(){
   glass.userData.dusk=dusk
   glass.onBeforeCompile=shader=>{
     shader.uniforms.dusk=dusk
-    const common='varying vec2 pane; varying float lampSeed;\n'
-    shader.vertexShader=common+shader.vertexShader.replace('#include <uv_vertex>',`
+    const common=`
+      varying vec2 pane;
+      varying vec2 paneSize;
+      varying vec3 sight;
+      varying float lights;
+      varying float lampSeed;
+    `
+    shader.vertexShader=common+'attribute float sashLights;\n'+shader.vertexShader.replace('#include <uv_vertex>',`
       #include <uv_vertex>
       pane=uv;
+      paneSize=vec2(1.);
+      sight=vec3(0.,0.,1.);
+      lights=0.;
       lampSeed=0.;
       #ifdef USE_INSTANCING
+        // BoxGeometry UV axes change on the return lights. Resolve them
+        // in metres and interpolate the eye ray in the face basis.
+        mat4 frame=modelMatrix*instanceMatrix;
+        vec3 eye=isOrthographic ? vec3(viewMatrix[0].z,viewMatrix[1].z,viewMatrix[2].z)
+                                : cameraPosition-(frame*vec4(position,1.)).xyz;
+        vec3 u=mat3(frame)*(abs(normal.y)>.5 ? vec3(1.,0.,0.) : vec3(normal.z,0.,-normal.x));
+        vec3 v=mat3(frame)*(abs(normal.y)>.5 ? vec3(0.,0.,-normal.y) : vec3(0.,1.,0.));
+        paneSize=vec2(length(u),length(v));
+        sight=vec3(dot(normalize(u),eye),dot(normalize(v),eye),dot(normalize(mat3(frame)*normal),eye));
+        lights=sashLights;
         vec3 p=fract(instanceMatrix[3].xyz*vec3(.107,.197,.131));
         p+=dot(p,p.yzx+33.33);
         if(length(instanceMatrix[1].xyz)<2.1 && length(instanceMatrix[2].xyz)<.09)
@@ -98,12 +117,33 @@ export function finishes(){
     `)
     shader.fragmentShader=common+'uniform float dusk;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
       #include <color_fragment>
-      float shade=smoothstep(0.,.18,min(min(pane.x,1.-pane.x),min(pane.y,1.-pane.y)));
-      float pleat=cos(pane.x*86.+.25*sin(pane.y*5.))*(1.-smoothstep(.015,.08,fwidth(pane.x)));
-      float openness=smoothstep(.09,.18,diffuseColor.g);
-      float fabric=smoothstep(.31,.39,abs(pane.x-.5)+.03*pleat+openness*.42);
-      diffuseColor.rgb=mix(diffuseColor.rgb*.55,vec3(.31,.3,.26)*(.69+pleat*.16),fabric*.73);
-      diffuseColor.rgb*=.58+.42*shade;
+      vec2 edge=min(pane,1.-pane)*paneSize;
+      float inset=min(edge.x,edge.y);
+      if(lights>1.5){
+        float bar=clamp(floor(pane.x*lights+.5),1.,lights-1.);
+        inset=min(inset,abs(pane.x-bar/lights)*paneSize.x-.0265);
+      }
+      float aa=max(.001,.5*fwidth(inset));
+      float seal=smoothstep(.009-aa,.009+aa,inset);
+      float shade=smoothstep(0.,.064+aa,inset);
+      // Estimated interior layer, not an observation of the occupants.
+      vec2 shift=.065*clamp(sight.xy/max(.001,sight.z),vec2(-2.),vec2(2.));
+      vec2 inside=(pane-.5)*paneSize-shift;
+      float phase=inside.x*48.+.35*sin(inside.y*3.+inside.x*2.)+
+                  1.65*sin(inside.x*8.)+.35*sin(inside.x*19.);
+      float pleat=(cos(phase)-.28*cos(phase*2.))*(1.-smoothstep(.8,3.,fwidth(phase)));
+      float recess=smoothstep(.0,.24,(.5-pane.y)*paneSize.y+shift.y);
+      float drape=.53+.09*pleat+.09*recess-.075*cos(inside.x*6.);
+      float closed=smoothstep(.09,.18,diffuseColor.g);
+      float fabric=lights>0. ? smoothstep(.31,.39,abs(inside.x)/paneSize.x+.022*pleat+closed*.43) : 0.;
+      diffuseColor.rgb=mix(diffuseColor.rgb*.66,vec3(.22,.21,.19)*drape,fabric*.76);
+      diffuseColor.rgb*=mix(.19,1.,seal)*(.5+.5*shade);
+      float grazing=pow(1.-clamp(normalize(sight).z,0.,1.),4.);
+      diffuseColor.rgb*=1.-.65*grazing;
+    `).replace('#include <aomap_fragment>',`
+      #include <aomap_fragment>
+      // The gasket and the frame also shade reflections on the pane.
+      reflectedLight.indirectSpecular*=mix(.15,1.,seal)*(.63+.37*shade);
     `).replace('#include <emissivemap_fragment>',`
       #include <emissivemap_fragment>
       float lit=smoothstep(.54,.95,lampSeed+.36*(dusk-1.));
@@ -114,6 +154,23 @@ export function finishes(){
   for(const m of [board,brick,tin,base,gravel,slab])m.vertexColors=true
   const paving=base.clone(),block=base.clone(),seam=tin.clone()
   block.vertexColors=seam.vertexColors=false
+  // One concrete/wood/sheet sample spans 1 m on every face, regardless
+  // of the dimension of a fence block, a step or an entrance surround.
+  for(const trim of [block,timber,seam]){
+    trim.onBeforeCompile=shader=>{
+      shader.vertexShader=shader.vertexShader.replace('#include <uv_vertex>',`
+        #include <uv_vertex>
+        #ifdef USE_INSTANCING
+          vec3 sizeM=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),
+                          length(instanceMatrix[2].xyz));
+          vec2 scaleM=abs(normal.x)>.5 ? sizeM.zy : (abs(normal.y)>.5 ? sizeM.xz : sizeM.xy);
+          vMapUv*=scaleM;
+          vNormalMapUv*=scaleM;
+          vRoughnessMapUv*=scaleM;
+        #endif
+      `)
+    }
+  }
   const aluminum=new T.MeshStandardMaterial({roughness:.53,metalness:.38})
   return {board,brick,base,paving,tin,timber,gravel,slab,glass,block,seam,aluminum}
 }

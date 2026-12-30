@@ -1,0 +1,716 @@
+[
+  {
+    "version": 1,
+    "id": "sapporocity-issue-2026-12-27T06-45-07-135Z-a4abd2d6",
+    "capturedAt": "2026-12-27T06:45:07.135Z",
+    "mode": "ジャンプ",
+    "fps": 58,
+    "clock": {
+      "date": "2026-09-09",
+      "time": "11:41",
+      "rate": 60,
+      "live": false,
+      "paused": true
+    },
+    "weather": {
+      "preset": 1,
+      "coverage": 0.32,
+      "density": 0.75,
+      "base": 1100,
+      "depth": 430,
+      "speed": 1,
+      "wind": 245,
+      "velocity": 4,
+      "kind": 0,
+      "simple": false
+    },
+    "display": {
+      "buildings": true,
+      "normals": true,
+      "normal": 1,
+      "roughness": 0.95,
+      "reflection": 0.18,
+      "wetReflection": 0.72,
+      "wetRoughness": 0.67,
+      "headBobAmount": 1,
+      "scale": 1,
+      "ao": true,
+      "shadow": true,
+      "grid": false,
+      "wire": false,
+      "headBob": true
+    },
+    "camera": {
+      "position": {
+        "lat": 43.156538562127245,
+        "lon": 141.38032733112195,
+        "x": -5.161,
+        "y": 2.11,
+        "z": 35.904
+      },
+      "direction": [
+        0.4678688799331308,
+        -0.5506310057209745,
+        -0.6913061599095048
+      ],
+      "quaternion": [
+        -0.2748204147829154,
+        -0.28075017304321276,
+        -0.0842576919716178,
+        0.9157257893596579
+      ],
+      "headingDeg": 40.39,
+      "projection": "PerspectiveCamera",
+      "fovDeg": 71.26372132139657,
+      "projectionMatrix": [
+        0.5951167591382338,
+        0,
+        0,
+        0,
+        0,
+        1.3951455159284603,
+        0,
+        0,
+        0,
+        0,
+        -1.000020000200002,
+        -1,
+        0,
+        0,
+        -0.024000240002400024,
+        0
+      ],
+      "viewport": [
+        1920,
+        819
+      ]
+    },
+    "target": {
+      "kind": "mesh",
+      "point": {
+        "lat": 43.15656044378061,
+        "lon": 141.380352850391,
+        "x": -3.368,
+        "y": 0,
+        "z": 33.255
+      },
+      "mesh": [
+        "district-takuhoku-6",
+        "road"
+      ],
+      "nearestRoad": {
+        "roadId": "legacy:arm:2",
+        "districtId": "takuhoku-junction",
+        "district": "拓北6・7条交差点と周辺",
+        "distanceM": 3.053,
+        "stationM": 33.273
+      },
+      "screen": {
+        "u": 0.5,
+        "v": 0.5
+      }
+    },
+    "category": "車道・交差点",
+    "reason": "道路に段差が生じている",
+    "image": "sapporocity-issue-2026-12-27T06-45-07-135Z-a4abd2d6.jpg",
+    "check": "grade",
+    "status": "fixed",
+    "fixedVersion": "road-join-v2"
+  },
+  {
+    "version": 1,
+    "id": "sapporocity-issue-2026-12-27T06-45-30-212Z-2d10a7d8",
+    "capturedAt": "2026-12-27T06:45:30.212Z",
+    "mode": "ダッシュ",
+    "fps": 50,
+    "clock": {
+      "date": "2026-09-09",
+      "time": "11:41",
+      "rate": 60,
+      "live": false,
+      "paused": true
+    },
+    "weather": {
+      "preset": 1,
+      "coverage": 0.32,
+      "density": 0.75,
+      "base": 1100,
+      "depth": 430,
+      "speed": 1,
+      "wind": 245,
+      "velocity": 4,
+      "kind": 0,
+      "simple": false
+    },
+    "display": {
+      "buildings": true,
+      "normals": true,
+      "normal": 1,
+      "roughness": 0.95,
+      "reflection": 0.18,
+      "wetReflection": 0.72,
+      "wetRoughness": 0.67,
+      "headBobAmount": 1,
+      "scale": 1,
+      "ao": true,
+      "shadow": true,
+      "grid": false,
+      "wire": false,
+      "headBob": true
+    },
+    "camera": {
+      "position": {
+        "lat": 43.15602895992854,
+        "lon": 141.3802726326178,
+        "x": -3.351,
+        "y": 1.642,
+        "z": 92.787
+      },
+      "direction": [
+        -0.1446157064542591,
+        -0.2466481057210745,
+        0.9582541465555687
+      ],
+      "quaternion": [
+        0.008113773249104232,
+        -0.9894752346377582,
+        -0.12402823895871572,
+        -0.07409401232903648
+      ],
+      "headingDeg": 194.882,
+      "projection": "PerspectiveCamera",
+      "fovDeg": 74.99788177079856,
+      "projectionMatrix": [
+        0.5559283505341515,
+        0,
+        0,
+        0,
+        0,
+        1.303275253999476,
+        0,
+        0,
+        0,
+        0,
+        -1.000020000200002,
+        -1,
+        0,
+        0,
+        -0.024000240002400024,
+        0
+      ],
+      "viewport": [
+        1920,
+        819
+      ]
+    },
+    "target": {
+      "kind": "mesh",
+      "point": {
+        "lat": 43.15597428718263,
+        "lon": 141.38025271610195,
+        "x": -4.291,
+        "y": 0.039,
+        "z": 99.015
+      },
+      "mesh": [
+        "road"
+      ],
+      "nearestRoad": {
+        "roadId": "legacy:arm:2",
+        "districtId": "takuhoku-junction",
+        "district": "拓北6・7条交差点と周辺",
+        "distanceM": 3.202,
+        "stationM": 99.056
+      },
+      "screen": {
+        "u": 0.5,
+        "v": 0.5
+      }
+    },
+    "category": "歩道・縁石",
+    "reason": "道路に段差、歩道の位置がおかしい",
+    "image": "sapporocity-issue-2026-12-27T06-45-30-212Z-2d10a7d8.jpg",
+    "check": "grade",
+    "status": "fixed",
+    "fixedVersion": "road-join-v2"
+  },
+  {
+    "version": 1,
+    "id": "sapporocity-issue-2026-12-27T06-46-59-537Z-898423b2",
+    "capturedAt": "2026-12-27T06:46:59.537Z",
+    "mode": "静止",
+    "fps": 60,
+    "clock": {
+      "date": "2026-09-09",
+      "time": "11:41",
+      "rate": 60,
+      "live": false,
+      "paused": true
+    },
+    "weather": {
+      "preset": 1,
+      "coverage": 0.32,
+      "density": 0.75,
+      "base": 1100,
+      "depth": 430,
+      "speed": 1,
+      "wind": 245,
+      "velocity": 4,
+      "kind": 0,
+      "simple": false
+    },
+    "display": {
+      "buildings": true,
+      "normals": true,
+      "normal": 1,
+      "roughness": 0.95,
+      "reflection": 0.18,
+      "wetReflection": 0.72,
+      "wetRoughness": 0.67,
+      "headBobAmount": 1,
+      "scale": 1,
+      "ao": true,
+      "shadow": true,
+      "grid": false,
+      "wire": false,
+      "headBob": true
+    },
+    "camera": {
+      "position": {
+        "lat": 43.15979165373384,
+        "lon": 141.37811636874227,
+        "x": -223.398,
+        "y": 1.65,
+        "z": -304.409
+      },
+      "direction": [
+        -0.8395448365579964,
+        -0.47311216799610645,
+        0.267075539693981
+      ],
+      "quaternion": [
+        -0.14398233775652186,
+        0.7828198108512312,
+        0.19689587702351544,
+        0.5724458435207214
+      ],
+      "headingDeg": 258.653,
+      "projection": "PerspectiveCamera",
+      "fovDeg": 85,
+      "projectionMatrix": [
+        0.465511282487361,
+        0,
+        0,
+        0,
+        0,
+        1.0913085010692714,
+        0,
+        0,
+        0,
+        0,
+        -1.000020000200002,
+        -1,
+        0,
+        0,
+        -0.024000240002400024,
+        0
+      ],
+      "viewport": [
+        1920,
+        819
+      ]
+    },
+    "target": {
+      "kind": "mesh",
+      "point": {
+        "lat": 43.15978679122462,
+        "lon": 141.37808315012353,
+        "x": -226.02,
+        "y": 0.172,
+        "z": -303.574
+      },
+      "mesh": [
+        "arterial-walk"
+      ],
+      "nearestRoad": {
+        "roadId": "barato-fukui-west",
+        "districtId": "barato-fukui-west",
+        "district": "茨戸福移通・西側延伸",
+        "distanceM": 10.446,
+        "stationM": 203.173
+      },
+      "screen": {
+        "u": 0.5,
+        "v": 0.5
+      }
+    },
+    "category": "歩道・縁石",
+    "reason": "歩道の位置がいきなり変わっている。茨戸福移通全域",
+    "image": "sapporocity-issue-2026-12-27T06-46-59-537Z-898423b2.jpg",
+    "check": "kerb",
+    "status": "fixed",
+    "fixedVersion": "road-join-v2"
+  },
+  {
+    "version": 1,
+    "id": "sapporocity-issue-2026-12-27T06-47-37-837Z-30c2ee85",
+    "capturedAt": "2026-12-27T06:47:37.837Z",
+    "mode": "静止",
+    "fps": 60,
+    "clock": {
+      "date": "2026-09-09",
+      "time": "11:41",
+      "rate": 60,
+      "live": false,
+      "paused": true
+    },
+    "weather": {
+      "preset": 1,
+      "coverage": 0.32,
+      "density": 0.75,
+      "base": 1100,
+      "depth": 430,
+      "speed": 1,
+      "wind": 245,
+      "velocity": 4,
+      "kind": 0,
+      "simple": false
+    },
+    "display": {
+      "buildings": true,
+      "normals": true,
+      "normal": 1,
+      "roughness": 0.95,
+      "reflection": 0.18,
+      "wetReflection": 0.72,
+      "wetRoughness": 0.67,
+      "headBobAmount": 1,
+      "scale": 1,
+      "ao": true,
+      "shadow": true,
+      "grid": false,
+      "wire": false,
+      "headBob": true
+    },
+    "camera": {
+      "position": {
+        "lat": 43.1599750519494,
+        "lon": 141.37567171811048,
+        "x": -422.995,
+        "y": 1.82,
+        "z": -302.917
+      },
+      "direction": [
+        -0.821064679842104,
+        -0.4731121679961052,
+        0.31940204759802077
+      ],
+      "quaternion": [
+        -0.1377097159406715,
+        0.8004605286549424,
+        0.20133289376113317,
+        0.5475071160183748
+      ],
+      "headingDeg": 255.043,
+      "projection": "PerspectiveCamera",
+      "fovDeg": 85,
+      "projectionMatrix": [
+        0.465511282487361,
+        0,
+        0,
+        0,
+        0,
+        1.0913085010692714,
+        0,
+        0,
+        0,
+        0,
+        -1.000020000200002,
+        -1,
+        0,
+        0,
+        -0.024000240002400024,
+        0
+      ],
+      "viewport": [
+        1920,
+        819
+      ]
+    },
+    "target": {
+      "kind": "mesh",
+      "point": {
+        "lat": 43.159967930151936,
+        "lon": 141.37563517009173,
+        "x": -425.859,
+        "y": 0.17,
+        "z": -301.804
+      },
+      "mesh": [
+        "district-takuhoku-7-8",
+        "walk"
+      ],
+      "nearestRoad": {
+        "roadId": "gsi-141375571-43159880-141375600-43160074",
+        "districtId": "takuhoku-7-8",
+        "district": "拓北7・8条（拡張）",
+        "distanceM": 4.105,
+        "stationM": 10.324
+      },
+      "screen": {
+        "u": 0.5,
+        "v": 0.5
+      }
+    },
+    "category": "歩道・縁石",
+    "reason": "道路に面しているのに、歩道がある。",
+    "image": "sapporocity-issue-2026-12-27T06-47-37-837Z-30c2ee85.jpg",
+    "check": "street",
+    "status": "fixed",
+    "fixedVersion": "road-join-v2"
+  },
+  {
+    "version": 1,
+    "id": "sapporocity-issue-2026-12-27T06-49-04-069Z-383fe206",
+    "capturedAt": "2026-12-27T06:49:04.069Z",
+    "mode": "静止",
+    "fps": 60,
+    "clock": {
+      "date": "2026-09-09",
+      "time": "11:41",
+      "rate": 60,
+      "live": false,
+      "paused": true
+    },
+    "weather": {
+      "preset": 1,
+      "coverage": 0.32,
+      "density": 0.75,
+      "base": 1100,
+      "depth": 430,
+      "speed": 1,
+      "wind": 245,
+      "velocity": 4,
+      "kind": 0,
+      "simple": false
+    },
+    "display": {
+      "buildings": true,
+      "normals": true,
+      "normal": 1,
+      "roughness": 0.95,
+      "reflection": 0.18,
+      "wetReflection": 0.72,
+      "wetRoughness": 0.67,
+      "headBobAmount": 1,
+      "scale": 1,
+      "ao": true,
+      "shadow": true,
+      "grid": false,
+      "wire": false,
+      "headBob": true
+    },
+    "camera": {
+      "position": {
+        "lat": 43.15996312568917,
+        "lon": 141.3750953301506,
+        "x": -469.381,
+        "y": 1.658,
+        "z": -296.46
+      },
+      "direction": [
+        -0.6291949195750267,
+        -0.7208451574461072,
+        -0.2906819777135703
+      ],
+      "quaternion": [
+        0.3300068987935528,
+        -0.4957362785714564,
+        -0.2110624951420179,
+        -0.7751087743028141
+      ],
+      "headingDeg": 301.096,
+      "projection": "PerspectiveCamera",
+      "fovDeg": 80,
+      "projectionMatrix": [
+        0.5083573918409677,
+        0,
+        0,
+        0,
+        0,
+        1.19175359259421,
+        0,
+        0,
+        0,
+        0,
+        -1.000020000200002,
+        -1,
+        0,
+        0,
+        -0.024000240002400024,
+        0
+      ],
+      "viewport": [
+        1920,
+        819
+      ]
+    },
+    "target": {
+      "kind": "mesh",
+      "point": {
+        "lat": 43.159969710323594,
+        "lon": 141.37508036402866,
+        "x": -470.67,
+        "y": 0.181,
+        "z": -297.056
+      },
+      "mesh": [
+        "district-takuhoku-7-8",
+        "walk"
+      ],
+      "nearestRoad": {
+        "roadId": "gsi-141374973-43159941-141375571-43159880",
+        "districtId": "takuhoku-7-8",
+        "district": "拓北7・8条（拡張）",
+        "distanceM": 4.399,
+        "stationM": 8.167
+      },
+      "screen": {
+        "u": 0.5,
+        "v": 0.5
+      }
+    },
+    "category": "歩道・縁石",
+    "reason": "歩道の下に車道？が見えている",
+    "image": "sapporocity-issue-2026-12-27T06-49-04-069Z-383fe206.jpg",
+    "check": "lot",
+    "probe": [
+      -470.989,
+      -296.293
+    ],
+    "status": "fixed",
+    "fixedVersion": "road-join-v2"
+  },
+  {
+    "version": 2,
+    "id": "sapporocity-issue-2026-12-27T11-24-43-486Z-89eedef6",
+    "capturedAt": "2026-12-27T11:24:43.486Z",
+    "status": "fixed",
+    "fixedVersion": "road-join-v3",
+    "mode": "静止",
+    "fps": 60,
+    "clock": {
+      "date": "2026-09-09",
+      "time": "11:41",
+      "rate": 60,
+      "live": false,
+      "paused": true
+    },
+    "weather": {
+      "preset": 1,
+      "coverage": 0.32,
+      "density": 0.75,
+      "base": 1100,
+      "depth": 430,
+      "speed": 1,
+      "wind": 245,
+      "velocity": 4,
+      "kind": 0,
+      "simple": false
+    },
+    "display": {
+      "buildings": true,
+      "normals": true,
+      "normal": 1,
+      "roughness": 0.95,
+      "reflection": 0.18,
+      "wetReflection": 0.72,
+      "wetRoughness": 0.67,
+      "headBobAmount": 1,
+      "scale": 1,
+      "ao": true,
+      "shadow": true,
+      "grid": false,
+      "wire": false,
+      "headBob": true
+    },
+    "camera": {
+      "position": {
+        "lat": 43.15966784368957,
+        "lon": 141.37959122731712,
+        "x": -102.82,
+        "y": 1.65,
+        "z": -303.851
+      },
+      "direction": [
+        0.8780368034028687,
+        -0.4097256250810024,
+        0.2473383998129975
+      ],
+      "quaternion": [
+        -0.1264785403597919,
+        -0.7795334365727715,
+        -0.16702926112591676,
+        0.5902813109198287
+      ],
+      "headingDeg": 112.032,
+      "projection": "PerspectiveCamera",
+      "fovDeg": 85,
+      "projectionMatrix": [
+        0.465511282487361,
+        0,
+        0,
+        0,
+        0,
+        1.0913085010692714,
+        0,
+        0,
+        0,
+        0,
+        -1.000020000200002,
+        -1,
+        0,
+        0,
+        -0.024000240002400024,
+        0
+      ],
+      "viewport": [
+        1920,
+        819
+      ]
+    },
+    "target": {
+      "kind": "mesh",
+      "meshId": "10ffb5bf-a11c-4cf6-a44c-ffbec0a51579",
+      "generator": "arterial.js",
+      "point": {
+        "lat": 43.15965546724511,
+        "lon": 141.3796331536756,
+        "x": -99.284,
+        "y": 0,
+        "z": -302.855
+      },
+      "mesh": [
+        "arterial-road"
+      ],
+      "face": 1477,
+      "roadId": "barato-fukui-west",
+      "nearestRoad": {
+        "roadId": "barato-fukui-west",
+        "districtId": "barato-fukui-west",
+        "district": "茨戸福移通・西側延伸",
+        "distanceM": 10.558,
+        "stationM": 76.433
+      },
+      "screen": {
+        "u": 0.5,
+        "v": 0.5
+      }
+    },
+    "category": "歩道・縁石",
+    "reason": "歩道が2本になってる？道路幅が明らかにおかしい気がします。",
+    "image": "sapporocity-issue-2026-12-27T11-24-43-486Z-89eedef6.jpg",
+    "check": "frontage",
+    "referenceWidth": 5.01
+  }
+]

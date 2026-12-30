@@ -1,0 +1,23 @@
+{
+  "view_id": "拓北駅1番ホーム東端",
+  "reference_id": "platformPhoto",
+  "coordinate_system": "map XYZ metres, Y up, XYZ Euler",
+  "position": [
+    149.45,
+    3.04,
+    144.96
+  ],
+  "rotation_deg_xyz": [
+    -4.706703825228384,
+    78.68115789032039,
+    4.61555864990833
+  ],
+  "vertical_fov_deg": 49,
+  "focal_length_mm": null,
+  "resolution": [
+    980,
+    510
+  ],
+  "lighting": "晴天、正午",
+  "capture_notes": "実写2017年、カメラと画角は近似"
+}

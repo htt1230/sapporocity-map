@@ -100,6 +100,14 @@ const skyColor = `
   gl_FragColor = vec4(skyLight,1.);
 `
 
+// Surface water follows elapsed real seconds, independently of the solar clock.
+// Starting in rain loads an already wet street. Subsequent changes are continuous.
+export function surfaceWater(current,target,seconds) {
+  if(current==null)return target
+  const step=Math.max(0,seconds)*(target>current?1/10:1/105)
+  return current<target ? Math.min(target,current+step) : Math.max(target,current-step)
+}
+
 export function atmosphere(renderer, scene, data, mats, sun, plane, signFace, updateStreetLights) {
   const sky = new Sky()
   sky.scale.setScalar(900)
@@ -164,6 +172,8 @@ export function atmosphere(renderer, scene, data, mats, sun, plane, signFace, up
     previousMinute,
     fogDensity,
     lastCloudFrame = 0
+  const hasPavement=!!(mats.road && mats.walk && mats.line)
+  let water,appliedWater
   function setTime() {
     const c = data.clock
     instant = c.live ? Date.now() : Date.parse(c.date + 'T' + c.time + ':00+09:00')
@@ -184,10 +194,22 @@ export function atmosphere(renderer, scene, data, mats, sun, plane, signFace, up
       const wind = direction(w.wind + 180, data.bearing)
       shared.drift.value.addScaledVector(new T.Vector2(wind.x, wind.z), dt * w.speed * w.velocity)
     }
+    let pavementChanged=false
+    if(hasPavement){
+      const target=presets[w.preset][8]
+      water=surfaceWater(water,target,dt)
+      // Quantize updates to avoid forcing a full redraw for every tiny step.
+      if(force || appliedWater==null || Math.abs(water-appliedWater)>=.002 ||
+          (water===target && appliedWater!==water)){
+        setPavement(mats,data.display,water)
+        appliedWater=water
+        pavementChanged=true
+      }
+    }
     // Cap idle cloud-only redraws. Walking and orbit input still draw every frame.
     if (!force && minute === previousMinute) {
       const now = performance.now()
-      if (!moving || now - lastCloudFrame < 1000 / 24) return false
+      if (!moving || now - lastCloudFrame < 1000 / 24) return pavementChanged
       lastCloudFrame = now
       return true
     }
@@ -212,7 +234,7 @@ export function atmosphere(renderer, scene, data, mats, sun, plane, signFace, up
       hm(times.sunrise) +
       '　日の入り ' +
       hm(times.sunset)
-    const [, , , , , beam, ambient, fog, wet, soft] = presets[w.preset]
+    const [, , , , , beam, ambient, fog, , soft] = presets[w.preset]
     const day = smooth(dir.y, -0.13, 0.07)
     const high = smooth(dir.y, 0, 0.45)
     const haze = Math.min(0.94, fog * 21)
@@ -242,7 +264,6 @@ export function atmosphere(renderer, scene, data, mats, sun, plane, signFace, up
     shared.daylight.value = day
     shared.haze.value = haze
     shared.simple.value = w.simple
-    setPavement(mats, data.display, wet)
     const key = [
       Math.floor(minute / 10),
       w.preset,
@@ -264,6 +285,7 @@ export function atmosphere(renderer, scene, data, mats, sun, plane, signFace, up
   return {
     update,
     setTime,
+    get wetness(){return water??0},
     get fogDensity() {
       return fogDensity
     },

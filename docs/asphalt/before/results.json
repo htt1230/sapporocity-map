@@ -1,0 +1,94 @@
+{
+  "noon": {
+    "road": [
+      132.74,
+      148.08,
+      0
+    ],
+    "roughness": 1,
+    "reflection": 0.18,
+    "sun": 3.8,
+    "exposure": 1.05,
+    "mask": 233632,
+    "diffuse": [
+      119.61,
+      134.5,
+      0
+    ],
+    "unitExposure": [
+      129.15,
+      144.29,
+      0
+    ]
+  },
+  "backlight": {
+    "road": [
+      92.4,
+      153.01,
+      0
+    ],
+    "roughness": 1,
+    "reflection": 0.18,
+    "sun": 3.8,
+    "exposure": 1.05,
+    "mask": 233632,
+    "diffuse": [
+      57.57,
+      67.92,
+      0
+    ],
+    "unitExposure": [
+      89.4,
+      149.87,
+      0
+    ]
+  },
+  "cloud": {
+    "road": [
+      85.35,
+      95.63,
+      0
+    ],
+    "roughness": 1,
+    "reflection": 0.18,
+    "sun": 1.1,
+    "exposure": 1.05,
+    "mask": 233632
+  },
+  "evening": {
+    "road": [
+      60.27,
+      69.13,
+      0
+    ],
+    "roughness": 1,
+    "reflection": 0.18,
+    "sun": 3.55,
+    "exposure": 1.05,
+    "mask": 233632
+  },
+  "night": {
+    "road": [
+      52.93,
+      83.55,
+      0
+    ],
+    "roughness": 1,
+    "reflection": 0.18,
+    "sun": 0,
+    "exposure": 1.9,
+    "mask": 233632
+  },
+  "rain": {
+    "road": [
+      54.3,
+      63,
+      0
+    ],
+    "roughness": 0.8325999999999999,
+    "reflection": 0.05445,
+    "sun": 0.65,
+    "exposure": 1.05,
+    "mask": 233632
+  }
+}

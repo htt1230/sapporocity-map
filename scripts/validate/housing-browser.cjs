@@ -94,7 +94,7 @@ try {
  console.log('start',await page.evaluate(()=>resCheck.state()))
 
  const prefix=process.env.LABEL||'review'
- assert.deepEqual(await page.evaluate(()=>resCheck.state().slice(0,2)),[132,true])
+ assert.deepEqual(await page.evaluate(()=>resCheck.state().slice(0,2)),[JSON.parse(fs.readFileSync('data/areas/takuhoku-7-2/housing.json')).houses.length,true])
  assert.equal(await page.evaluate(()=>resCheck.dusk()),0)
  assert.ok(await page.locator('#housing-progress').isVisible())
  const survey=JSON.parse(fs.readFileSync('data/areas/takuhoku-7-2/housing-survey.json'))

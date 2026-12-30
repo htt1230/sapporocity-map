@@ -1,0 +1,3406 @@
+{
+  "date": "2026-12-29",
+  "release": "ac257c31bffa8449e3d03f6a4d375bbc9dea047b56dd1707b55c9ac1cf3aea7f",
+  "file": "survey/sapporo/kita-ku/takuhoku/takuhoku-7-2-ridges-20261229.json",
+  "reason": "gsi-ridge-hypotheses-only",
+  "newCounts": {
+    "surveyedAtGround": 0,
+    "roofEstimates": 6,
+    "facadeUpdates": 0,
+    "groundComparisons": 0,
+    "verified": 0
+  },
+  "nextRoute": "25",
+  "requires": "利用許諾があり、壁面IDと撮影方位を照合できる道路側実写。棟と軒は妻側と平側の2方向。",
+  "sources": {
+    "gsi": "国土地理院 全国最新写真（シームレス）z18と基盤地図情報 BldAを加工",
+    "plateau": "https://www.geospatial.jp/ckan/dataset/plateau-01100-sapporo-shi-2020",
+    "tiles": {
+      "234019-96167": "83425ab6597458fd51cfe7e540e37509b601ed11ea81f79754884de5b0907d55",
+      "234020-96167": "94764b05310b4e3528b702433f68bec04ba20d102b76defe44ca8a67bcc2d6fa",
+      "234019-96166": "90a5084900c35ae1c6b483904bfc134ff143068c4306bdfddd55b840d6585a77",
+      "234020-96166": "bfd567a26c4bbef00a992db5d7bc539f0e19cb4cb6e4c10d35571c7acac4b458",
+      "234021-96167": "6badd9780949a838c02b8e6ff125aca62ba655e059e43e98f2e4af47015d5fa9",
+      "234021-96166": "c288c7a06372bab2be3aa508d9c6964add32e8ed24eae965b6f999415c52e2d2",
+      "234021-96168": "a54b7c8d268a429346fc9f014b0d5eda25eb9682a5026a6c5cb43c4b2607fb92",
+      "234022-96167": "93d144628a4fe27b597ec592671d531d48b4c678fe26128fc5910f1f89223768",
+      "234022-96166": "acf7b967b6bba740d7caae23bcd09b5b2cae93b06c6bc7ee3862daffe4f6c301",
+      "234022-96168": "ce957730dafacfa0d50ea6afabe48f9d7e6cf125cbff6fea3888d1ef19c52799"
+    },
+    "review": "data/areas/takuhoku-7-2/housing-roofs.json",
+    "method": "docs/district/roof-pilot/README.md"
+  },
+  "checks": {
+    "views": [
+      {
+        "name": "south",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=w4MMWD_3XUs0o7vzgqwpFw&heading=14&pitch=4&fov=90",
+        "pano": "w4MMWD_3XUs0o7vzgqwpFw",
+        "heading": 14,
+        "earlierHeadings": [
+          9.14,
+          300
+        ],
+        "ledgerDate": "2024-06",
+        "http": 200,
+        "panoInURL": true,
+        "chrome": "159.0.8154.113",
+        "controls": true,
+        "placeText": false,
+        "captureDateDisplayed": null,
+        "imageReviewed": false,
+        "modelSource": false
+      },
+      {
+        "name": "plaster",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=gvX8C-Fya17AoKyX7ysElg&heading=99&pitch=8&fov=90",
+        "pano": "gvX8C-Fya17AoKyX7ysElg",
+        "heading": 99,
+        "earlierHeadings": [
+          122.35
+        ],
+        "ledgerDate": "2024-06",
+        "http": 200,
+        "panoInURL": true,
+        "chrome": "159.0.8154.113",
+        "controls": true,
+        "placeText": false,
+        "captureDateDisplayed": null,
+        "imageReviewed": false,
+        "modelSource": false
+      },
+      {
+        "name": "fold",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=c6r2DTqrA3HqHVjjgSKFvg&heading=306&pitch=5&fov=86",
+        "pano": "c6r2DTqrA3HqHVjjgSKFvg",
+        "heading": 306,
+        "earlierHeadings": [
+          296.62
+        ],
+        "ledgerDate": "2024-06",
+        "http": 200,
+        "panoInURL": true,
+        "chrome": "159.0.8154.113",
+        "controls": true,
+        "placeText": false,
+        "captureDateDisplayed": null,
+        "imageReviewed": false,
+        "modelSource": false
+      }
+    ],
+    "protected": {
+      "samples/housing/glb/100.glb": "eedc7b4198e8021eb97bbaba559ba8de0063917d03cf5aa7aa5b75b901b31701",
+      "samples/housing/glb/101.glb": "141811338c1fdac9030e0c2de2649af89f95a9ed0108053a9153792975073942",
+      "samples/housing/glb/102.glb": "b84e641b8f381ceaa2898109ef6dd56c9a1fe0f0f61fe98dda6e263c0aa66444",
+      "samples/housing/glb/103.glb": "0563ddb1aee7353885924044116c8d222fe71b41bc63fbee561c4b4783635dc0",
+      "samples/housing/glb/104.glb": "964cba8354a7771f3387725112aae589321820dc5e957301bd9aaafa27e3b85e",
+      "samples/housing/glb/105.glb": "84b3c9a0c1f425216463722a75a6c85e99f7fd196755a1047affb2c95a0a3de2",
+      "samples/housing/glb/106.glb": "7c312a4260d9c4da5782a64fc766cca5150b299584fd46013a7f49c5a02f01ec",
+      "samples/housing/glb/107.glb": "a12761576ce8bdc5773586e896914e1f9d94fd709a6b04a4788addf89c22916f",
+      "samples/housing/glb/108.glb": "668dcc3b1f68da0e528247b5b8f32fe7c7f3156067f6bcf12f783089681f3cd8",
+      "samples/housing/glb/109.glb": "d382beaaf4a4ae6fa48a74283e4eec98a44c92cb71218091e6ff7eece0e6380c",
+      "samples/housing/glb/110.glb": "860b7df35b31573174ed92212a472033426c765ca5b5e51a8fc4f69b0349b2a5",
+      "samples/housing/glb/111.glb": "a864d8e7b2d1c58747b43d477d63acf37f30a02811375f73f805a3f060ba4a11",
+      "samples/housing/glb/112.glb": "9c5527f62567ecc175bdea417fd6ffdb1f5507075348aa6b8df8921bcceac8d2",
+      "samples/housing/glb/113.glb": "c03ea133dd895ad5c6bc2635008b36b0deeb275d222a1e52d1b81ae6f7c52efd",
+      "samples/housing/glb/114.glb": "ce6c6f13593da2feff29301094d40306a01270b27e4e067675af4baaf0781f02",
+      "samples/housing/glb/115.glb": "b867c823a6172e94c58e5d05711b0150249ce82cf83c4700b98a8715f37027a7",
+      "samples/housing/glb/116.glb": "f8f9a951498ae9ba7da549bdd9892104a3e50856de969f11532c73d6c90b7756",
+      "samples/housing/glb/117.glb": "232c025891a63d3eb2e4c5416a93559b5fbbf3c80a671692a84ccc6fd51ab2cd",
+      "samples/housing/glb/118.glb": "41c2b5746d58704e3f1351bc3f1c98058774d1d3ac280917f885ea8d57906e3b",
+      "samples/housing/glb/119.glb": "eb670deb7820c206b2c5b98faf96c24fb5d0125c2c92f3394bcf91d41b8db836",
+      "samples/housing/glb/120.glb": "9f8b23181f34398d4b632eba8352a2ea9478e0504bb199068fb264158c760092",
+      "samples/housing/glb/121.glb": "8d9ee3f1c7131f80428d67b58d93b6047d24ea008c8833460339bc8c3b701754",
+      "samples/housing/glb/122.glb": "342fc2eaad2f491cf02105caaedfb38fdf4016bd9609a1e8d03cdfcb90227505",
+      "samples/housing/glb/123.glb": "fa556d06610f27b70abaee6f6c46e3c6e51a79cfebeb1c92ab21138c40053472",
+      "samples/housing/glb/124.glb": "2331a5c3e6d69df22007aa466a771e40bd828a72cdb01486d63654c90a65d6c7",
+      "samples/housing/glb/125.glb": "b81d8915631e483926033f3aa68c36c5d6be0549ee1ee9c9da15eade0d0340bc",
+      "samples/housing/glb/126.glb": "140d2a6e8c4d15d20e7d77ce9fe1abb644ca27d0f40b8b5c098d21e10a62f239",
+      "samples/housing/glb/127.glb": "b5d0b9ab9a5fa4bddb5aa1cb76fbb84729bffa78e3c4051cfccee3e45d3e2a6d",
+      "samples/housing/glb/128.glb": "31b9725248dddd4a8202ea8e75c597db45eda99e11a808246aad6e6dfa08bf23",
+      "samples/housing/glb/129.glb": "64fdf979ff3ed240a3690fba599443da6b9ba11ac04c5d45b896188e36911baf",
+      "samples/housing/glb/130.glb": "f0d39ff4861271d5aa2c06ae6cb9e256898d7e3dc844692546cc0d6b7c8e528c",
+      "samples/housing/glb/131.glb": "bdd6cc1d4b045c588eb5c7129d07e5a706e4cb82a278bc08d125210368174365",
+      "samples/housing/glb/132.glb": "d9d0ad56e05799e0fcc511419620add981b4d0030d327af002879c9a56d3d134",
+      "samples/housing/glb/133.glb": "742fca049c1a41d0bfe8eb7e47ec3af3b7fcf19641377318dc51ee29fba403a5",
+      "samples/housing/glb/006.glb": "e8a60f35083329ceed4721fb4831a6cbb5a39cdbdcabea9d18cd7e6a0937ed6f",
+      "samples/housing/glb/007.glb": "fcf65b056c1ab77d4e526fcefa42e3910b0802e3887caaf4bc40a276eec9f0ab",
+      "samples/housing/glb/008.glb": "3a5e0d77793e42b8f5c331d529d8598ec55b8ffd8616649c291c8eda66b22889",
+      "samples/housing/glb/009.glb": "f1e469e0cbcde0c9c3c873e7dbfd4f76550a685e740eb429ef71019a99405fc0",
+      "samples/housing/glb/010.glb": "bd001f8245cd259bf5bda34d859ec166ea57ac48b13fcfa630b305e14ea9098a",
+      "samples/housing/glb/011.glb": "7a0fe53c7c0b427c98029b2a3e6fa2d8df3100977f7551187dc357fef73869a0",
+      "samples/housing/glb/012.glb": "6c3fbf78c1041b26b874a03ff8d01ad5020ab4dbed2731a4c8e90fde5bdc8c96",
+      "samples/housing/glb/004.glb": "7e7ee0ef5769a4eb8dce8776ffaf19ec4a38958256f81907bbc185b46a05fdde",
+      "samples/housing/glb/013.glb": "f0627318a095791385b1171eea205aa23c3bbab51ee237af2ae3c4109966fa1b",
+      "samples/housing/glb/014.glb": "91986e54407413ba807e6eb9c83a938747a30fcd123c97cf73e7f3b2f5fe8b10",
+      "samples/housing/glb/015.glb": "918728882ad25f2312f402121171f73973b4271fd511085e7511fd53d82131c5",
+      "samples/housing/glb/003.glb": "ceeb0849656c3950fd9c3d52bd80cdcc0225c0c8df284f61e3bc3178e6f5a97b",
+      "samples/housing/glb/016.glb": "7141fc05505a052bee6b0cf69e798948c0f4170ac5fb6b2444aee3edbb87d647",
+      "samples/housing/glb/017.glb": "d05095843c7a28ef98ec2343b193981612f75914ef38a1ca74fdd8ae8293a87c",
+      "samples/housing/glb/018.glb": "48584e48231c1e97eac2c042eedbb968ba79f434a10e97ba5e7e8d2768eb3e8a",
+      "samples/housing/glb/019.glb": "ad46dd2cdb78a7f99a30fbeea23ab527437d3a6d13451a23495c4fbfde7fc7ca",
+      "samples/housing/glb/020.glb": "259f1d539d0fa987cab106e2a7ed9751c17405c4713dc7110b3530c227e05b33",
+      "samples/housing/glb/021.glb": "5af2eb6df17901ef84b05d1128816f0a54623aabf455a1fcbb57b496e8352afc",
+      "samples/housing/glb/022.glb": "88b7c0e69905029c1e690558dae0cca57386545364e60f1a032652022687ad1e",
+      "samples/housing/glb/023.glb": "bd6cc5de6b79219d49e60153978363dbf05599aff6bb9449804309ba41e46b04",
+      "samples/housing/glb/024.glb": "82e591ed5360386b746f6ee3e6d26f26ae1d63516a4956296d132696950a9cf6",
+      "samples/housing/glb/025.glb": "4eda448af5d8678bcb4d60c03a3a8621e356b416667d35e134e7b898e96b3b41",
+      "samples/housing/glb/026.glb": "9a1e80a135347b7bfe35e8e4eab254516d88519c46621fed32fc0c2968c78971",
+      "samples/housing/glb/027.glb": "93fcf199e948aac7f0e8c0e23d994a08955b2a3e1073c9cb11e4b12fb2d40275",
+      "samples/housing/glb/028.glb": "c0c417e35bc85c4912dcfabc9e4fd89abc9fce1850a9759ca4849971ba750ddd",
+      "samples/housing/glb/029.glb": "0024e94545178a958876428ee9920b9ba2ebc35660cbd7ad624d0516e0029d1c",
+      "samples/housing/glb/030.glb": "4076c8452345031ee1a94206afba6d158f81c7a6a0fdeaaa0d5ff1d87fc11083",
+      "samples/housing/glb/031.glb": "ec1bd8ab604985a244780dcdafe7ff67086dc2bc9cbc5b2785ffc4decd6da5c6",
+      "samples/housing/glb/032.glb": "b20b4d589fc0cd2f801bc52a475058f0684578f830e8cdac39f1e98e8db9a920",
+      "samples/housing/glb/033.glb": "a1dbb226d371cd0e1b3ce2f01a5efa1ee5da5454145c334067dd298c46763ff8",
+      "samples/housing/glb/034.glb": "4f5f84989d1d0a57530cd7d8eaa7f66ad98ebf48662485385b68029635676c5d",
+      "samples/housing/glb/035.glb": "ca334c7fe0140dfab9dd4c96a622b306ecd9b154ea452869bb08c11763a2bf8a",
+      "samples/housing/glb/036.glb": "eef8b704e18540d427fb5e7d341551d09c75605987554c4aa29d70fe32ba68d6",
+      "samples/housing/glb/037.glb": "ee0508c4af00ece71f0fce5ef68c468eab76b0117dda05fb37709307177eb7a1",
+      "samples/housing/glb/038.glb": "e98d805a4a9676cec5dd615d3c70567dc4005f4eb4e13d77713060bfbd32a7bd",
+      "samples/housing/glb/039.glb": "8f27a713acefb7389e6410fc823ed639171c563be749cbc67129fdb11a8eab05",
+      "samples/housing/glb/040.glb": "4d55ba357948cf71e72b171d3a8180d0b7906bfc25e25e7bf51734d354c88279",
+      "samples/housing/glb/041.glb": "dd65e2b67dc2d098e8b53a2de2afc263f4e93778416135bb7a857687b2850e16",
+      "samples/housing/glb/042.glb": "c52c6f25afa9f8a5799766334e7701eb036f9c931d59177250d673d9ac780fea",
+      "samples/housing/glb/043.glb": "6508e91cd409b667d73051bdd11079d372a0815525beb64ee9538a67bdae6ef2",
+      "samples/housing/glb/044.glb": "3062852270f5713c95904103a78732326cc140b1ef7f2a50dcf640f45c5956c6",
+      "samples/housing/glb/045.glb": "d6e11803921f4cbbbe666a19a36bb0fa152a1e209c3045fd0b19aef645cecc19",
+      "samples/housing/glb/046.glb": "e09012cfb643a9b7e9caee4ea1ad7b2f7867aba1962e4917468268fa0491af48",
+      "samples/housing/glb/047.glb": "ab6a5b742b9123c33f213441bb10a74145fd25019ed2c225bf88cadeafbefc46",
+      "samples/housing/glb/048.glb": "b7916ccb145d61e7bfd4411a2d218ee470d3ef58fa30683d3acb74035ed558bb",
+      "samples/housing/glb/049.glb": "fc3fb824f6e7eff16fb925638e9c439b5464bd6b29b87f955b26c321921d7e25",
+      "samples/housing/glb/050.glb": "5f0b08cd7e371dd6f269bb78d36909efd5b7ddc5126b90d83252a5ac73221c8d",
+      "samples/housing/glb/051.glb": "fe435501c635757c6c908e1b2a4f004f4b610337e0469626fad8a00325ae9cc6",
+      "samples/housing/glb/052.glb": "4e8d81bd1ec360ae537999ca7af497c0f842be29c8407d8438d3cb65b2564780",
+      "samples/housing/glb/053.glb": "5db29685bd3a2bca7eb849c99c28ae18738773c623f088f5d50f4ccc86fb99e2",
+      "samples/housing/glb/054.glb": "91b547b2fa19e4000e34eaba5c749c26f3788c4ad21279c3d0b16c3c96690fe6",
+      "samples/housing/glb/055.glb": "a8d1c27ae27e841f3fa33649743fc76089b46faaeb5f52cf303544919597e2c2",
+      "samples/housing/glb/056.glb": "3cf5687bcddc1c55270c183f87c5f4edbffbee81f4f6fbf83e5f0389578d8ba4",
+      "samples/housing/glb/057.glb": "b67bb8b9d15d6544afc38df344fd6e56de8c4c605296f5202715e660ad5b16c4",
+      "samples/housing/glb/058.glb": "00b224443f4221e50878bb0036b6fa9181a4ab94ba869ffcacaba65e33a8a01a",
+      "samples/housing/glb/059.glb": "637034cb585d6ccebd6cda529111f32fa9420660357b687a0100e24f63ffe704",
+      "samples/housing/glb/060.glb": "d902a66794f00caacbb540a68fbc6e93b06e36e35a2365f477cd93856d961244",
+      "samples/housing/glb/061.glb": "2927d11e62678e5c78d51700ef249f9afc7c716132e255d3a7defee6f98ae0e8",
+      "samples/housing/glb/062.glb": "b5384ad7585e6e79e87425f831e17c4103a412d1b4a63ae448db94fe67b301c3",
+      "samples/housing/glb/063.glb": "1840bd2973079a30800245c09ea00a6223732478df30ad8ba5f47bafba64c87c",
+      "samples/housing/glb/064.glb": "595cb1d33129398c922e41056d0d01484f85b9b9b999a59e5c6d88b75110cc95",
+      "samples/housing/glb/065.glb": "7d3133e24b44228e36efe7440b1142a1f1dfae5c8c0e2db980f457bd55975873",
+      "samples/housing/glb/005.glb": "937248627808ac794f4fbb89bc18b0b089d6f4f7dbdd3ea4e6b9b037def23a4a",
+      "samples/housing/glb/066.glb": "1a40351d2c1ac25a57c24c7c8a2d38407934619d872ade3210c4806784f64822",
+      "samples/housing/glb/067.glb": "974dbb9370429511b31745094947c74590d8729941e32d7e3719eb0420077a46",
+      "samples/housing/glb/068.glb": "f01e964152e11ad933c945a9382d1b5c68b4af5005166ce3edf277a5963d0735",
+      "samples/housing/glb/069.glb": "f03efb983e34d704c0e01b0e34fe3d7d6dcbe13a70ce294585ba65d6582484e7",
+      "samples/housing/glb/070.glb": "dbe4acea360957820219de2d9c6a4a8e4a4a50301e68f699bd9d8862eb122bc3",
+      "samples/housing/glb/071.glb": "6d844021c0a035b52b5672e2322c46dac94af0ddfd48347764809e7901820eb7",
+      "samples/housing/glb/072.glb": "4dcbdd3d591b4d90df0b9e19c44e4c77ef54a09481eafe500c14cfcbc8326fee",
+      "samples/housing/glb/073.glb": "c4214f2b0c424468054a442bf81a8f89bde0fc03365b36fea0392810c258f05c",
+      "samples/housing/glb/074.glb": "f78c0a88dbfd6dbe1f5f5f27944c8eff3f0e218d5cb27ea943f3297d2702c11c",
+      "samples/housing/glb/075.glb": "9994e9ca878b76d061919d92b45dd1fe733f7ceecfab123cdd06f00ab0c124d8",
+      "samples/housing/glb/076.glb": "a86cc4e3236eed5acb3696a22b4bc56c40ed03bb90b1ef0e073831d3089a0637",
+      "samples/housing/glb/002.glb": "8f0e97132096dc922c3864a6fed7a3f54337ea0267cd13f81ed1e92b9580b850",
+      "samples/housing/glb/077.glb": "ac55397c584165fa0992240658540147399878b811a5cab6d148796c343b6540",
+      "samples/housing/glb/078.glb": "0b214532f131006c34e6fbdd4a97f153a231d3b98406eab1e2816a33c30ec5b6",
+      "samples/housing/glb/079.glb": "cfeffe79abb85c64df4c58683c1ae2f1056ae69bd7764b8a8f6d51a35abb6b16",
+      "samples/housing/glb/080.glb": "103a73af0882699116e91fe21c24954181366d5fc6cf483640e0fe5dd4fb718f",
+      "samples/housing/glb/081.glb": "2df5987552a87c4490626f350ce05ee395f644d0dbfb7a9d6f0bfb222ef48964",
+      "samples/housing/glb/001.glb": "df9e154803c1aa913972a597bfd65f4d72d617cef2bc8a0678ae6e8554fdf986",
+      "samples/housing/glb/082.glb": "31f8b05a61548641351e7f14be58e4f78865796a73398861d91285e83b0d7845",
+      "samples/housing/glb/083.glb": "4af1731fff6cf7432bd5f627a1e6dfe05b862483e97f2715082fcbc00ede9c71",
+      "samples/housing/glb/084.glb": "c384599e3018b4afdcdf7123311dabc938ce22320ad50f7f5fe3c61be2e9e109",
+      "samples/housing/glb/085.glb": "800c594078b70ef00ebffc213c5a79ce08d60fb05763f6a5761031e231f50e4e",
+      "samples/housing/glb/086.glb": "8bb5405016bcc9b2834782ce0774356a048ab5cb77c296585305174d8aedb1fd",
+      "samples/housing/glb/087.glb": "6b3cb7320ae575bb9ca028bf76d270bca748a57d1c1b499574bab31bbb7991f1",
+      "samples/housing/glb/088.glb": "4bc378c0a8b1b6665ff362e5841563ca874983c0379a064ab5d6482f736bf709",
+      "samples/housing/glb/089.glb": "aba8dd8799e5106054d7ac724e935e19b61a1a203979027eb81348485d36b4fc",
+      "samples/housing/glb/090.glb": "128da687e6afe7c6a4b96adb2e437bb6b5a45a5c6a5df1c2d42a0f8c6ceab541",
+      "samples/housing/glb/091.glb": "0c6d2837220da13e72653ebd04da2c2868be3c2c43cfa575e2d8528a83beb7c4",
+      "samples/housing/glb/092.glb": "7133acfeebfb373aa9455a6da217b4cb74b2a61526b5b2a0b4ed99abe1ee2e06",
+      "samples/housing/glb/093.glb": "f2fb2a153a97cbfece17fc6172e2164d2cbb667d0354dc5fec253ee6707ed69e",
+      "samples/housing/glb/094.glb": "6fbabbfbf5496810df84819a82bfd7f0c42466636b8ca5a6caa6a6bfc0966c0c",
+      "samples/housing/glb/095.glb": "e0c59f6e3e22bed8c59094947fa52be0a8cf3186cf4345186908dfbf7266a060",
+      "samples/housing/glb/096.glb": "73ce8bf0ac4cc3c838d135815ae182428de45e1f9ec76763f4ce920c92ee5ebb",
+      "samples/housing/glb/097.glb": "9b79d47299385eebe2706f9e4e70d986c740ddd592899c26717ec89d686f7688",
+      "samples/housing/glb/098.glb": "b070e1d54622f9b1a12f1c2c3970635d100849cc332f481a33d14454d956be33",
+      "samples/housing/glb/099.glb": "a1be7b62ed347a64ab368afccb9ceade1a82c5db9177ecda3d51906793bffb23",
+      "data/areas/takuhoku-7-2/housing.json": "3eb49b8e2c38318c4413600637942eb0ad2716a6cb508499371d9df432a5d323",
+      "data/areas/takuhoku-7-2/housing-survey.json": "8dd97f0ca48535ee8d5b08e661fe6faecb37035811fac26c6c3bf3598c176d5e",
+      "data/areas/takuhoku-7-2/housing-observations.json": "e9d5a84e857092d309a617f7aa6f3d8b2bca39edb9a96838738d5d159e692d2d",
+      "data/areas/takuhoku-7-2/housing-approved.json": "a1d777c13b94d9ce31eb04599c48a026249f74d3a83315b6cf6ca7a5e4c98006",
+      "data/areas/takuhoku-7-2/housing-lod1.json": "b9846cbd0afc6903d3c89f92be61e189440bac1141674266b268e98d36d8c64c",
+      "data/areas/takuhoku-7-2/housing-roofs.json": "927e7511723262e0421d9448810d1cfce1b3eba244c3c15ac59efd4369bffd69",
+      "survey/sapporo/kita-ku/takuhoku/takuhoku-7-2-housing.json": "34c8d95da3f408bf755bf8789f40912caa7497a826ba071ad9bac9a5f1efb1d5"
+    },
+    "comparison": "orthographic aerial, synthetic lighting, colour only",
+    "inferred": [
+      "gable",
+      "ridge",
+      "rise",
+      "overhang",
+      "roof finish",
+      "trim"
+    ],
+    "unchanged": [
+      "wall",
+      "openings",
+      "doors",
+      "exterior"
+    ]
+  },
+  "buildings": {
+    "100": {
+      "id": "bldg_384e37b7-77e4-4f20-bb55-32ab387c36e9",
+      "fid": "20260625-50895-15534-s-25367",
+      "street": "gsi-141377384-43157929-141378529-43157832",
+      "next": {
+        "wall": "W0",
+        "heading": 6.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": {
+        "axis": 0,
+        "breaks": [
+          0.5375,
+          0.5375,
+          0.5625,
+          0.5375,
+          0.5375
+        ],
+        "color": "#7f919c",
+        "contrast": 68.8,
+        "error": 6.48,
+        "fid": "20260625-50895-15534-s-25367",
+        "first": [
+          127,
+          145,
+          156
+        ],
+        "height": 6.9,
+        "last": [
+          85,
+          105,
+          119
+        ],
+        "no": "100",
+        "overhang": 0.14,
+        "ring": [
+          [
+            -196.55858209049285,
+            -101.5495318369097
+          ],
+          [
+            -205.34779938811485,
+            -101.6153595750905
+          ],
+          [
+            -205.28998303424427,
+            -109.87064055076011
+          ],
+          [
+            -196.50837041949458,
+            -109.79153798912976
+          ]
+        ],
+        "rise": 1.656,
+        "sample": "#7e8e98",
+        "sourceToken": "507139632ab9a475032cb0cedcefb21ebac9f4452aed4a217295486eb02430c5",
+        "span": 8.79,
+        "split": 0.5375,
+        "status": "estimated",
+        "tiles": [
+          "234020-96167"
+        ],
+        "glb": "samples/housing/estimated/100.glb",
+        "sha256": "be2d63aa97ba40f677fc11f5ef6d201eee6e0222b0711c26009f96d8382d47cb",
+        "colourMAE": {
+          "before": 69.7,
+          "after": 7.45,
+          "sampleCount": 100
+        },
+        "streetBefore": "docs/district/roof-pilot/framed-before/100.jpg",
+        "streetAfter": "docs/district/roof-pilot/framed-after/100.jpg",
+        "groundPhotoCompared": false
+      }
+    },
+    "101": {
+      "id": "bldg_6ce6c4ed-d7f5-4110-b9f8-febb7ac51c42",
+      "fid": "20260625-50895-15534-s-25453",
+      "street": "gsi-141377314-43157540-141377384-43157929",
+      "next": {
+        "wall": "W1",
+        "heading": 96.6
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": {
+        "axis": 0,
+        "breaks": [
+          0.5625,
+          0.5375,
+          0.5625,
+          0.5625,
+          0.5375
+        ],
+        "color": "#87a5b0",
+        "contrast": 86.08,
+        "error": 7,
+        "fid": "20260625-50895-15534-s-25453",
+        "first": [
+          135,
+          165,
+          176
+        ],
+        "height": 7,
+        "last": [
+          86,
+          113,
+          128
+        ],
+        "no": "101",
+        "overhang": 0.14,
+        "ring": [
+          [
+            -247.68125972037137,
+            -59.78599455096494
+          ],
+          [
+            -256.5410111438386,
+            -59.85343924250344
+          ],
+          [
+            -256.49227851019765,
+            -68.02668516831959
+          ],
+          [
+            -247.62357815183026,
+            -67.96033921768428
+          ]
+        ],
+        "rise": 1.68,
+        "sample": "#85a2ab",
+        "sourceToken": "00f772b9bd7d772bbb6d7b71c07fb7e308520981622af8074dfe49730d9dad21",
+        "span": 8.86,
+        "split": 0.5625,
+        "status": "estimated",
+        "tiles": [
+          "234019-96167"
+        ],
+        "glb": "samples/housing/estimated/101.glb",
+        "sha256": "5fdd22aa8d43202a2596d234c32b33428bd6a2e46498df32b11b8fe94bddbdb1",
+        "colourMAE": {
+          "before": 54.28,
+          "after": 9.68,
+          "sampleCount": 100
+        },
+        "streetBefore": "docs/district/roof-pilot/framed-before/101.jpg",
+        "streetAfter": "docs/district/roof-pilot/framed-after/101.jpg",
+        "groundPhotoCompared": false
+      }
+    },
+    "102": {
+      "id": "bldg_015732f5-7255-42c5-9fa0-15f1e53747d9",
+      "fid": "20260625-50895-15534-s-25457",
+      "street": "gsi-141377314-43157540-141377848-43157491",
+      "next": {
+        "wall": "W0",
+        "heading": 6.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "103": {
+      "id": "bldg_d47f6b75-ac54-4c44-afc4-f216c628dce6",
+      "fid": "20260625-50895-15537-s-8658",
+      "street": "gsi-141377973-43158269-141378046-43158669",
+      "next": {
+        "wall": "W3",
+        "heading": 276.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "104": {
+      "id": "bldg_0e7fd3f5-5097-4b10-b6aa-235a345f450d",
+      "fid": "20260625-50895-15534-s-28241",
+      "street": "gsi-141377973-43158269-141378589-43158207",
+      "next": {
+        "wall": "W3",
+        "heading": 6.4
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5",
+        "W6",
+        "W7"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "105": {
+      "id": "bldg_da139c4a-e5a0-46ce-9783-c5e90d5e24a2",
+      "fid": "20260625-50895-15534-s-25366",
+      "street": "gsi-141380101-43158092-141380613-43158042",
+      "next": {
+        "wall": "W2",
+        "heading": 186.9
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "106": {
+      "id": "bldg_5604dfe1-b34c-4276-b3d0-236266eeeaa8",
+      "fid": "20260625-50895-15534-s-25410",
+      "street": "gsi-141376666-43157597-141376720-43157982",
+      "next": {
+        "wall": "W1",
+        "heading": 96.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "107": {
+      "id": "bldg_6842e2e0-dd0e-41b9-b64a-0b13f6e193f4",
+      "fid": "20260625-50895-15534-s-25490",
+      "street": "gsi-141378467-43157446-141379029-43157394",
+      "next": {
+        "wall": "W1",
+        "heading": 94.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": true,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "108": {
+      "id": "bldg_0666afc1-02fd-4080-bc8b-575cb8c3a962",
+      "fid": "20260625-50895-15534-s-25374",
+      "street": "gsi-141379029-43157394-141379163-43158181",
+      "next": {
+        "wall": "W1",
+        "heading": 96.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "109": {
+      "id": "bldg_0f3e7dae-8beb-4a54-9988-657283204bba",
+      "fid": "20260625-50895-15534-s-25415",
+      "street": "gsi-141377384-43157929-141378529-43157832",
+      "next": {
+        "wall": "W2",
+        "heading": 185.8
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "110": {
+      "id": "bldg_9b4c7b3e-766b-41da-b0a5-9bb7a33e3742",
+      "fid": "20260625-50895-15534-s-25412",
+      "street": "gsi-141379495-43157331-141379629-43158137",
+      "next": {
+        "wall": "W1",
+        "heading": 96.1
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "111": {
+      "id": "bldg_aa62aa80-7495-4c24-8fb1-6d2971d55749",
+      "fid": "20260625-50895-15537-s-8700",
+      "street": "gsi-141377973-43158269-141378046-43158669",
+      "next": {
+        "wall": "W3",
+        "heading": 276.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "112": {
+      "id": "bldg_23653691-194b-497c-91d0-07b16f38c0b8",
+      "fid": "20260625-50895-15534-s-27820",
+      "street": "gsi-141378467-43157446-141378529-43157832",
+      "next": {
+        "wall": "W1",
+        "heading": 276.1
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "113": {
+      "id": "bldg_a9c9ff75-b822-4f32-8377-ea04ee6519f3",
+      "fid": "20260625-50895-15534-s-25510",
+      "street": "gsi-141379495-43157331-141379629-43158137",
+      "next": {
+        "wall": "W1",
+        "heading": 96.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "114": {
+      "id": "bldg_b97ff15b-d977-4a3c-b015-e68691981ad5",
+      "fid": "20260625-50895-15534-s-25481",
+      "street": "gsi-141379495-43157331-141379629-43158137",
+      "next": {
+        "wall": "W1",
+        "heading": 96.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "115": {
+      "id": "bldg_c26035ed-cace-4dfb-99cc-40b85993b32a",
+      "fid": "20260625-50895-15537-s-8680",
+      "street": "gsi-141376783-43158356-141376837-43158764",
+      "next": {
+        "wall": "W1",
+        "heading": 96.6
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "116": {
+      "id": "bldg_42873103-b6db-4966-ae61-9c9589daa20d",
+      "fid": "20260625-50895-15534-s-25372",
+      "street": "gsi-141377384-43157929-141378529-43157832",
+      "next": {
+        "wall": "W0",
+        "heading": 6.8
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "117": {
+      "id": "bldg_e580ec60-311c-4d12-adc3-8e640a6e44ec",
+      "fid": "20260625-50895-15534-s-27785",
+      "street": "gsi-141379029-43157394-141379163-43158181",
+      "next": {
+        "wall": "W1",
+        "heading": 96.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "118": {
+      "id": "bldg_17707ae3-eaaf-492c-a24f-bb9ce5b02087",
+      "fid": "20260625-50895-15534-s-25362",
+      "street": "gsi-141377384-43157929-141378529-43157832",
+      "next": {
+        "wall": "W0",
+        "heading": 6.1
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5",
+        "W6",
+        "W7"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "119": {
+      "id": "bldg_202ec047-d6a4-4b5a-a7a8-fef08b894f24",
+      "fid": "20260625-50895-15534-s-25301",
+      "street": "gsi-141380101-43158092-141380613-43158042",
+      "next": {
+        "wall": "W0",
+        "heading": 6.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "120": {
+      "id": "bldg_77ac0b38-1e36-46c1-bbc5-02a59a89ac1d",
+      "fid": "20260625-50895-15534-s-25351",
+      "street": "gsi-141379629-43158137-141380101-43158092",
+      "next": {
+        "wall": "W2",
+        "heading": 186.8
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "121": {
+      "id": "bldg_7f44ac11-d135-4779-b11c-529349cc2210",
+      "fid": "20260625-50895-15537-s-8651",
+      "street": "gsi-141377462-43158721-141378046-43158669",
+      "next": {
+        "wall": "W2",
+        "heading": 186.8
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "122": {
+      "id": "bldg_1a5e2f6c-be9f-47f5-a9e5-019e3b58792b",
+      "fid": "20260625-50895-15534-s-25346",
+      "street": "gsi-141379163-43158181-141379629-43158137",
+      "next": {
+        "wall": "W2",
+        "heading": 186.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "123": {
+      "id": "bldg_5ea782c9-57e1-4f23-b1f1-d9aaba596f6d",
+      "fid": "20260625-50895-15537-s-8650",
+      "street": "gsi-141377462-43158721-141378046-43158669",
+      "next": {
+        "wall": "W2",
+        "heading": 186.8
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "124": {
+      "id": "bldg_6b0df769-9dde-4b8e-9e65-85ed7a24d0d5",
+      "fid": "20260625-50895-15534-s-25471",
+      "street": "gsi-141379029-43157394-141379163-43158181",
+      "next": {
+        "wall": "W1",
+        "heading": 96.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "125": {
+      "id": "bldg_4a0c0adf-1624-4560-9041-5da47aab4fc0",
+      "fid": "20260625-50895-15534-s-25452",
+      "street": "gsi-141379495-43157331-141379629-43158137",
+      "next": {
+        "wall": "W3",
+        "heading": 276.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "126": {
+      "id": "bldg_79b4cbd2-34b6-454d-9a80-4f3cae1f5b25",
+      "fid": "20260625-50895-15534-s-25295",
+      "street": "gsi-141378589-43158207-141379163-43158181",
+      "next": {
+        "wall": "W0",
+        "heading": 6.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "127": {
+      "id": "bldg_87ad8c6b-b7ad-4555-b097-6163ab510cc5",
+      "fid": "20260625-50895-15534-s-25530",
+      "street": "gsi-141377848-43157491-141378467-43157446",
+      "next": {
+        "wall": "W2",
+        "heading": 186.4
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "128": {
+      "id": "bldg_b9855246-4c6d-4c63-b50e-e2c2582da526",
+      "fid": "20260625-50895-15537-s-8638",
+      "street": "gsi-141376837-43158764-141377462-43158721",
+      "next": {
+        "wall": "W2",
+        "heading": 186.8
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "129": {
+      "id": "bldg_4b6b4418-e345-4307-bc53-2461e24f58e3",
+      "fid": "20260625-50895-15534-s-25395",
+      "street": "gsi-141379969-43157288-141380101-43158092",
+      "next": {
+        "wall": "W1",
+        "heading": 96.6
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "130": {
+      "id": "bldg_aefbecf7-f028-43f7-9d06-cd028e95f0b6",
+      "fid": "20260625-50895-15534-s-25276",
+      "street": "gsi-141379163-43158181-141379214-43158570",
+      "next": {
+        "wall": "W0",
+        "heading": 276.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "131": {
+      "id": "bldg_8459c819-496b-44be-b801-a738486c152d",
+      "fid": "20260625-50895-15534-s-25306",
+      "street": "gsi-141377973-43158269-141378589-43158207",
+      "next": {
+        "wall": "W2",
+        "heading": 186.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": {
+        "axis": 1,
+        "breaks": [
+          0.4625,
+          0.4125,
+          0.4375,
+          0.4375,
+          0.4625
+        ],
+        "color": "#be9992",
+        "contrast": 60.74,
+        "error": 6.99,
+        "fid": "20260625-50895-15534-s-25306",
+        "first": [
+          190,
+          153,
+          146
+        ],
+        "height": 7,
+        "last": [
+          154,
+          116,
+          114
+        ],
+        "no": "131",
+        "overhang": 0.14,
+        "ring": [
+          [
+            -209.99171716563774,
+            -122.21495410183243
+          ],
+          [
+            -218.1686675591365,
+            -122.2860978835884
+          ],
+          [
+            -218.1275074215301,
+            -128.7597050583783
+          ],
+          [
+            -209.94069167948766,
+            -128.70208355049195
+          ]
+        ],
+        "rise": 0.956,
+        "sample": "#a4807d",
+        "sourceToken": "4c7a0bff1de45e91fd937ccacc8c450ea7b85c8b655a5e3ac6d8392c204cfb0c",
+        "span": 6.47,
+        "split": 0.4375,
+        "status": "estimated",
+        "tiles": [
+          "234020-96166"
+        ],
+        "glb": "samples/housing/estimated/131.glb",
+        "sha256": "1249f59ccfbd5acee2047113f0e92705190d65abbe60dc4f4504a7f590e5b2ec",
+        "colourMAE": {
+          "before": 55.05,
+          "after": 8.93,
+          "sampleCount": 100
+        },
+        "streetBefore": "docs/district/roof-pilot/framed-before/131.jpg",
+        "streetAfter": "docs/district/roof-pilot/framed-after/131.jpg",
+        "groundPhotoCompared": false
+      }
+    },
+    "132": {
+      "id": "bldg_6f3880d3-3693-45a9-9e4c-d8e89f869b87",
+      "fid": "20260625-50895-15534-s-25339",
+      "street": "gsi-141378529-43157832-141378589-43158207",
+      "next": {
+        "wall": "W1",
+        "heading": 96.8
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "133": {
+      "id": "bldg_c51e4c32-dbd6-4c70-b027-adeca331a865",
+      "fid": "20260625-50895-15534-s-25316",
+      "street": "gsi-141380101-43158092-141380613-43158042",
+      "next": {
+        "wall": "W0",
+        "heading": 6.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "042": {
+      "id": "bldg_47092119-d677-4dff-96ad-1be467ef551f",
+      "fid": "20260625-50895-15534-s-25448",
+      "street": "gsi-141376666-43157597-141377314-43157540",
+      "next": {
+        "wall": "W0",
+        "heading": 6.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": true,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "011": {
+      "id": "bldg_4dd389ee-e767-439e-ad4b-81c87a04988f",
+      "fid": "20260625-50895-15534-s-25504",
+      "street": "gsi-141376666-43157597-141377314-43157540",
+      "next": {
+        "wall": "W2",
+        "heading": 186.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "006": {
+      "id": "bldg_14eeb8f0-6f2c-4847-92d3-70fcf937b75e",
+      "fid": "20260625-50895-15534-s-25535",
+      "street": "gsi-141376666-43157597-141377314-43157540",
+      "next": {
+        "wall": "W2",
+        "heading": 186.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "007": {
+      "id": "bldg_8beb86a4-6946-4961-a0fd-10e31a7c2e64",
+      "fid": "20260625-50895-15534-s-27801",
+      "street": "gsi-141379495-43157331-141379969-43157288",
+      "next": {
+        "wall": "W0",
+        "heading": 186.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "008": {
+      "id": "bldg_14a27b2a-0c28-4bf0-9987-9f1a0fdaf71a",
+      "fid": "20260625-50895-15534-s-25564",
+      "street": "gsi-141377781-43157095-141378964-43157003",
+      "next": {
+        "wall": "W1",
+        "heading": 95.2
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5",
+        "W6",
+        "W7",
+        "W8",
+        "W9"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "009": {
+      "id": "bldg_6fd7b44e-468c-4e99-bdb8-4c36b1a2f666",
+      "fid": "20260625-50895-15534-s-25567",
+      "street": "gsi-141379969-43157288-141380500-43157239",
+      "next": {
+        "wall": "W2",
+        "heading": 186.4
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "097": {
+      "id": "bldg_d347026d-fd55-4596-bb6f-153936f1ddff",
+      "fid": "20260625-50895-15534-s-27802",
+      "street": "gsi-141379969-43157288-141380500-43157239",
+      "next": {
+        "wall": "W1",
+        "heading": 186.8
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "010": {
+      "id": "bldg_1dfd59cb-5d56-455d-91dc-4559a1a719b6",
+      "fid": "20260625-50895-15534-s-27788",
+      "street": "gsi-141378467-43157446-141379029-43157394",
+      "next": {
+        "wall": "W6",
+        "heading": 5.8
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5",
+        "W6",
+        "W7"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": true,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "004": {
+      "id": "bldg_2135b92c-b642-4e7c-93c6-ce1cd28fbe17",
+      "fid": "20260625-50895-15534-s-25537",
+      "street": "gsi-141378467-43157446-141379029-43157394",
+      "next": {
+        "wall": "W2",
+        "heading": 185.6
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": true,
+      "archive": true,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "013": {
+      "id": "bldg_6a008fa9-9c21-4f87-9fa8-3250ae9aa142",
+      "fid": "20260625-50895-15537-s-8702",
+      "street": "gsi-141377431-43158304-141377973-43158269",
+      "next": {
+        "wall": "W0",
+        "heading": 6.8
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "012": {
+      "id": "bldg_f02e4eb4-46dc-45f9-bc2d-b398ab48d693",
+      "fid": "20260625-50895-15534-s-25309",
+      "street": "gsi-141377431-43158304-141377973-43158269",
+      "next": {
+        "wall": "W4",
+        "heading": 186.2
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "019": {
+      "id": "bldg_e1c52668-97dc-4084-90ce-b1a3df84cba3",
+      "fid": "20260625-50895-15534-s-25312",
+      "street": "gsi-141377431-43158304-141377973-43158269",
+      "next": {
+        "wall": "W2",
+        "heading": 186.8
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "014": {
+      "id": "bldg_f6873a29-7b87-4bee-8b02-51a7327f3012",
+      "fid": "20260625-50895-15534-s-25462",
+      "street": "gsi-141377314-43157540-141377848-43157491",
+      "next": {
+        "wall": "W0",
+        "heading": 6.8
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "045": {
+      "id": "bldg_ed5938ad-6729-4446-80de-a5a6f59f5c60",
+      "fid": "20260625-50895-15534-s-25364",
+      "street": "gsi-141377384-43157929-141377431-43158304",
+      "next": {
+        "wall": "W3",
+        "heading": 276.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "068": {
+      "id": "bldg_f054ee39-b984-423a-80a5-82082804e5cb",
+      "fid": "20260625-50895-15534-s-25353",
+      "street": "gsi-141377384-43157929-141377431-43158304",
+      "next": {
+        "wall": "W1",
+        "heading": 96.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "015": {
+      "id": "bldg_9d2c4957-174c-4518-a8ef-bc928db8fb88",
+      "fid": "20260625-50895-15534-s-25308",
+      "street": "gsi-141377384-43157929-141377431-43158304",
+      "next": {
+        "wall": "W1",
+        "heading": 97.3
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "001": {
+      "id": "bldg_af209944-3290-4c39-81a4-8968dd73697d",
+      "fid": "20260625-50895-15534-s-25503",
+      "street": "gsi-141379029-43157394-141379163-43158181",
+      "next": {
+        "wall": "W1",
+        "heading": 95.3
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": true,
+      "archive": true,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "003": {
+      "id": "bldg_8e74154a-362d-4ddf-ad10-3ddad9db9879",
+      "fid": "20260625-50895-15534-s-25441",
+      "street": "gsi-141379029-43157394-141379163-43158181",
+      "next": {
+        "wall": "W2",
+        "heading": 186.7
+      },
+      "missing": [
+        "W0",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": true,
+      "archive": true,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "061": {
+      "id": "bldg_724dbefa-1c28-417a-b63d-4a6ce7af7ac7",
+      "fid": "20260625-50895-15534-s-25371",
+      "street": "gsi-141379029-43157394-141379163-43158181",
+      "next": {
+        "wall": "W3",
+        "heading": 274.2
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "016": {
+      "id": "bldg_92cb8f0d-65fc-471a-a0cb-f42674ae0716",
+      "fid": "20260625-50895-15534-s-25527",
+      "street": "gsi-141380500-43157239-141380560-43157657",
+      "next": {
+        "wall": "W3",
+        "heading": 276.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "094": {
+      "id": "bldg_ca46abef-339a-433a-be91-a4f4355fe105",
+      "fid": "20260625-50895-15534-s-25498",
+      "street": "gsi-141380500-43157239-141380560-43157657",
+      "next": {
+        "wall": "W3",
+        "heading": 276.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "043": {
+      "id": "bldg_7f38aad1-f82f-42f2-b6a3-82c15a47a12f",
+      "fid": "20260625-50895-15534-s-25466",
+      "street": "gsi-141380500-43157239-141380560-43157657",
+      "next": {
+        "wall": "W5",
+        "heading": 276.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5",
+        "W6",
+        "W7"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "017": {
+      "id": "bldg_6b5adeb6-6ba2-45de-bac6-46f232b2bfac",
+      "fid": "20260625-50895-15534-s-25361",
+      "street": "gsi-141379629-43158137-141380101-43158092",
+      "next": {
+        "wall": "W2",
+        "heading": 186.8
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "072": {
+      "id": "bldg_98679f16-bb5a-4956-b91b-77852d531c7a",
+      "fid": "20260625-50895-15534-s-25296",
+      "street": "gsi-141379629-43158137-141380101-43158092",
+      "next": {
+        "wall": "W0",
+        "heading": 6.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "079": {
+      "id": "bldg_7b02811a-c306-4662-9bfe-de97ff541bb3",
+      "fid": "20260625-50895-15537-s-8699",
+      "street": "gsi-141379214-43158570-141379690-43158528",
+      "next": {
+        "wall": "W2",
+        "heading": 186.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "018": {
+      "id": "bldg_bb59d555-f31b-4330-a4b7-91f229c79c9a",
+      "fid": "20260625-50895-15537-s-8705",
+      "street": "gsi-141379214-43158570-141379690-43158528",
+      "next": {
+        "wall": "W2",
+        "heading": 186.8
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "020": {
+      "id": "bldg_f1ec209e-9605-410f-a492-22db8bbc05f4",
+      "fid": "20260625-50895-15534-s-25455",
+      "street": "gsi-141377314-43157540-141377384-43157929",
+      "next": {
+        "wall": "W3",
+        "heading": 276.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "051": {
+      "id": "bldg_7a6422e6-32ca-45fb-b90e-de8627e4e143",
+      "fid": "20260625-50895-15534-s-25341",
+      "street": "gsi-141379163-43158181-141379629-43158137",
+      "next": {
+        "wall": "W4",
+        "heading": 186.8
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "022": {
+      "id": "bldg_14712c7f-3ae8-43fa-b5f6-3c287f58edc6",
+      "fid": "20260625-50895-15534-s-25288",
+      "street": "gsi-141379163-43158181-141379629-43158137",
+      "next": {
+        "wall": "W2",
+        "heading": 6.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "021": {
+      "id": "bldg_ba45e1cb-8612-4ec2-9fde-a6281a81d961",
+      "fid": "20260625-50895-15534-s-25291",
+      "street": "gsi-141379163-43158181-141379629-43158137",
+      "next": {
+        "wall": "W0",
+        "heading": 6.8
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "082": {
+      "id": "bldg_203b45c4-12ef-492d-be28-ae9052135378",
+      "fid": "20260625-50895-15534-s-25523",
+      "street": "gsi-141379969-43157288-141380101-43158092",
+      "next": {
+        "wall": "W1",
+        "heading": 96.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "031": {
+      "id": "bldg_a1be477f-f4cd-433c-b362-bf058ee35a16",
+      "fid": "20260625-50895-15534-s-25514",
+      "street": "gsi-141379969-43157288-141380101-43158092",
+      "next": {
+        "wall": "W3",
+        "heading": 276.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "040": {
+      "id": "bldg_cf30db10-9bb7-4f9f-aa31-1f758ee5ab0e",
+      "fid": "20260625-50895-15534-s-25496",
+      "street": "gsi-141379969-43157288-141380101-43158092",
+      "next": {
+        "wall": "W1",
+        "heading": 96.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "069": {
+      "id": "bldg_ead09a63-b313-4731-9fb5-1891cce54fb0",
+      "fid": "20260625-50895-15534-s-25487",
+      "street": "gsi-141379969-43157288-141380101-43158092",
+      "next": {
+        "wall": "W3",
+        "heading": 276.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "023": {
+      "id": "bldg_3248f15b-0a40-4481-a068-925a7a30344d",
+      "fid": "20260625-50895-15534-s-25454",
+      "street": "gsi-141379969-43157288-141380101-43158092",
+      "next": {
+        "wall": "W3",
+        "heading": 276.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "039": {
+      "id": "bldg_154dda8a-fcac-42d2-88a5-9a44b3a5e72c",
+      "fid": "20260625-50895-15534-s-27781",
+      "street": "gsi-141379969-43157288-141380101-43158092",
+      "next": {
+        "wall": "W2",
+        "heading": 276
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "065": {
+      "id": "bldg_f3484e32-37b3-4417-9977-79646253517a",
+      "fid": "20260625-50895-15534-s-25428",
+      "street": "gsi-141379969-43157288-141380101-43158092",
+      "next": {
+        "wall": "W1",
+        "heading": 96.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "050": {
+      "id": "bldg_3ae77552-6047-4f71-8227-537b2c78f08e",
+      "fid": "20260625-50895-15534-s-25406",
+      "street": "gsi-141377384-43157929-141378529-43157832",
+      "next": {
+        "wall": "W2",
+        "heading": 186.8
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "085": {
+      "id": "bldg_5e9e4a5f-91a4-492d-b6cc-6883961b158c",
+      "fid": "20260625-50895-15534-s-25352",
+      "street": "gsi-141377384-43157929-141378529-43157832",
+      "next": {
+        "wall": "W0",
+        "heading": 6.8
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "044": {
+      "id": "bldg_58583d2d-4af5-4217-9ad2-66a0cb017f61",
+      "fid": "20260625-50895-15534-s-25407",
+      "street": "gsi-141377384-43157929-141378529-43157832",
+      "next": {
+        "wall": "W2",
+        "heading": 186.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "096": {
+      "id": "bldg_8a67b4f8-c6c2-442d-9071-4d605d4bc861",
+      "fid": "20260625-50895-15534-s-25356",
+      "street": "gsi-141377384-43157929-141378529-43157832",
+      "next": {
+        "wall": "W0",
+        "heading": 6.4
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "063": {
+      "id": "bldg_232bf154-9ea0-4301-8785-36ff038df48f",
+      "fid": "20260625-50895-15534-s-25426",
+      "street": "gsi-141377384-43157929-141378529-43157832",
+      "next": {
+        "wall": "W2",
+        "heading": 186.8
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": {
+        "axis": 1,
+        "breaks": [
+          0.5875,
+          0.5875,
+          0.5625,
+          0.5875,
+          0.6125
+        ],
+        "color": "#9daca9",
+        "contrast": 99.25,
+        "error": 5.96,
+        "fid": "20260625-50895-15534-s-25426",
+        "first": [
+          157,
+          172,
+          169
+        ],
+        "height": 9.6,
+        "last": [
+          94,
+          113,
+          120
+        ],
+        "no": "063",
+        "overhang": 0.14,
+        "ring": [
+          [
+            -207.36462199218917,
+            -74.44615289496943
+          ],
+          [
+            -217.4462638087934,
+            -74.54045456095005
+          ],
+          [
+            -217.38027710976192,
+            -82.82461095906366
+          ],
+          [
+            -207.2900162132623,
+            -82.73439588240704
+          ]
+        ],
+        "rise": 1.822,
+        "sample": "#9baca9",
+        "sourceToken": "db2e4607986326946c045d2a5b6552003eb746015fb2c1983ca75175a6f87991",
+        "span": 8.28,
+        "split": 0.5875,
+        "status": "estimated",
+        "tiles": [
+          "234020-96167"
+        ],
+        "glb": "samples/housing/estimated/063.glb",
+        "sha256": "beeb4df20c4774a58828ac7ce8a785d65aed67385460a80509c036dd3d3fb9bf",
+        "colourMAE": {
+          "before": 46.9,
+          "after": 11.53,
+          "sampleCount": 100
+        },
+        "streetBefore": "docs/district/roof-pilot/framed-before/063.jpg",
+        "streetAfter": "docs/district/roof-pilot/framed-after/063.jpg",
+        "groundPhotoCompared": false
+      }
+    },
+    "037": {
+      "id": "bldg_7ced6cd6-e1e7-4579-b476-fb115463488e",
+      "fid": "20260625-50895-15534-s-25419",
+      "street": "gsi-141377384-43157929-141378529-43157832",
+      "next": {
+        "wall": "W2",
+        "heading": 186.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "024": {
+      "id": "bldg_2311679a-5e50-429c-a1e8-06fedeefaef6",
+      "fid": "20260625-50895-15534-s-25430",
+      "street": "gsi-141377384-43157929-141378529-43157832",
+      "next": {
+        "wall": "W2",
+        "heading": 186.8
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "074": {
+      "id": "bldg_401f2d3e-3b9b-4e59-8407-a3ccbf4881f1",
+      "fid": "20260625-50895-15534-s-28575",
+      "street": "gsi-141377973-43158269-141378589-43158207",
+      "next": {
+        "wall": "W1",
+        "heading": 6.5
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5",
+        "W6",
+        "W7",
+        "W8",
+        "W9"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "034": {
+      "id": "bldg_13be5fc6-affc-46d4-9aac-00805baf979f",
+      "fid": "20260625-50895-15534-s-25329",
+      "street": "gsi-141377973-43158269-141378589-43158207",
+      "next": {
+        "wall": "W2",
+        "heading": 186.8
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "080": {
+      "id": "bldg_6d7a6045-847b-494c-8e72-df1486a81fe8",
+      "fid": "20260625-50895-15537-s-8713",
+      "street": "gsi-141377973-43158269-141378589-43158207",
+      "next": {
+        "wall": "W0",
+        "heading": 6.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "025": {
+      "id": "bldg_594c51a0-93b4-4e8a-aee2-a1ca6d461d65",
+      "fid": "20260625-50895-15534-s-27818",
+      "street": "gsi-141377973-43158269-141378589-43158207",
+      "next": {
+        "wall": "W5",
+        "heading": 185.9
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": true,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "062": {
+      "id": "bldg_823e87e9-f9aa-46de-bd64-9a1e901610b4",
+      "fid": "20260625-50895-15534-s-25327",
+      "street": "gsi-141377973-43158269-141378589-43158207",
+      "next": {
+        "wall": "W4",
+        "heading": 186.8
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": true,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "090": {
+      "id": "bldg_73824365-8227-4221-8b82-6c81b6091b56",
+      "fid": "20260625-50895-15534-s-25273",
+      "street": "gsi-141377973-43158269-141378589-43158207",
+      "next": {
+        "wall": "W1",
+        "heading": 6.8
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "026": {
+      "id": "bldg_41ea6f9f-c8e9-495a-9859-6e594b653336",
+      "fid": "20260625-50895-15537-s-8631",
+      "street": "gsi-141376783-43158356-141376837-43158764",
+      "next": {
+        "wall": "W3",
+        "heading": 97.5
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5",
+        "W6",
+        "W7",
+        "W8",
+        "W9"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "027": {
+      "id": "bldg_035d963d-e25b-4a00-9ad4-c788523b86cb",
+      "fid": "20260625-50895-15534-s-25435",
+      "street": "gsi-141380560-43157657-141380613-43158042",
+      "next": {
+        "wall": "W3",
+        "heading": 276.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5",
+        "W6",
+        "W7"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "049": {
+      "id": "bldg_ec3a1452-efe5-479c-9f9c-85422b89b00b",
+      "fid": "20260625-50895-15534-s-25404",
+      "street": "gsi-141380560-43157657-141380613-43158042",
+      "next": {
+        "wall": "W3",
+        "heading": 275.6
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "076": {
+      "id": "bldg_f8919006-6b1c-4d10-b858-6f8fc7485fa8",
+      "fid": "20260625-50895-15534-s-25396",
+      "street": "gsi-141378529-43157832-141378589-43158207",
+      "next": {
+        "wall": "W1",
+        "heading": 96.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "083": {
+      "id": "bldg_6cee92b1-1938-4d70-9331-b12e86eeffd3",
+      "fid": "20260625-50895-15534-s-28240",
+      "street": "gsi-141378529-43157832-141378589-43158207",
+      "next": {
+        "wall": "W1",
+        "heading": 276.1
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5",
+        "W6",
+        "W7"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "028": {
+      "id": "bldg_4e84cb98-392c-49e4-bf52-881ed48bd376",
+      "fid": "20260625-50895-15534-s-28183",
+      "street": "gsi-141378529-43157832-141378589-43158207",
+      "next": {
+        "wall": "W2",
+        "heading": 96.4
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "029": {
+      "id": "bldg_96f9f1e3-446d-4fab-880c-94676561bd64",
+      "fid": "20260625-50895-15534-s-25555",
+      "street": "gsi-141377781-43157095-141377848-43157491",
+      "next": {
+        "wall": "W3",
+        "heading": 96.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "030": {
+      "id": "bldg_de5ce114-3aaa-494d-bd73-d08d884e9db2",
+      "fid": "20260625-50895-15534-s-25464",
+      "street": "gsi-141377848-43157491-141378467-43157446",
+      "next": {
+        "wall": "W0",
+        "heading": 6.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "058": {
+      "id": "bldg_152e3b47-0c82-4294-96e1-04a6b2318e67",
+      "fid": "20260625-50895-15534-s-25515",
+      "street": "gsi-141377848-43157491-141378467-43157446",
+      "next": {
+        "wall": "W2",
+        "heading": 186.8
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "056": {
+      "id": "bldg_93b9cd19-1801-47d2-a40c-dc87f5d922ed",
+      "fid": "20260625-50895-15534-s-28290",
+      "street": "gsi-141377848-43157491-141378467-43157446",
+      "next": {
+        "wall": "W2",
+        "heading": 6.9
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "098": {
+      "id": "bldg_900d1e7e-d93e-496b-9cdb-ed2015ceba6e",
+      "fid": "20260625-50895-15534-s-25526",
+      "street": "gsi-141377848-43157491-141378467-43157446",
+      "next": {
+        "wall": "W2",
+        "heading": 186.8
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "081": {
+      "id": "bldg_991bc8c2-e86e-4893-9eb5-ba94f34719d7",
+      "fid": "20260625-50895-15534-s-25470",
+      "street": "gsi-141377848-43157491-141378467-43157446",
+      "next": {
+        "wall": "W0",
+        "heading": 6.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": {
+        "axis": 0,
+        "breaks": [
+          0.5375,
+          0.5125,
+          0.5375,
+          0.4875,
+          0.5125
+        ],
+        "color": "#9aa49f",
+        "contrast": 83.17,
+        "error": 5.14,
+        "fid": "20260625-50895-15534-s-25470",
+        "first": [
+          154,
+          164,
+          159
+        ],
+        "height": 6.7,
+        "last": [
+          100,
+          115,
+          119
+        ],
+        "no": "081",
+        "overhang": 0.14,
+        "ring": [
+          [
+            -184.34173492954258,
+            -58.73847604078701
+          ],
+          [
+            -193.03127329018693,
+            -58.80589229994553
+          ],
+          [
+            -192.96987730416902,
+            -67.78962841506134
+          ],
+          [
+            -184.27999669499863,
+            -67.71911210753564
+          ]
+        ],
+        "rise": 1.608,
+        "sample": "#8c9794",
+        "sourceToken": "39e84b0b6fb4d69ae563d523c6c9ba0a7627b5e93a14d790e4cc0af722fd7ac7",
+        "span": 8.69,
+        "split": 0.5125,
+        "status": "estimated",
+        "tiles": [
+          "234020-96167"
+        ],
+        "glb": "samples/housing/estimated/081.glb",
+        "sha256": "13110e76e80b25a080e32b4dd361f9c4d70082cbd744edb7aa6fff2b26ad255c",
+        "colourMAE": {
+          "before": 58.84,
+          "after": 8.23,
+          "sampleCount": 100
+        },
+        "streetBefore": "docs/district/roof-pilot/framed-before/081.jpg",
+        "streetAfter": "docs/district/roof-pilot/framed-after/081.jpg",
+        "groundPhotoCompared": false
+      }
+    },
+    "046": {
+      "id": "bldg_b51bc6dc-a1b3-4dd6-9420-381636fe2e1a",
+      "fid": "20260625-50895-15534-s-25534",
+      "street": "gsi-141377848-43157491-141378467-43157446",
+      "next": {
+        "wall": "W2",
+        "heading": 186.8
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "052": {
+      "id": "bldg_86e3ce28-0faf-4892-b224-33da3b9fdd1e",
+      "fid": "20260625-50895-15534-s-28242",
+      "street": "gsi-141378589-43158207-141379163-43158181",
+      "next": {
+        "wall": "W1",
+        "heading": 6.6
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "054": {
+      "id": "bldg_8cee2e83-bb57-4d6a-b021-1b9c770a4bcf",
+      "fid": "20260625-50895-15534-s-27789",
+      "street": "gsi-141378589-43158207-141379163-43158181",
+      "next": {
+        "wall": "W6",
+        "heading": 186.4
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5",
+        "W6",
+        "W7",
+        "W8",
+        "W9"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "032": {
+      "id": "bldg_3083a3c7-fe95-4c18-bb07-193c846eef68",
+      "fid": "20260625-50895-15534-s-28243",
+      "street": "gsi-141378589-43158207-141379163-43158181",
+      "next": {
+        "wall": "W1",
+        "heading": 6
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5",
+        "W6",
+        "W7"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "067": {
+      "id": "bldg_09b022eb-726b-4f7a-b2d7-84a1e68d3931",
+      "fid": "20260625-50895-15534-s-25334",
+      "street": "gsi-141378589-43158207-141379163-43158181",
+      "next": {
+        "wall": "W2",
+        "heading": 185.3
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "033": {
+      "id": "bldg_e56ce78c-0424-4bec-b53e-6ebd24e3a2ce",
+      "fid": "20260625-50895-15537-s-8671",
+      "street": "gsi-141378046-43158669-141378615-43158624",
+      "next": {
+        "wall": "W2",
+        "heading": 186.8
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "053": {
+      "id": "bldg_a0bb6e37-a718-4779-aedd-fb2e500e7c05",
+      "fid": "20260625-50895-15537-s-8674",
+      "street": "gsi-141378046-43158669-141378615-43158624",
+      "next": {
+        "wall": "W2",
+        "heading": 186.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "047": {
+      "id": "bldg_edd68367-5054-404e-bfc0-b63c63636c34",
+      "fid": "20260625-50895-15537-s-8677",
+      "street": "gsi-141378046-43158669-141378615-43158624",
+      "next": {
+        "wall": "W2",
+        "heading": 186.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "091": {
+      "id": "bldg_d236546f-0537-4516-a268-59249c24cea9",
+      "fid": "20260625-50895-15534-s-25290",
+      "street": "gsi-141376783-43158356-141377431-43158304",
+      "next": {
+        "wall": "W2",
+        "heading": 186.8
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "035": {
+      "id": "bldg_c43685b7-3748-42ac-a829-70dd8e8aeef9",
+      "fid": "20260625-50895-15537-s-8691",
+      "street": "gsi-141376783-43158356-141377431-43158304",
+      "next": {
+        "wall": "W0",
+        "heading": 6.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "089": {
+      "id": "bldg_24cb3caa-5d18-4738-bf7d-5ceb63bf93d5",
+      "fid": "20260625-50895-15537-s-8692",
+      "street": "gsi-141376783-43158356-141377431-43158304",
+      "next": {
+        "wall": "W0",
+        "heading": 6.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "036": {
+      "id": "bldg_1dc4e8c0-3d20-492a-96ba-84bdbe6aefea",
+      "fid": "20260625-50895-15537-s-8663",
+      "street": "gsi-141377973-43158269-141378046-43158669",
+      "next": {
+        "wall": "W1",
+        "heading": 96.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "087": {
+      "id": "bldg_f111f869-7ade-4b17-bf8d-1576b321d1b6",
+      "fid": "20260625-50895-15534-s-25475",
+      "street": "gsi-141379495-43157331-141379629-43158137",
+      "next": {
+        "wall": "W3",
+        "heading": 276.6
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "038": {
+      "id": "bldg_89902978-3987-4d43-8c0f-35d8b3cd6b88",
+      "fid": "20260625-50895-15534-s-25456",
+      "street": "gsi-141379495-43157331-141379629-43158137",
+      "next": {
+        "wall": "W1",
+        "heading": 96.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "071": {
+      "id": "bldg_b25c425b-464f-4a3e-922e-c2bf44c89f4d",
+      "fid": "20260625-50895-15534-s-25409",
+      "street": "gsi-141379495-43157331-141379629-43158137",
+      "next": {
+        "wall": "W3",
+        "heading": 276.8
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "005": {
+      "id": "bldg_9ce2edbc-f2cb-4482-90bc-dfc4babb310d",
+      "fid": "20260625-50895-15534-s-27790",
+      "street": "gsi-141379495-43157331-141379629-43158137",
+      "next": {
+        "wall": "W2",
+        "heading": 6.8
+      },
+      "missing": [
+        "W0",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "verified": false,
+      "previousDetail": true,
+      "archive": true,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "055": {
+      "id": "bldg_3d0e27f9-9081-4e5b-90be-67f6698b0628",
+      "fid": "20260625-50895-15534-s-25390",
+      "street": "gsi-141379495-43157331-141379629-43158137",
+      "next": {
+        "wall": "W1",
+        "heading": 96.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "084": {
+      "id": "bldg_1879b47e-30a0-4e38-a2f9-13f4016698e4",
+      "fid": "20260625-50895-15534-s-25298",
+      "street": "gsi-141380101-43158092-141380613-43158042",
+      "next": {
+        "wall": "W0",
+        "heading": 6.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "041": {
+      "id": "bldg_14a33b7b-fe96-4603-8a04-c773664b8bd5",
+      "fid": "20260625-50895-15534-s-25378",
+      "street": "gsi-141380101-43158092-141380613-43158042",
+      "next": {
+        "wall": "W2",
+        "heading": 187.3
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "092": {
+      "id": "bldg_1921c254-a9ff-45a5-bfc6-8124319986e3",
+      "fid": "20260625-50895-15534-s-25360",
+      "street": "gsi-141376720-43157982-141376783-43158356",
+      "next": {
+        "wall": "W1",
+        "heading": 96.8
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "048": {
+      "id": "bldg_ae3b2c6d-88be-4bc1-9719-d537131b71de",
+      "fid": "20260625-50895-15534-s-25319",
+      "street": "gsi-141376720-43157982-141376783-43158356",
+      "next": {
+        "wall": "W1",
+        "heading": 96.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "057": {
+      "id": "bldg_d4449e2b-eb97-476a-9423-b73c2d4d6538",
+      "fid": "20260625-50895-15537-s-8706",
+      "street": "gsi-141379690-43158528-141380165-43158487",
+      "next": {
+        "wall": "W2",
+        "heading": 186.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "095": {
+      "id": "bldg_319ea179-aafe-45a6-abe3-54f9a00e04ab",
+      "fid": "20260625-50895-15534-s-27774",
+      "street": "gsi-141379690-43158528-141380165-43158487",
+      "next": {
+        "wall": "W2",
+        "heading": 186.8
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5",
+        "W6",
+        "W7"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "060": {
+      "id": "bldg_218e8b92-44c6-447c-8e7b-6da48369fecb",
+      "fid": "20260625-50895-15537-s-8630",
+      "street": "gsi-141376837-43158764-141377462-43158721",
+      "next": {
+        "wall": "W3",
+        "heading": 97.3
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "059": {
+      "id": "bldg_8a6f7a88-d36f-4986-be92-b3297ec6b885",
+      "fid": "20260625-50895-15537-s-8644",
+      "street": "gsi-141376837-43158764-141377462-43158721",
+      "next": {
+        "wall": "W2",
+        "heading": 186.4
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "099": {
+      "id": "bldg_670918bd-ee95-49f3-b28d-ffa48d2e232b",
+      "fid": "20260625-50895-15534-s-25287",
+      "street": "gsi-141379163-43158181-141379214-43158570",
+      "next": {
+        "wall": "W2",
+        "heading": 96.4
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "073": {
+      "id": "bldg_6724fe7c-c066-416c-9443-8a5f0e4b1264",
+      "fid": "20260625-50895-15537-s-8697",
+      "street": "gsi-141379163-43158181-141379214-43158570",
+      "next": {
+        "wall": "W1",
+        "heading": 96.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": {
+        "axis": 1,
+        "breaks": [
+          0.5125,
+          0.4875,
+          0.5125,
+          0.4625,
+          0.4875
+        ],
+        "color": "#7d8e98",
+        "contrast": 69.8,
+        "error": 4.63,
+        "fid": "20260625-50895-15537-s-8697",
+        "first": [
+          125,
+          142,
+          152
+        ],
+        "height": 4.1,
+        "last": [
+          79,
+          102,
+          118
+        ],
+        "no": "073",
+        "overhang": 0.14,
+        "ring": [
+          [
+            -104.31236453618881,
+            -161.51950767978292
+          ],
+          [
+            -114.51032037034886,
+            -161.59784498652942
+          ],
+          [
+            -114.45796644859031,
+            -169.38893670382774
+          ],
+          [
+            -104.25783075841188,
+            -169.3108386869968
+          ]
+        ],
+        "rise": 0.616,
+        "sample": "#667984",
+        "sourceToken": "a565dd77820066add5da0e84b26ea9d84ca4077beb4bd39312c843f5313733fd",
+        "span": 7.79,
+        "split": 0.4875,
+        "status": "estimated",
+        "tiles": [
+          "234021-96166"
+        ],
+        "glb": "samples/housing/estimated/073.glb",
+        "sha256": "316101820c6fbd039529b74f885762247324b8735e2398cd2e32c4ee848e931e",
+        "colourMAE": {
+          "before": 76.58,
+          "after": 11.67,
+          "sampleCount": 100
+        },
+        "streetBefore": "docs/district/roof-pilot/framed-before/073.jpg",
+        "streetAfter": "docs/district/roof-pilot/framed-after/073.jpg",
+        "groundPhotoCompared": false
+      }
+    },
+    "064": {
+      "id": "bldg_fd3458bf-40b0-46d4-b1c4-ea70113e98b5",
+      "fid": "20260625-50895-15537-s-8690",
+      "street": "gsi-141379163-43158181-141379214-43158570",
+      "next": {
+        "wall": "W3",
+        "heading": 276.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "078": {
+      "id": "bldg_e1b4de3b-01bf-462f-9000-4278741b3f45",
+      "fid": "20260625-50895-15534-s-25434",
+      "street": "gsi-141378467-43157446-141378529-43157832",
+      "next": {
+        "wall": "W3",
+        "heading": 276.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "066": {
+      "id": "bldg_f4c3ac44-3988-4939-9a9f-c1405f943a18",
+      "fid": "20260625-50895-15534-s-25423",
+      "street": "gsi-141378467-43157446-141378529-43157832",
+      "next": {
+        "wall": "W1",
+        "heading": 96.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "077": {
+      "id": "bldg_b74925ff-fba2-40f6-b244-189dce8d663c",
+      "fid": "20260625-50895-15534-s-25269",
+      "street": "gsi-141380165-43158487-141380679-43158441",
+      "next": {
+        "wall": "W4",
+        "heading": 186.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "070": {
+      "id": "bldg_60daae63-49c3-4ab0-8336-28ca4d6922a7",
+      "fid": "20260625-50895-15534-s-27776",
+      "street": "gsi-141380165-43158487-141380679-43158441",
+      "next": {
+        "wall": "W5",
+        "heading": 97
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5",
+        "W6",
+        "W7",
+        "W8",
+        "W9"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "075": {
+      "id": "bldg_7fc19a2e-dd7b-4b6d-a872-e10022b9bd77",
+      "fid": "20260625-50895-15537-s-8688",
+      "street": "gsi-141378615-43158624-141379214-43158570",
+      "next": {
+        "wall": "W2",
+        "heading": 186.8
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "002": {
+      "id": "bldg_12d90fa3-0f87-443b-b974-d3e136f1e36a",
+      "fid": "20260625-50895-15534-s-25509",
+      "street": "gsi-141379029-43157394-141379495-43157331",
+      "next": {
+        "wall": "W0",
+        "heading": 6.8
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "verified": false,
+      "previousDetail": true,
+      "archive": true,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "093": {
+      "id": "bldg_4795f6f8-1bf6-413a-bb7a-e6864f95a27d",
+      "fid": "20260625-50895-15534-s-27806",
+      "street": "gsi-141378964-43157003-141380439-43156857",
+      "next": {
+        "wall": "W5",
+        "heading": 6.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "086": {
+      "id": "bldg_a6c15479-23ae-4427-8fae-0ef2391302a0",
+      "fid": "20260625-50895-15534-s-27805",
+      "street": "gsi-141378964-43157003-141380439-43156857",
+      "next": {
+        "wall": "W2",
+        "heading": 6.8
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    },
+    "088": {
+      "id": "bldg_0a248005-b226-4720-bee9-f78d545fc3c7",
+      "fid": "20260625-50895-15534-s-27804",
+      "street": "gsi-141380439-43156857-141380500-43157239",
+      "next": {
+        "wall": "W4",
+        "heading": 276.7
+      },
+      "missing": [
+        "W0",
+        "W1",
+        "W2",
+        "W3",
+        "W4",
+        "W5"
+      ],
+      "verified": false,
+      "previousDetail": false,
+      "archive": false,
+      "facadeUpdate": false,
+      "roofUpdate": null
+    }
+  }
+}

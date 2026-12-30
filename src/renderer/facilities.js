@@ -3,7 +3,10 @@ import { shared, metal } from './facility-parts.js'
 import { bearing, local } from '../geo.js'
 import { createSignalController, mergeCables } from '../../fixtures.js'
 import { additionalModels } from '../../assets/models/catalog.js'
+import { busStopFactory } from './facility-bus-stop.js'
 import { roadSign } from './facility-signs.js'
+import {stationPlate} from '../legacy-signals.js'
+import {localityTexture} from './signal-support.js'
 import { facilitySignals } from './facility-signals.js'
 import { surfaceFixture, utilityPole, utilitySpan, weeds } from './facility-utilities.js'
 
@@ -24,6 +27,7 @@ export const models = [
   { id: 'communications', kind: 'wire', name: '通信線' },
   { id: 'round', kind: 'cover', name: '丸型マンホール' },
   { id: 'square', kind: 'cover', name: '角型マンホール' },
+  { id: 'cast-grate', kind:'drain',name:'鋳鉄長穴蓋' },
   { id: 'grate', kind: 'drain', name: '並目グレーチング' },
   { id: 'fine-grate', kind: 'drain', name: '細目グレーチング' },
   { id: 'slotted-grate', kind: 'drain', name: 'スリットグレーチング' },
@@ -62,7 +66,7 @@ function surfaceSampler(ground) {
   const meshes = []
   ground?.updateWorldMatrix(true, true)
   ground?.traverseVisible((object) => {
-    if (!object.isMesh || /^(line|marking|grass|cover|drain|void|rust)/i.test(object.name)) return
+    if (!object.isMesh || object.userData.buildingIds || /^(line|marking|grass|cover|drain|void|rust)/i.test(object.name)) return
     const geometry = object.geometry
     if (!geometry.boundingBox) geometry.computeBoundingBox()
     meshes.push([object, geometry.boundingBox.clone().applyMatrix4(object.matrixWorld)])
@@ -102,7 +106,7 @@ function batch(group) {
   const buckets = new Map()
   group.updateMatrixWorld(true)
   for (const item of group.children.slice()) {
-    if (['grass','cover'].includes(item.userData.kind)) continue
+    if (['grass','cover','busStop'].includes(item.userData.kind)) continue
     item.traverse(object => {
       if (!object.isMesh || object.isSkinnedMesh || object.morphTargetInfluences || Array.isArray(object.material)) return
       const key = [object.geometry.uuid, object.material.uuid, object.castShadow, object.receiveShadow].join('/')
@@ -136,36 +140,78 @@ function batch(group) {
   }
 }
 
-export async function buildFacilities(items, ground, mats = {}, settings) {
+export async function buildFacilities(items, ground, mats = {}, settings, contacts, surfaces, progress) {
   const group = new T.Group()
   group.name = 'Road facilities'
   group.userData.unavailableModels = []
-  const sampleHeight = surfaceSampler(ground)
-  const poles = new Map()
+  let slowSample
+  const sampleHeight=(x,z)=>{
+    const y=surfaces?.walk.at(x,z)??surfaces?.road.at(x,z)
+    if(y!=null)return {point:{y}}
+    slowSample??=surfaceSampler(ground)
+    return slowSample(x,z)
+  }
+  const busStops = busStopFactory()
+  group.userData.disposeBusStops = busStops.dispose
+  const poles = new Map(contacts)
   const lighting={lights:[],diffuser:new T.MeshStandardMaterial({
     color:0xf5edd9,emissive:0xfff4de,emissiveIntensity:settings?0:2,roughness:.38,
   })}
-  group.userData.updateStreetLights=(altitude,{operation,luminosity})=>{
+  // WebGL allocates fragment uniforms for every visible light, even at zero intensity.
+  const eye=new T.Vector3(),origin=new T.Vector3()
+  group.userData.updateStreetLights=(altitude,{operation,luminosity},camera)=>{
+
     const night=1-T.MathUtils.smoothstep(altitude,-.065,.012)
     const strength=luminosity*(operation===0?night:Number(operation===1))
     lighting.diffuser.emissiveIntensity=4*strength
-    for(const light of lighting.lights) light.intensity=55*strength
+    if(camera&&strength>0&&lighting.lights.length>8){
+      camera.getWorldPosition(eye)
+      for(const light of lighting.lights)light.userData.distance=light.getWorldPosition(origin).distanceToSquared(eye)
+      lighting.lights.sort((a,b)=>a.userData.distance-b.userData.distance)
+    }
+    lighting.lights.forEach((light,i)=>{
+      light.visible=strength>0&&i<8
+      light.intensity=55*strength
+    })
   }
   group.userData.disposeStreetLights=()=>lighting.diffuser.dispose()
+  const pack = []
+  let api
+  async function recordFor(id,kind) {
+    api ??= await (await import('../signal-pack.js')).runtime()
+    const r=await api.getModel(id).catch(error=>{if(!(error instanceof RangeError))throw error})
+    const type=['vertical','horizontal'].includes(r?.kind)?'signal':r?.kind
+    return r?.available&&type===kind?r:null
+  }
   const lamps = facilitySignals(mats, !settings)
-  for (const item of items) {
+  let deadline=performance.now()+30
+  for (const [i,item] of items.entries()) {
+    if(progress&&performance.now()>deadline){
+      progress('equipment',item.scope,i,items.length)
+      await new Promise(resolve=>setTimeout(resolve,0))
+      deadline=performance.now()+30
+    }
     if (item.kind === 'wire' || !Number.isFinite(item.lon) || !Number.isFinite(item.lat)) continue
     const isSignal = item.kind === 'signal' || item.kind === 'pedestrian'
     if (isSignal && (!item.modelId || item.legacyUnchanged)) continue
     const candidates = models.filter(model => model.kind === item.kind)
-    const model = item.modelId ? candidates.find(model => model.id === item.modelId) : candidates[0]
+    let model = item.modelId ? candidates.find(model => model.id === item.modelId) : candidates[0]
+    const record=isSignal&&!model&&await recordFor(item.modelId,item.kind)
+    if(record){
+      model={id:record.id,mountOnly:true}
+      if(!item.arm&&item.mountZ==null){
+        const {dimensionsFor}=await import('./signal-pack.js')
+        const {anchors}=await dimensionsFor(api,record.id)
+        model.postDepth=(-(anchors.pole??anchors.arm)[2]+.1)*(item.scale??1)
+      }
+    }
     if (!model || model.disabled) {
       group.userData.unavailableModels.push(item.modelId)
       continue
     }
     if (model.id === 'speed' && !(Number.isFinite(Number(item.speed)) && Number(item.speed) > 0)) continue
     const [x, z] = local([item.lon, item.lat])
-    const sample = sampleHeight(x, z)
+    const sample = item.legacyDatum==null&&item.groundY==null?sampleHeight(x, z):null
     const scale = Number.isFinite(item.scale) && item.scale > 0 ? item.scale : 1
     const height = Number.isFinite(item.height) && item.height >= 0 ? item.height : defaultHeight[item.kind] ?? 0
     const yaw = T.MathUtils.degToRad(180 + modelNorth - (Number.isFinite(item.rotation) ? item.rotation : 0))
@@ -193,7 +239,30 @@ export async function buildFacilities(items, ground, mats = {}, settings) {
         }
       }
       if (model.fallback) group.userData.unavailableModels.push(model.id)
-      lamps.signal(placement, item, { ...model, id: model.fallback ?? model.id, object }, height, scale)
+      const plate=item.locality===undefined?stationPlate(item.id):item.locality
+      const locality=!item.useLegacyArm&&plate?.confirmed?await localityTexture(plate):null
+      const main={placement,item,height,scale,record}
+      if(record)pack.push(main)
+      if(item.kind==='signal'&&item.arrowHead){
+        const arrow=item.arrowHead
+        const aux=await recordFor(arrow.modelId,'arrow')
+        if(arrow.parentId===item.id&&aux&&arrow.direction!=='off'&&api.statesFor(aux).includes(arrow.direction)){
+          pack.push({...main,parent:main,record:aux})
+        }else group.userData.unavailableModels.push(arrow.modelId)
+      }
+      lamps.signal(placement, item.arrowHead?{...item,arrow:''}:item, { ...model, id: model.fallback ?? model.id, object, locality }, height, scale)
+    } else if (item.kind === 'busStop') {
+      try {
+        const object = await modelObject(model)
+        placement.position.y += height
+        placement.scale.setScalar(scale)
+        placement.updateMatrix()
+        placement.add(busStops.create(object,item))
+      } catch (error) {
+        console.warn('Bus stop model failed to load', model.id, error)
+        group.userData.unavailableModels.push(model.id)
+        continue
+      }
     } else if (item.kind === 'sign') {
       roadSign(placement, item, model.id, height, scale)
     } else if (item.kind === 'grass') {
@@ -204,7 +273,20 @@ export async function buildFacilities(items, ground, mats = {}, settings) {
       placement.scale.setScalar(scale)
       if(item.kind==='cover'){
         const detail=new T.Group(), lod=new T.LOD()
-        surfaceFixture(detail,model.id,mats)
+        // LOD objects outside the approach radius need only their disk.
+        const prepare=()=>{
+          if(!detail.children.length)surfaceFixture(detail,model.id,mats)
+        }
+        if(!progress)prepare()
+        else {
+          lod.prepare=()=>{prepare();lod.prepare=null}
+          ;(group.userData.approach??=[]).push(lod)
+          const eye=new T.Vector3()
+          lod.update=function(camera){
+            if(this.prepare&&this.getWorldPosition(eye).distanceTo(camera.position)<40*camera.zoom)this.prepare()
+            T.LOD.prototype.update.call(this,camera)
+          }
+        }
         const disk=shared('cover/lod/'+model.id,()=>(
           model.id==='round'?new T.CircleGeometry(.31,16):new T.PlaneGeometry(.53,.53)
         ).rotateX(-Math.PI/2))
@@ -214,7 +296,7 @@ export async function buildFacilities(items, ground, mats = {}, settings) {
         lod.addLevel(far,24,.12)
         lod.addLevel(new T.Group(),135,.08)
         placement.add(lod)
-      }else surfaceFixture(placement, model.id, mats)
+      }else surfaceFixture(placement, model.id, mats,item)
     }
     group.add(placement)
   }
@@ -245,6 +327,15 @@ export async function buildFacilities(items, ground, mats = {}, settings) {
     for (const { lens, i } of lamps.lenses) lens.emissiveIntensity = i === 0 ? 1.65 : 0.008
     group.userData.signals = () => false
   }
+  lighting.lights.forEach((light,i)=>light.visible=i<8)
+  // These indices and the emergency raycaster are only needed during
+  // placement. Do not retain the whole surface graph via LOD callbacks.
+  surfaces=null
+  slowSample=null
   batch(group)
+  if(pack.length){
+    const {mountPack}=await import('./signal-pack.js')
+    await mountPack(group,pack,settings,createSignalController)
+  }
   return group
 }

@@ -1,0 +1,139 @@
+{
+  "noon": {
+    "road": [
+      106.77,
+      121.29,
+      0
+    ],
+    "roughness": 0.95,
+    "reflection": 0.18,
+    "wet": 0,
+    "sun": 3.8,
+    "exposure": 1.05,
+    "mask": 233632,
+    "diffuse": [
+      105.56,
+      119.57,
+      0
+    ],
+    "unitExposure": [
+      103.4,
+      117.36,
+      0
+    ]
+  },
+  "backlight": {
+    "road": [
+      51.59,
+      63.06,
+      0
+    ],
+    "roughness": 0.95,
+    "reflection": 0.18,
+    "wet": 0,
+    "sun": 3.8,
+    "exposure": 1.05,
+    "mask": 233632,
+    "diffuse": [
+      48.78,
+      57.71,
+      0
+    ],
+    "unitExposure": [
+      49.48,
+      60.41,
+      0
+    ]
+  },
+  "cloud": {
+    "road": [
+      66.5,
+      75.63,
+      0
+    ],
+    "roughness": 0.95,
+    "reflection": 0.18,
+    "wet": 0,
+    "sun": 1.1,
+    "exposure": 1.05,
+    "mask": 233632
+  },
+  "evening": {
+    "road": [
+      45.5,
+      52.92,
+      0
+    ],
+    "roughness": 0.95,
+    "reflection": 0.18,
+    "wet": 0,
+    "sun": 3.55,
+    "exposure": 1.05,
+    "mask": 233632
+  },
+  "night": {
+    "road": [
+      40.85,
+      64.7,
+      0
+    ],
+    "roughness": 0.95,
+    "reflection": 0.18,
+    "wet": 0,
+    "sun": 0,
+    "exposure": 1.9,
+    "mask": 233632
+  },
+  "rain": {
+    "road": [
+      41.65,
+      50.55,
+      0
+    ],
+    "roughness": 0.6896,
+    "reflection": 0.6821999999999999,
+    "wet": 0.93,
+    "sun": 0.65,
+    "exposure": 1.05,
+    "mask": 233632
+  },
+  "clearing": {
+    "road": [
+      93.07,
+      108.15,
+      0
+    ],
+    "roughness": 0.6896,
+    "reflection": 0.6821999999999999,
+    "wet": 0.93,
+    "sun": 3.8,
+    "exposure": 1.05,
+    "mask": 233632
+  },
+  "drying": {
+    "road": [
+      97.95,
+      111.36,
+      0
+    ],
+    "roughness": 0.7962666666666667,
+    "reflection": 0.47648571428571423,
+    "wet": 0.549047619047619,
+    "sun": 3.8,
+    "exposure": 1.05,
+    "mask": 233632
+  },
+  "dry": {
+    "road": [
+      106.77,
+      121.29,
+      0
+    ],
+    "roughness": 0.95,
+    "reflection": 0.18,
+    "wet": 0,
+    "sun": 3.8,
+    "exposure": 1.05,
+    "mask": 233632
+  }
+}

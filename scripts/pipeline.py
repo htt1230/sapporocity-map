@@ -367,6 +367,10 @@ class Pipeline:
 
     def publish(self):
         generated = self.artifacts["generate"]
+        # Always re-check the browser output on the actual staged bytes.
+        # A cached pre-polygon validation report cannot activate a release.
+        subprocess.run([sys.executable, "scripts/validate/surface_gate.py",str(generated.resolve())],
+                       cwd=ROOT,check=True)
         signature = digest({p:file_hash(generated / p) for p in PRODUCTS})
         releases = self.base / "releases"
         releases.mkdir(exist_ok=True)
@@ -388,8 +392,31 @@ class Pipeline:
                 previous = Path(file.name)
             write(previous, {"release":signature})
             previous.replace(manifest)
+        register_area(self.base)
         self.completed.append({"stage":"publish","status":"active","release":signature})
         return str(manifest)
+
+
+def register_area(base):
+    """Register only published districts. Keep road and equipment data in the release."""
+    release = read(base / "current.json")["release"]
+    roads = read(base / "releases" / release / "roads.json")
+    catalog = base.parent / "index.json"
+    records = read(catalog) if catalog.exists() else []
+    key = roads["code"]
+    coords = roads["boundary"]
+    x, y = zip(*coords)
+    entry = {"id":key,"name":roads.get("name") or base.name,"directory":base.name,
+             "fgd":(base / "releases" / release / "fgd.json").exists(),
+             "bounds":[min(x),min(y),max(x),max(y)]}
+    for existing in records:
+        if existing["id"] == key and existing["directory"] != base.name:
+            raise ValueError("Duplicate district ID " + key)
+    records = [r for r in records if r["id"] != key] + [entry]
+    with tempfile.NamedTemporaryFile(dir=base.parent, delete=False) as file:
+        temporary = Path(file.name)
+    write(temporary, sorted(records, key=lambda r:r["id"]))
+    temporary.replace(catalog)
 
 
 def main(argv=None):

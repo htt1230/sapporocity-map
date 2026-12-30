@@ -48,8 +48,14 @@ async function run(){
       if(u.origin!==new URL(base).origin)return route.abort()
       const file=path.resolve(root,decodeURIComponent(u.pathname.slice(1))||'index.html')
       if(!file.startsWith(root+path.sep)||!fs.existsSync(file)){missing.push(u.pathname);return route.abort()}
-      if(/\/(roads|fgd|traffic)\.json$/.test(file))loaded.push(u.pathname)
-      if(file===path.join(root,'main.js'))return route.fulfill({contentType:'text/javascript',body:fs.readFileSync(file,'utf8')+`
+      if(/\/(roads|fgd|traffic)\.json$/.test(u.pathname))loaded.push(u.pathname)
+      if(file===path.join(root,'main.js')){
+        let source=fs.readFileSync(file,'utf8')
+        if(process.env.ROAD_ONLY)source=source
+          .replace('const housing = area.fgd?.buildings.length && district.housing','const housing = false')
+          .replace(': area.fgd?.buildings.length ? blocks(area.fgd) : null',': null')
+        if(process.env.ROAD_ONLY)assert.ok(source.includes('const housing = false')&&!source.includes('? blocks(area.fgd)'))
+        return route.fulfill({contentType:'text/javascript',body:source+`
         window.junctionCheck={
           eachMesh(visit){model.traverse(o=>{if(o.isMesh)visit(o)})},
           view(v){views.push(v);select(views.length-1)},
@@ -57,7 +63,7 @@ async function run(){
             const faces={}
             model.updateMatrixWorld(true)
             model.traverseVisible(o=>{
-              if(!o.isMesh||!/(^|-)(road|walk|concrete|joint|line)$/.test(o.name))return
+              if(!o.isMesh||!/(^|-)(road|walk|concrete|joint|line)$/.test(o.name)||o.name.startsWith('drain-'))return
               const {index,attributes:{position:p}}=o.geometry
               const key=(o.parent.name==='district-roads'?'district:':'existing:')+o.name
               const v=new T.Vector3()
@@ -72,14 +78,15 @@ async function run(){
                 ;(faces[key]??=[]).push(tri)
               }
             })
-            return {faces,width:data.curb.width}
+            return {faces,width:data.curb.width,drainCuts:model.userData.drainSeats.map(d=>d.ring)}
           }
         }
       `})
+      }
       return route.fulfill({path:file})
     })
     await page.goto(base+'index.html?roadDebug')
-    await page.waitForFunction(()=>document.querySelector(".loading-error")||window.junctionCheck&&document.querySelector('#loading').hidden,null,{timeout:150000})
+    await page.waitForFunction(()=>document.querySelector(".loading-error")||window.junctionCheck&&document.querySelector('#loading').hidden,null,{timeout:process.env.ROAD_ONLY?420000:150000})
     if(await page.locator('.loading-error').count())throw Error(await page.locator('#loading').innerText())
     assert.deepEqual(loaded.sort(),['fgd','roads','traffic'].map(k=>'/'+district+'/releases/'+release+'/'+k+'.json'))
     const controls=await page.evaluate(()=>{
@@ -100,7 +107,7 @@ async function run(){
       return inputs.length
     })
     assert.equal(controls,4)
-    for(const [name,v] of Object.entries(views)){
+    for(const [name,v] of Object.entries(process.env.ROAD_ONLY?{overview:views.overview,driver:views.driver,east:views.east,grate:[-15.45,0,-4.5,20,56,1.4]}:views)){
       await page.evaluate(v=>junctionCheck.view(v),v)
       await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))))
       await page.screenshot({path:path.join(out,name+'.jpg'),quality:94})
@@ -112,7 +119,7 @@ async function run(){
   }finally{await browser.close()}
   const result=execFileSync(process.env.PYTHON||'python3',['scripts/validate/junction_mesh.py',out],{cwd:root,encoding:'utf8'})
   const summary=JSON.parse(result)
-  console.log(JSON.stringify({...summary,controls:4,release,shots:out}))
+  console.log(JSON.stringify({windows:summary.windows,errors:summary.errors,byType:summary.byType,controls:4}))
   if(summary.errors)process.exitCode=1
 }
 run().catch(e=>{console.error(e.message.slice(0,350));process.exitCode=1})

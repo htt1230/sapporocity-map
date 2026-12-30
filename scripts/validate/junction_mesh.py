@@ -29,6 +29,9 @@ def measure(x,z,w,h,center=False):
     # Match walk_faces.sidewalks' endpoint topology, then subtract the
     # saved walk faces. Do not derive the reference footprint from a mesh.
     road=sh.snap(domain,curb,.025).difference(walk)
+    # The carriageway excludes the same openings used by the drain frames.
+    for ring in data.get('drainCuts',[]):
+        road=road.difference(sh.Polygon(ring))
     actual={}
     total={}
     for k,pos in meshes.items():
@@ -54,8 +57,22 @@ def measure(x,z,w,h,center=False):
             return (u,sum(p.y for p in points)/2)
         line=sh.LineString([mid(x-w),mid(x+w)])
         marking=actual.get('center',actual['line']).intersection(line.buffer(3))
-        test['kink']=marking.difference(line.buffer(.076)).area
         test['noCenter']=int(marking.area==0)
+        if marking.area:
+            # Separate displacement from curvature. The local two-section
+            # chord is independent of the fit across multiple road links.
+            # Retain the 15 cm + 1 mm per side limit for straightness.
+            corners=list(marking.minimum_rotated_rectangle.exterior.coords)
+            sides=[sh.LineString(corners[i:i+2]) for i in range(4)]
+            short=sorted(sides,key=lambda s:s.length)[:2]
+            axis=sh.LineString([s.centroid for s in short])
+            test['kink']=marking.difference(axis.buffer(.076,cap_style=3)).area
+            # Independently require the stripe centre to agree with both
+            # ordinary FGD cross-sections to within 1 cm, even in dash gaps.
+            (a,b),(c,d)=axis.coords
+            for u,v in line.coords:
+                if abs(c-a)<1e-8 or abs(b+(d-b)*(u-a)/(c-a)-v)>.01:
+                    test['centerOffset']=1
     return {k:round(float(v),5) for k,v in test.items()}
 if __name__=='__main__':
     # Areas in m². Measure overlaps without buffering, and allow 1 mm

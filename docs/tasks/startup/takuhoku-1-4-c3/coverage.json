@@ -1,0 +1,20 @@
+{
+  "towns": 4,
+  "uncovered": {},
+  "caps": 0,
+  "residual_m2": 0.295,
+  "errors": [],
+  "differences": [
+    {
+      "area": 0.2946,
+      "bounds": [
+        -4.073,
+        363.797,
+        -2.343,
+        364.143
+      ],
+      "edge": 1.81,
+      "axis": 39.274
+    }
+  ]
+}

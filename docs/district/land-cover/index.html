@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拓北7条2丁目　地表と植生の比較</title>
+<style>
+body{margin:3vw auto;padding:0 3vw;max-width:1480px;background:#f4f3ec;color:#243634;font:16px/1.65 system-ui,sans-serif}
+a{color:#155d53}h1{line-height:1.4;font-size:clamp(22px,3vw,34px)}select{font:inherit;padding:.45em .8em;border:1px solid #8c9891;border-radius:6px;background:white}
+section{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:1em 0}figure{margin:0}img{width:100%;display:block}figcaption{font-weight:bold;padding:.45em 0}
+@media(max-width:760px){section{grid-template-columns:1fr}}
+</style>
+<a href="../../../index.html#housing">住宅街を開く</a>
+<h1>拓北7条2丁目　地表と植生</h1>
+<label>視点　<select id="view"><option value="all">全域の俯瞰</option><option value="park">空地の足元</option><option value="north">北側の通り</option><option value="south">住宅の塀と低木</option><option value="lot">住宅裏の緑地</option><option value="garden">玄関前の通り</option><option value="field">西側の街区</option></select></label>
+<section><figure><figcaption>変更前</figcaption><a id="before"><img alt="地表改善前の通常版"></a></figure><figure><figcaption>変更後</figcaption><a id="after"><img alt="地表改善後の通常版"></a></figure></section>
+<p>同じカメラ・時刻で撮影した3Dモデルです。画像を選ぶと拡大できます。</p>
+<p>出典　<a href="https://maps.gsi.go.jp/#18/43.157863/141.378796/&base=seamlessphoto&ls=seamlessphoto&disp=1">国土地理院 全国最新写真（シームレス）</a>を加工。屋根や建物の影などで見えない地表は補間しています。既存の植栽に加え、樹木66本・低木133株と雑草の群落を描画。樹種、個体数、位置や高さには推定を含みます。</p>
+<script>
+const select=document.querySelector('select')
+function show(){
+  for(const name of ['before','after']){
+    const link=document.getElementById(name)
+    link.href=link.firstChild.src=name+'-'+select.value+'.jpg'
+  }
+}
+if([...select.options].some(o=>o.value===location.hash.slice(1)))select.value=location.hash.slice(1)
+select.onchange=()=>{show(); history.replaceState(null,'','#'+select.value)}
+show()
+</script></html>

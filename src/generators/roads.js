@@ -1,3 +1,6 @@
+import {laneStroke} from './marking-engine.js'
+import { fitLane, ordinarySections, laneCurve, bridge } from './lane-reference.js'
+import { surveyedSurface } from './surveyed-surface.js'
 import { trace } from './fgd.js'
 import * as T from '../../three.module.min.js'
 import {alignment, dist, mix2, profile, stripes} from '../../alignment.js'
@@ -95,43 +98,59 @@ function markings(road,axis,regs){
   return crossings
 }
 
-// Select ordinary carriageway sections inside this edge only. Keep the
-// original transverse coordinates for other markings, including stop bars.
+// The alignment locates cross-sections. Only paired carriageway boundaries
+// determine their lateral centre. Do not change the source pavement mesh.
 function centerSections(edge){
-  if(!edge.samples||!edge.road.centerLine) return
+  if(!edge.samples||!(edge.road.centerLine||edge.stops.length||edge.road.junction||edge.road.markings?.length))return
   const {start,end,road,axis}=edge
   const {rows:left,count}=edge.samples.get(-1),right=edge.samples.get(1).rows
   const observations=[]
   for(let i=0;i<=count;i++){
     const s=axis.length*i/count
-    if(s<=start||s>=end||!left[i].hit||!right[i].hit) continue
-    if(road.centerExclusions?.some(([a,b])=>a<=s&&s<=b)) continue
-    const l=left[i].hit.inner.d,r=right[i].hit.inner.d
+    if(s<=start||s>=end||!left[i].hit||!right[i].hit)continue
+    if(road.centerExclusions?.some(([a,b])=>a<=s&&s<=b)||
+       road.driveways?.some(([,a,b])=>a<=s&&s<=b))continue
+    const l=left[i].hit.inner,r=right[i].hit.inner
+    if(l.parallel<.97||r.parallel<.97)continue
     const f=axis.frame(s)
-    observations.push({s,width:l+r,p:f.offset((r-l)/2),n:normal(f.tangent)})
+    observations.push({s,width:l.d+r.d,p:f.offset((r.d-l.d)/2),n:normal(f.tangent)})
   }
-  if(observations.length<2) return
-  const widths=observations.map(o=>o.width).sort((a,b)=>a-b)
-  const median=widths[Math.floor(widths.length/2)]
-  // Use the section consistency criterion from graph() for isolated bays.
-  const rows=observations.filter(o=>Math.abs(o.width-median)<.45)
-  if(rows.length<2) return
-  const first=rows[0],last=rows.at(-1)
-  const v=sub(last.p,first.p),length=Math.hypot(...v)
-  if(!length) return
-  const n=normal(v).map(x=>x/length)
-  // A straight run uses one line. Curves retain the actual paired midpoints.
-  const straight=rows.every(o=>Math.abs(dot(n,sub(o.p,first.p)))<.01)
-  return s=>{
-    if(straight){
-      const f=axis.frame(s)
-      const p=add(f.p,normal(f.tangent),dot(n,sub(first.p,f.p))/dot(n,normal(f.tangent)))
-      return {offset:d=>add(p,n,d)}
+  const rows=ordinarySections(observations),fit=fitLane(rows)
+  if(!fit)return
+  const curve=laneCurve(rows,fit)
+  if(!curve)return
+  edge.lane={rows,fit}
+  edge.center=s=>curve(s,axis.frame(s))
+}
+
+// Join consistent straight runs before paint is segmented. A real bend,
+// lateral shift or incompatible pair keeps its own reference.
+function alignRuns(edges,junctions){
+  edges.forEach(centerSections)
+  const runs=new Map()
+  for(const e of edges)if(e.lane?.fit.straight&&e.road.centerLine)runs.set(e,[e])
+  for(const arms of junctions)for(const a of arms){
+    const b=arms.find(o=>o.edge&&o.road.centerLine&&dot(a.t,o.t)<-.98)
+    const left=runs.get(a.edge),right=runs.get(b?.edge)
+    if(!left||!right||left===right)continue
+    const all=left.concat(right),ref=a.edge.lane.fit.t
+    const rows=all.flatMap(e=>e.lane.rows).sort((a,b)=>dot(sub(a.p,b.p),ref))
+    const fit=fitLane(rows)
+    if(!fit?.straight||all.some(e=>e.lane.rows.filter(r=>Math.abs(fit.residual(r.p))>.15).length>e.lane.rows.length*.1))continue
+    for(const e of all){
+      const t=fit.t.map(x=>x*Math.sign(dot(fit.t,e.lane.fit.t)))
+      const curve=laneCurve(e.lane.rows,{...fit,t})
+      e.center=s=>curve(s,e.axis.frame(s))
+      runs.set(e,all)
     }
-    const j=s>=last.s?rows.length-1:Math.max(1,rows.findIndex(o=>o.s>=s))
-    const a=rows[j-1],b=rows[j],t=(s-a.s)/(b.s-a.s)
-    return {offset:d=>mix2(add(a.p,a.n,d),add(b.p,b.n,d),t)}
   }
+}
+
+function joinFrame(arm){
+  const f=arm.edge?.center?.(arm.at)
+  const p=f?.offset(arm.road.centerOffset??0)??arm.paint?.p??arm.center??mix2(arm.left.inner,arm.right.inner,.5)
+  const t=f?f.t.map(x=>x*arm.dir):arm.paint?.t??arm.t
+  return {p,t}
 }
 
 function paint(edge,layer,centerLine){
@@ -143,54 +162,51 @@ function paint(edge,layer,centerLine){
     const width=dist(left,right)
     return {offset:d=>width ? mix2(left,right,.5+d/width) : mid}
   }
-  const L=axis.length, j=road.junction, half=road.width/2
-  // Only confirmed station ranges participate. Their ordinary lane centre
-  // is interpolated between existing cross sections outside the widening.
-  const exclusions=(road.centerExclusions??[]).filter(([a,b])=>
-    Number.isFinite(a)&&Number.isFinite(b)&&a>edge.start&&b<edge.end&&a<b)
-  // Extend normal sections across a mouth. Never sample the branch itself.
-  const ordinary=edge.center??paintFrame
-  const centerFrame=s=>{
-    if(s<edge.start&&startPaint)
-      return {offset:d=>mix2(startPaint.offset(d),ordinary(edge.start).offset(d),s/edge.start)}
-    if(s>edge.end&&endPaint)
-      return {offset:d=>mix2(ordinary(edge.end).offset(d),endPaint.offset(d),(s-edge.end)/(L-edge.end))}
-    const range=exclusions.find(([a,b])=>a<s&&s<b)
-    if(!range) return ordinary(s)
-    const [a,b]=range, t=(s-a)/(b-a)
-    const left=ordinary(a),right=ordinary(b)
-    return {offset:d=>mix2(left.offset(d),right.offset(d),t)}
+  const L=axis.length,j=road.junction,half=road.width/2
+  const shift=road.centerOffset??0
+  const reference=s=>{
+    if(s<edge.start&&startPaint)return startPaint(s/edge.start)
+    if(s>edge.end&&endPaint)return endPaint((L-s)/(L-edge.end))
+    const f=edge.center?.(s)??paintFrame(s)
+    return {offset:d=>f.offset(d+shift)}
   }
-  function rect(a,b,u,v,sample=paintFrame){
-    const low=Math.max(-half,u), high=Math.min(half,v)
-    if(low>=high || a>=L || b<=0 || b<=a) return
+  function rect(a,b,u,v,sample=reference,target=layer){
+    const low=Math.max(-half,u),high=Math.min(half,v)
+    if(low>=high||a>=L||b<=0||b<=a)return
     const from=Math.max(0,a),to=Math.min(L,b)
-    const frame=s=>s===0&&startPaint?startPaint:s===L&&endPaint?endPaint:sample(s)
-    const n=edge.samples?Math.ceil((to-from)/.5):1
+    if(target===centerLine||sample===reference&&to-from>.5)
+      return laneStroke(target,sample,L,from,to,low,high)
+    const n=edge.samples||startPaint||endPaint?Math.ceil((to-from)/.5):1
     const pos=(f,d)=>xyz(f.offset(d),.002)
-    let left=frame(from)
+    let left=sample(from)
     for(let i=1;i<=n;i++){
-      const right=frame(from+(to-from)*i/n)
-      const target=sample===centerFrame?centerLine:layer
+      const right=sample(from+(to-from)*i/n)
       target.quad(pos(left,low),pos(left,high),pos(right,high),pos(right,low))
       left=right
     }
   }
+  const centerStripe=(a,b)=>rect(a,b,-.075,.075,reference,centerLine)
+  const stop=(s,side,w)=>{
+    const f=reference(s),p=f.offset(0),n=sub(f.offset(side),p)
+    const available=Math.min(...[-.225,0,.225].map(ds=>
+      dot(sub(section(edge,s+ds,side).inner,p),n)))-.05
+    const width=Math.min(w,available)
+    if(width>.075)rect(s-.225,s+.225,side>0?.075:-width,side>0?width:-.075)
+  }
   for(const {s,depth,count,offset} of crossings){
     for(let i=0;i<count;i++){
       const x=offset+(i-(count-1)/2)*.9
-      rect(s-depth/2,s+depth/2,x-.225,x+.225)
+      rect(s-depth/2,s+depth/2,x-.225,x+.225,paintFrame)
     }
   }
   if(j){
     const [d,w]=j.stop,s=j.start?d:L-d
-    rect(s-.225,s+.225,j.start ? .075 : -w,j.start?w:-.075)
+    stop(s,j.start?1:-1,w)
   }
   for(const r of stops){
     const p=local(r.points[0]),s=axis.nearest(p)
     if(s<.25 || s>L-.25 || dist(p,axis.point(s))>2 || !r.direction) continue
-    if(r.direction>0) rect(s-.225,s+.225,-half+.2,-.1)
-    else rect(s-.225,s+.225,.1,half-.2)
+    if(!j||Math.abs(s-(j.start?j.stop[0]:L-j.stop[0]))>.45)stop(s,r.direction>0?-1:1,half-.2)
   }
   for(const mark of road.markings??[]){
     const {from=0,to=L,offset,width=.15,dash,gap}=mark
@@ -198,14 +214,13 @@ function paint(edge,layer,centerLine){
     for(const [a,b] of dash>0&&gap>0?stripes(from,to,dash,gap,0):[[from,to]])
       rect(a,b,offset-width/2,offset+width/2)
   }
-  if(road.centerLine){
-    const center=road.centerOffset??0
+  if(edge.hasCenter){
     const skip=crossings.map(c=>[c.s-c.depth/2,c.s+c.depth/2]).sort((a,b)=>a[0]-b[0])
     let a=0,b=L
     if(j){
       const end=j.cross[0]+j.cross[1]/2
       const limit=Math.min(L,end+20)
-      rect(j.start?end:L-limit,j.start?limit:L-end,center-.075,center+.075,centerFrame)
+      centerStripe(j.start?end:L-limit,j.start?limit:L-end)
       if(j.start) a=limit
       else b=L-limit
     }
@@ -213,7 +228,7 @@ function paint(edge,layer,centerLine){
       if(!startPaint) a=Math.max(a,edge.start)
       if(!endPaint) b=Math.min(b,edge.end)
     }
-    for(const [x,y] of stripes(a,b,5,5,road.phase??0,skip)) rect(x,y,center-.075,center+.075,centerFrame)
+    for(const [x,y] of stripes(a,b,5,5,road.phase??0,skip)) centerStripe(x,y)
   }
 }
 
@@ -233,8 +248,9 @@ function section(edge,s,side){
     const t=Math.min(count,Math.max(0,s/edge.axis.length*count)), i=Math.min(count-1,Math.floor(t))
     const [inner,outer]=mix2(rows[i].d,rows[i+1].d,t-i)
     const seam=s===edge.start||s===edge.end
-    const hit=seam ? edge.query?.(f,side,edge.cut?.surveyed?edge.road.width/2:half+width) : null
-    const p=hit?surveySection(f,side,hit):{inner:f.offset(side*inner),outer:f.offset(side*outer)}
+    const hit=seam ? edge.query?.(f,side,edge.cut?.surveyed?edge.road.width/2:half+width,width) : null
+    const credible=hit&&(hit.manual||hit.inner!==hit.outer||outer-inner<.1)
+    const p=credible?surveySection(f,side,hit):{inner:f.offset(side*inner),outer:f.offset(side*outer)}
     return {...p,...ramp(edge,s,side)}
   }
   return {inner:f.offset(side*half),outer:f.offset(side*(half+width)),...ramp(edge,s,side)}
@@ -250,9 +266,10 @@ function rim(layers,path,startCap,endCap,tangent,knots,parameters){
   const first=path(0),last=path(1)
   const width=p=>dist(p.inner,p.outer)
   const outline=[]
-  if(width(first) || width(last) || width(path(.5))){
+  if(width(first) || width(last) || width(path(.5)) || knots?.some(t=>width(path(t))>.01)){
     sidewalk(path,layers,layers.curb,layers.segment++,null,[],0,{
       startCap,endCap,outline,tangent,taper:true,knots,parameters,
+      ...(layers.compact?{compact:true,simple:true,continuous:!!knots?.length,spacing:knots?.length ? .9 : .3}:{}),
     })
   } else {
     const n=Math.max(8,Math.ceil(dist(first.inner,last.inner)/.32))
@@ -276,7 +293,8 @@ function graph({roads,regulations=[],openings=[]},curb,connections,query){
     if(connections?.owned.has(road.id)||connections?.inherited.has(road.id)) continue
     const cut=connections?.cuts.get(road.id)
     const axis=cut?.axis??alignment(road.points.map(local),{tolerance:.36,blend:12})
-    const edge={road,axis,curb,cut,profile:cut?.profile??profile([road.width/2,road.left,road.right],road.transitions),
+    const roadCurb={...curb,width:road.curbWidth??curb.width,height:road.curbHeight??curb.height}
+    const edge={road,axis,curb:roadCurb,cut,profile:cut?.profile??profile([road.width/2,road.left,road.right],road.transitions),
       stops:regulations.filter(r=>r.type==='stop' && r.roadId===road.id && r.points?.length),
       crossings:markings(road,axis,regulations),start:0,end:axis.length}
     if(query && !road.manualGeometry){
@@ -288,7 +306,7 @@ function graph({roads,regulations=[],openings=[]},curb,connections,query){
           const s=axis.length*i/count, f=axis.frame(s)
           const [half,l,r]=edge.profile(s)
           const fallback=[half,half+(side<0?l:r)]
-          const hit=query(f,side,fallback[1])
+          const hit=query(f,side,fallback[1],side<0?l:r)
           return {hit,fallback}
         })
         // Reject side-street returns, and interpolate only isolated misses
@@ -297,7 +315,8 @@ function graph({roads,regulations=[],openings=[]},curb,connections,query){
           const pair=h=>[h.inner.d,h.outer.d]
           const near=rows.slice(Math.max(0,i-3),i+4).filter(r=>r.hit)
           const valid=hit&&(hit.manual||near.filter(r=>pair(hit).every((d,k)=>Math.abs(pair(r.hit)[k]-d)<.45)).length>=3)
-          let distances=valid?pair(hit):fallback
+          const isolated=hit&&!hit.manual&&hit.inner===hit.outer&&near.some(r=>r.hit.inner!==r.hit.outer)
+          let distances=valid&&!isolated?pair(hit):fallback
           if(!valid && i>0 && i<count){
             const a=rows[i-1].hit,b=rows[i+1].hit
             if(a&&b&&pair(a).every((d,k)=>Math.abs(d-pair(b)[k])<.25))
@@ -339,7 +358,8 @@ function graph({roads,regulations=[],openings=[]},curb,connections,query){
         if(edge.samples) for(let q=cut;q<=Math.min(limit,size+10);q++){
           const f=edge.axis.frame(s+dir*q)
           if([-1,1].every(side=>{
-            const h=query(f,side,road.width/2+(side<0?road.left:road.right))
+            const walk=side<0?road.left:road.right
+            const h=query(f,side,road.width/2+walk,walk)
             return h&&(h.manual||h.inner.parallel>.98&&h.outer.parallel>.98)
           })){
             cut=q
@@ -360,7 +380,7 @@ function graph({roads,regulations=[],openings=[]},curb,connections,query){
           const f={p,tangent:arm.t,offset:v=>add(p,normal(arm.t),v)}
           return [-1,1].map(side=>{
             const width=road.width/2+road[side===1?'right':'left']
-            const hit=query?.(f,side,width)
+            const hit=query?.(f,side,width,width-road.width/2)
             return {...(hit?surveySection(f,side,hit):
               {inner:f.offset(side*road.width/2),outer:f.offset(side*width)}),amount:0,low:curb.low}
           })
@@ -379,22 +399,25 @@ function graph({roads,regulations=[],openings=[]},curb,connections,query){
     }
     junctions.push(arms.sort((a,b)=>a.angle-b.angle))
   }
-  for(const edge of edges) edge.center=centerSections(edge)
+  alignRuns(edges,junctions)
+  // A missing boundary pair is a survey gap. Never substitute RdCL
+  // for a painted centre on a surveyed road.
+  for(const edge of edges)edge.hasCenter=edge.road.centerLine&&(!edge.samples||!!edge.center)
   for(const arms of junctions){
     // Use an identical transverse seam where the dashed centreline spans nodes.
     for(const a of arms){
-      if(!a.edge || !a.road.centerLine) continue
-      const b=arms.find(b=>(b.edge||b.existing) && b.road.centerLine && dot(a.t,b.t)<-.95)
+      if(!a.edge?.hasCenter) continue
+      const b=arms.find(b=>(b.edge?.hasCenter||b.existing) && b.road.centerLine && dot(a.t,b.t)<-.95)
       if(!b) continue
-      const first=a.edge.center?.(a.at).offset(0)??mix2(a.left.inner,a.right.inner,.5)
-      const last=b.edge?.center?.(b.at).offset(0)??mix2(b.left.inner,b.right.inner,.5)
-      const distance=dist(first,last)
-      if(!distance) continue
-      const t=sub(first,last).map(v=>v/distance)
-      const p=mix2(first,last,.5)
-      const n=normal(t).map(v=>v*a.dir)
-      a.edge[a.dir===1?'startPaint':'endPaint']={offset:d=>add(p,n,d)}
-      if(b.existing) b.join={p,n:n.map(v=>-v*a.dir)}
+      const first=joinFrame(a),last=joinFrame(b)
+      if(dist(first.p,last.p)<.001)continue
+      const toward={p:last.p,t:last.t.map(v=>-v)}
+      const across=u=>bridge(toward,first,u)
+      a.edge[a.dir===1?'startPaint':'endPaint']=u=>{
+        const f=across(.5+.5*u)
+        return {offset:d=>f.offset(d*a.dir)}
+      }
+      if(b.existing)b.join={p:across(.5).p,at:u=>across(.5-.5*u)}
     }
   }
   return {edges,junctions}
@@ -455,19 +478,33 @@ function corner(layers,a,b){
     }
     return {inner,outer,...drop}
   }
+  // Keep the measured breakpoints. Bound the chord error even when just
+  // one side has knots and the other is a return curve.
+  for(const key of ['inner','outer'])if(!paths[key]){
+    function refine(a,b,depth){
+      const m=(a+b)/2,p=curve(key,a),q=curve(key,b)
+      if(depth<12&&[.25,.5,.75].some(t=>dist(mix2(p,q,t),curve(key,a+t*(b-a)))>.008)){
+        knots.push(m);refine(a,m,depth+1);refine(m,b,depth+1)
+      }
+    }
+    refine(0,1,0)
+  }
   const tangent=t=>t===0?a.t.map(v=>-v):t===1?b.t:null
   return rim(layers,path,!a.edge&&!a.existing,!b.edge&&!b.existing,tangent,knots)
 }
 
-function paintConnection(layer,{center,t,join,road,lineWidth}){
+function paintConnection(layer,{center,join,road,lineWidth}){
   const length=dist(join.p,center)
   const point=(s,side)=>{
     const d=side*lineWidth/2
-    return xyz(mix2(add(join.p,join.n,d),add(center,normal(t),d),s/length),.002-.0014*s/length)
+    return xyz(join.at(s/length).offset(d),.002-.0014*s/length)
   }
   for(const [a,b] of stripes(0,length,5,5,road.phase??0)){
     const end=length-b<1?length:b
-    layer.quad(point(a,-1),point(a,1),point(end,1),point(end,-1))
+    for(let s=a;s<end;s+=.5){
+      const next=Math.min(s+.5,end)
+      layer.quad(point(s,-1),point(s,1),point(next,1),point(next,-1))
+    }
   }
 }
 
@@ -488,7 +525,7 @@ function intersection(layers,arms){
 
 function pavement(layers,edge){
   const {start,end,road,axis}=edge
-  const count=Math.ceil((end-start)/(road.left || road.right ? .4 : 1))
+  const count=Math.ceil((end-start)/(layers.compact ? .9 : road.left || road.right ? .4 : 1))
   // Zip the two station lists, including the extra joints and ramp vertices
   // inserted by sidewalk(). Every triangle touches the actual curb toe.
   const sides=[-1,1].map(side=>{
@@ -527,7 +564,7 @@ function pavement(layers,edge){
     layers.road.triangle(a,b,xyz(next))
   }
   if(end===axis.length&&!edge.cut) wall(layers.slab,xyz(left.points[i]),xyz(right.points[j]))
-  paint(edge,layers.line,layers.centerLine)
+  if(!road.paint)paint(edge,layers.line,layers.centerLine)
 }
 
 export function buildRoads(data,mats,network){
@@ -536,10 +573,45 @@ export function buildRoads(data,mats,network){
   if(!(curb.length>=.05 && curb.transition>0)) throw Error("Invalid curb dimensions")
   const {edges,junctions}=graph(data,curb,network?.connections,network?.boundaries)
   const layers=Object.fromEntries(['road','walk','concrete','line','centerLine','slab','joint',...(mats.grass?['grass']:[])].map(k=>[k,new Layer()]))
-  const context={...layers,curb,segment:12}
-  for(const edge of edges) pavement(context,edge)
-  for(const arms of junctions) intersection(context,arms)
+  group.userData.boundaryIssues=network?.boundaries?.issues??[]
+  group.userData.missingCenters=edges.filter(e=>e.road.centerLine&&!e.hasCenter).map(e=>e.road.id)
+  group.userData.centers=edges.filter(e=>e.road.centerLine&&e.lane).map(e=>({
+    id:e.road.id,straight:e.lane.fit.straight,
+    start:e.center(e.start).offset(e.road.centerOffset??0),end:e.center(e.end).offset(e.road.centerOffset??0),
+  }))
+  // Audit each side independently, including seams in dashed gaps.
+  group.userData.paintSeams=[]
+  for(const arms of junctions){
+    const ends=[]
+    for(const a of arms){
+      const at=a.join?.at??(a.dir===1?a.edge?.startPaint:a.edge?.endPaint)
+      if(at)ends.push({id:a.road.id,t:a.t,at:at(0).offset(0),inside:at(.01).offset(0),
+        end:at(1).offset(0),expected:joinFrame(a).p})
+    }
+    if(ends.length)group.userData.paintSeams.push(ends)
+  }
+  const context={...layers,curb,segment:12,compact:data.secondary}
+  const surveyed=surveyedSurface(data,edges,context)
+  if(surveyed)Object.defineProperty(group.userData,'frontage',{value:data.fgd})
+  group.userData.generator='src/generators/roads.js'
+  group.userData.surfaceMode=surveyed?'surveyed':'legacy'
+  group.userData.pendingEdits=data.fgd?.pending??[]
+  for(const edge of edges){
+    if(surveyed){
+      if(!edge.road.paint)paint(edge,layers.line,layers.centerLine)
+      continue
+    }
+    context.curb=edge.curb
+    pavement(context,edge)
+  }
+  context.curb=curb
+  for(const arms of junctions){
+    if(!surveyed)intersection(context,arms)
+    else for(const arm of arms)if(arm.join)paintConnection(layers.centerLine,arm)
+  }
   for(const [k,layer] of Object.entries(layers))
     if(layer.positions.length) group.add(k==='centerLine'?layer.mesh('center-line',mats.line):layer.mesh(k,mats[k]))
+  if(surveyed)for(const o of group.children)if(['walk','road','concrete','joint','slab'].includes(o.name))
+    o.userData.generator='src/generators/surveyed-surface.js'
   return group
 }

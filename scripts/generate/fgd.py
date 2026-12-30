@@ -9,7 +9,7 @@ import ijson
 import shapely as sh
 from shapely.geometry import shape, Polygon, LineString, mapping
 from verify_fgd import verify
-from walk_faces import sidewalks
+from walk_faces import district_faces,select_road,registered_axes
 
 def transform(data, op):
     script = """
@@ -38,6 +38,9 @@ zone = Polygon(base['boundary'])
 scope = zone.buffer(.00036)
 counts = Counter()
 features = []
+raw_lines=[]
+source_ids = {}
+garden_paths=[]
 # Include the already-rendered approaches, without extending the district.
 vectors = json.loads(Path('survey/vector.json').read_text())
 
@@ -63,19 +66,26 @@ for file in ['fgd_boundaries', 'kita_ward_merged']:
                 if g['type']=='LineString': g=dict(type='Polygon',coordinates=rings)
                 geom=shape(g)
                 if geom.is_valid and zone.covers(geom): features.append(('bldg',g))
+            elif kind=='RdEdg' and p.get('type')=='庭園路等':
+                if coverage.intersects(shape(g)):
+                    garden_paths.extend((p.get('fid'),list(line.coords)) for line in sh.get_parts(shape(g))
+                                        if line.geom_type=='LineString')
             elif kind=='rdcl' or p.get('type') in ('真幅道路','歩道','分離帯'):
                 geom=shape(g)
                 if coverage.intersects(geom):
                     layer={'真幅道路':'lot_border','歩道':'curb','分離帯':'median'}.get(p.get('type'),'rdcl')
+                    source_ids.setdefault(layer,[]).append(p.get('fid'))
+                    if layer!='rdcl':raw_lines.append((layer,g['coordinates']))
                     features.append((layer if kind!='rdcl' else 'rdcl',g))
 print(counts)
 patch=args.patch or area/'walk-edits.geojson'
 manual=[]
 if patch.is_file():
-    for f in json.loads(patch.read_text())['features']:
-        k=f['properties']['_layer']
-        if k in ('curb','lot_border') and f['geometry']['type']=='LineString':
-            manual.append((k,f['geometry']))
+    with patch.open('rb') as stream:
+        for f in ijson.items(stream,'features.item',use_float=True):
+            k=f['properties']['_layer']
+            if k in ('curb','lot_border') and f['geometry']['type']=='LineString':
+                manual.append((k,f['geometry']))
 features.extend(manual)
 coords=transform([base['boundary']]+[g['coordinates'] for k,g in features],'local')
 zone=Polygon(coords[0])
@@ -87,19 +97,15 @@ for (k,g),c in zip(features,coords[1:]):
 manual_coords=coords[len(coords)-len(manual):] if manual else []
 edited={k:[c for (layer,_),c in zip(manual,manual_coords) if layer==k]
         for k in ('lot_border','curb')}
-def original_with_edits(k):
-    source=sh.union_all(layers[k][:-len(edited[k])] if edited[k] else layers[k])
-    lines=[LineString(c) for c in edited[k]]
-    # Recorded endpoint closures and manual traces are noded together.
-    # The runtime gives explicit corrections first choice at each section.
-    return sh.union_all([source,*lines])
-outer=original_with_edits('lot_border')
-walk=original_with_edits('curb')
-network=sh.union_all([outer.intersection(window),window.boundary],grid_size=0.00001)
-faces,cuts,dangles,invalid=sh.polygonize_full([network])
+def original(k):
+    # Keep the accepted baseline available if a patch is not topologically
+    # valid. adjustFaces applies each explicit correction exactly once.
+    return sh.union_all(layers[k][:-len(edited[k])] if edited[k] else layers[k])
+outer=original('lot_border')
+walk=original('curb')
 axes=sh.union_all([LineString(r) for r in transform([r['points'] for r in base['roads']],'local')])
 # Keep the connected road face threaded by the district graph, not the lots.
-road=max(sh.get_parts(faces),key=lambda f:f.intersection(axes).length)
+road,cuts,dangles,invalid,gaps=select_road(outer.intersection(window),window,axes)
 insufficient=road.area>window.area*.75 or road.intersection(axes).length<.6*axes.length
 def paths(g):
     return [list(l.coords) for l in sh.get_parts(sh.line_merge(g)) if l.length>.05]
@@ -110,8 +116,16 @@ perimeter=road.boundary.difference(window.boundary.buffer(.00002))
 edge=sh.union_all([perimeter,outer.intersection(corridor).difference(window)])
 output={'edge':paths(edge), 'walk':paths(walk.intersection(corridor)),
         'height':6,'buildings':[], 'manualEdge':edited['lot_border'], 'manualWalk':edited['curb']}
-walks,unresolved=sidewalks(road,outer,walk,window)
-output['sidewalks']=[mapping(p)['coordinates'] for p in walks]
+tags={'curb':'walk','lot_border':'edge','median':'median'}
+output['sourceIds']={tags[k]:ids for k,ids in source_ids.items() if k in tags}
+output['raw']={k:[] for k in tags.values()}
+for (name,_),points in zip(raw_lines,transform([p for _,p in raw_lines],'local')):
+    output['raw'][tags[name]].append(points)
+walks,unresolved=district_faces(output,road,outer,walk,sh.union_all(layers['median']),window,registered_axes(base))
+from walk_faces import classify_gaps
+garden_local=transform([pts for _,pts in garden_paths],'local') if garden_paths else []
+classify_gaps(output,gaps,[(fid,line) for (fid,_),line in zip(garden_paths,garden_local)])
+output['unresolved']['edge']=paths(sh.union_all([cuts,dangles,invalid]))
 print('sidewalk polygons',len(walks),'m²',round(sum(p.area for p in walks),2),
       'unclosed curb m',round(unresolved.length,2))
 review=[]

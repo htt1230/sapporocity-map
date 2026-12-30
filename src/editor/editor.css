@@ -1,6 +1,11 @@
 *{box-sizing:border-box}body{margin:0;height:100dvh;display:grid;grid-template:58px 1fr / 242px 1fr 290px;color:#1e3242;background:#fff;font:13px/1.55 system-ui,"Yu Gothic UI",sans-serif;overflow:hidden}
 header,.row,#tools,h2,button{display:flex;align-items:center;gap:7px}
 header{grid-column:1/-1;background:#192e3d;color:white;padding:0 16px;gap:10px}
+#district{background:#284654;color:white;border:1px solid #54707d;max-width:24vw}
+#district:focus{outline:2px solid #72e2c7}
+#inspector .row{flex-wrap:wrap}
+#inspector .row button{font-size:12px;padding:6px 8px}
+#inspector .rule{border-top:1px solid #dce6e7;padding:10px 0}
 header strong{font-size:16px;letter-spacing:.03em}b{font-size:24px;color:#63dec5;vertical-align:middle}header small{margin-right:18px}
 #state{margin-left:auto;color:#9fdfcf;font-size:12px}
 button,select,input{font:inherit;color:inherit;border:1px solid #d6dfe4;border-radius:6px;background:white;min-width:0;padding:7px 9px}
@@ -49,3 +54,20 @@ main{position:relative}#map{position:absolute;inset:0;background-color:#e9efec;b
 .stat strong{font-size:20px;color:#087868}
 @media(max-width:1080px){body{grid-template-columns:202px 1fr 240px}aside{padding:0 9px}header small{display:none}#tools{gap:2px}#tools button{padding:6px}#hint{white-space:normal;width:max-content;max-width:92%}}
 @media(max-width:780px){body{display:flex;overflow:auto;flex-wrap:wrap;height:auto}header{width:100%;flex-wrap:wrap;padding:8px}main{width:100%;height:54vh;order:1}aside{width:50%;order:2;height:60vh}#tools{max-width:98%;font-size:11px}#layers{grid-template-columns:1fr}}
+.signal-pack{margin:12px 0;padding:10px;background:#f0f7f6;border:1px solid #c6ded8;border-radius:8px}
+.signal-pack summary{cursor:pointer;font-weight:600;color:#12665c}
+.signal-pack small{display:block;margin:8px 0;overflow-wrap:anywhere}
+.signal-pack>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#inspector .signal-pack label{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;margin:0;font-size:11px}
+.signal-pack :is(input,select,button){width:100%;min-width:0}
+#pack-model{margin-top:8px;height:126px;font-size:12px}
+#pack-model option{padding:4px}
+#pack-apply:enabled{background:#087667;color:white}
+
+#rail-menu {padding:10px 0;border-top:1px solid #ccd6da}
+#rail-menu summary {cursor:pointer;font-weight:600}
+#rail-menu label,#rail-edit label {display:flex;align-items:center;gap:6px;margin:5px 0}
+#rail-edit label {justify-content:space-between}
+#rail-edit input {width:100px}
+#rail-edit {color:#223440;min-width:206px}
+.rail-node {background:#f79136;border-radius:50%;border:2px solid white}

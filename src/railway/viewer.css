@@ -1,0 +1,42 @@
+*{box-sizing:border-box}
+:root{font:14px/1.6 system-ui,'Yu Gothic UI',sans-serif;color:#e8eced;background:#142026}
+body{margin:0;display:grid;grid-template:66px minmax(0,1fr)/248px 1fr;height:100dvh}
+header,nav button,#actions,label{display:flex;align-items:center;gap:12px}
+header{grid-column:1/-1;padding:0 24px;border-bottom:1px solid #ffffff20}
+h1{font-size:17px;letter-spacing:.08em}
+header svg,header a,aside a{color:#78e5c9}
+a{text-decoration:none;font-weight:600}
+header a{margin-left:auto}
+aside{padding:22px 16px;overflow:auto}
+small{letter-spacing:.12em;font-weight:650}
+aside small{color:#a6b5bb;margin-left:14px}
+aside a{display:block;margin:20px 12px}
+nav{margin-top:16px}
+button{cursor:pointer;border:0;font:inherit;font-weight:600;padding:9px 14px;border-radius:6px;background:transparent;color:inherit}
+nav button{width:100%;margin-bottom:4px;text-align:left}
+nav span{font:12px monospace;opacity:.66}
+button:hover{background:#ffffff1c}
+button[aria-pressed=true]{color:#102425;background:#77e6c5}
+main{position:relative;overflow:hidden;background:linear-gradient(#f6f8f9,#d4dde2);color:#152e34}
+canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+section{position:absolute;top:25px;left:30px;pointer-events:none;text-shadow:0 1px 5px #fff}
+section small{color:#1f655b;background:#f4f7f8de;padding:2px 6px}
+section h2{width:fit-content;background:#f4f7f8e6;padding:0 7px}
+h2{margin:3px 0;font-size:clamp(20px,2.4vw,32px)}
+p{margin:0;font-size:13px;max-width:46em;background:#f4f7f8c9;padding:3px 8px;border-left:2px solid #347b70}
+#actions{color:white;position:absolute;bottom:45px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#162229ed;border-radius:10px;box-shadow:0 6px 16px #17324527;padding:6px;gap:3px;max-width:96%;overflow:auto}
+#actions label{padding:0 8px}
+input{accent-color:#7ee7c8;width:90px}
+[hidden]{display:none!important}
+footer,#status{position:absolute;font-size:12px;bottom:12px;text-align:center;left:0;right:0}
+footer{color:#25343c;background:#e2edefd6;max-width:max-content;margin:auto;padding:1px 8px;border-radius:5px}
+#status{bottom:26%;font-size:15px;color:#225a5e;pointer-events:none}
+body.dim main{background:linear-gradient(#17212d,#495664);color:white}
+.dim section{color:#142528;text-shadow:none}
+.dim h2,.dim section small{color:white}
+@media(max-width:800px){
+body{grid-template:52px auto minmax(0,1fr)/1fr}header{padding:0 10px}h1{font-size:14px}
+aside{padding:5px;display:flex;align-items:center}aside small,aside a{display:none}
+nav{display:flex;margin:0}nav button{white-space:nowrap;margin:0;gap:7px;font-size:13px}
+section{inset:12px 14px auto}#actions button{padding:7px}footer{font-size:10px}}

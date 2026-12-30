@@ -17,7 +17,7 @@ for h in read(area/'housing.json')['houses']:
     if b and 'offsets' in b['profile']:
         homes.append(Polygon(np.add(b['referenceRing'],b['profile']['offsets'])))
     else:
-        homes.append(Polygon(foot[h['index']][0]))
+        homes.append(Polygon((h.get('supplement') or foot[h['index']])[0]))
 houses=sh.union_all(homes)
 counts={}
 failures=[]

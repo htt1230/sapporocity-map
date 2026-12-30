@@ -790,5 +790,11 @@
     "gmlId": "K17_5089515510_43232",
     "file": "FG-GML-644153-BldA-20260701-0001.xml",
     "maxDeviationM": 0.0
+  },
+  "bldg_c51e4c32-dbd6-4c70-b027-adeca331a865": {
+    "fid": "20260625-50895-15534-s-25316",
+    "gmlId": "K17_5089515510_8219",
+    "file": "FG-GML-644153-BldA-20260701-0001.xml",
+    "maxDeviationM": 0.001793
   }
 }

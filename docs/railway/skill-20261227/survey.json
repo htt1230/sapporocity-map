@@ -1,0 +1,51 @@
+{
+  "target_id": "sassho-takuhoku-platform",
+  "references": [
+    {
+      "id": "platformPhoto",
+      "source": "target",
+      "relation": "exact",
+      "media": "photo",
+      "file": "../platform-ref.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:JR_Sassho-Line_Takuhoku_Station_Platform.jpg",
+      "date": "2017-05-29",
+      "direction": "1番ホーム東側から篠路方向",
+      "dimensions": [],
+      "confidence": "high",
+      "rights": "Mister0124 / CC BY-SA 4.0",
+      "findings": "上屋の色と対向ホームの背面壁。現在の状態、正確な壁の終端および寸法は未確認。"
+    }
+  ],
+  "parts": [
+    {
+      "id": "canopy-colour",
+      "status": "photo-verified",
+      "reference_ids": [
+        "platformPhoto"
+      ],
+      "finding": "柱・梁は青緑系に見える。照明差による色の誤差あり。"
+    },
+    {
+      "id": "opposite-wall",
+      "status": "estimated",
+      "reference_ids": [
+        "platformPhoto"
+      ],
+      "finding": "2017年写真で確認できる範囲に壁がある。見えない範囲と現況の終端は推定。"
+    },
+    {
+      "id": "station-sign-font",
+      "status": "unknown",
+      "reference_ids": [],
+      "finding": "近接画像へのアクセスがHTTP 429で失敗したため輪郭未取得。"
+    },
+    {
+      "id": "platform-geometry",
+      "status": "unknown",
+      "reference_ids": [
+        "platformPhoto"
+      ],
+      "finding": "屋根断面、柱の数、点字ブロックの実寸は未確認。"
+    }
+  ]
+}

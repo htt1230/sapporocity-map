@@ -1,0 +1,112 @@
+{
+  "stats": {
+    "stations": 1935,
+    "openings": 0,
+    "profiles": 6,
+    "maxStep": 0.002003027650061995,
+    "boundarySamples": 0
+  },
+  "errors": {
+    "no-frontage": 4
+  },
+  "examples": {
+    "no-frontage": [
+      "district-roads",
+      "district-takuhoku-7-8",
+      "district-takuhoku-5"
+    ]
+  },
+  "reports": {
+    "sapporocity-issue-2026-12-27T06-45-07-135Z-a4abd2d6": {
+      "check": "grade",
+      "status": "pass",
+      "fixedVersion": "road-join-v2",
+      "replay": {
+        "mesh": "road",
+        "face": 837,
+        "point": [
+          -3.3681,
+          0,
+          33.2549
+        ],
+        "original": null
+      }
+    },
+    "sapporocity-issue-2026-12-27T06-45-30-212Z-2d10a7d8": {
+      "check": "grade",
+      "status": "pass",
+      "fixedVersion": "road-join-v2",
+      "replay": {
+        "mesh": "road",
+        "face": 2859,
+        "point": [
+          -4.3137,
+          0,
+          99.1663
+        ],
+        "original": null
+      }
+    },
+    "sapporocity-issue-2026-12-27T06-46-59-537Z-898423b2": {
+      "check": "kerb",
+      "status": "pass",
+      "fixedVersion": "road-join-v2",
+      "replay": {
+        "mesh": "arterial-road",
+        "face": 388,
+        "point": [
+          -226.326,
+          0,
+          -303.4776
+        ],
+        "original": null
+      }
+    },
+    "sapporocity-issue-2026-12-27T06-47-37-837Z-30c2ee85": {
+      "check": "street",
+      "status": "pass",
+      "fixedVersion": "road-join-v2",
+      "replay": {
+        "mesh": "road",
+        "face": 4130,
+        "point": [
+          -426.1535,
+          0,
+          -301.6883
+        ],
+        "original": null
+      }
+    },
+    "sapporocity-issue-2026-12-27T06-49-04-069Z-383fe206": {
+      "check": "lot",
+      "status": "pass",
+      "fixedVersion": "road-join-v2",
+      "replay": {
+        "mesh": "walk",
+        "face": 59,
+        "point": [
+          -470.6699,
+          0.1813,
+          -297.0555
+        ],
+        "original": null
+      }
+    },
+    "sapporocity-issue-2026-12-27T11-24-43-486Z-89eedef6": {
+      "check": "frontage",
+      "status": "pass",
+      "fixedVersion": "road-join-v3",
+      "roadId": "barato-fukui-west",
+      "replay": {
+        "mesh": "arterial-road",
+        "face": 1452,
+        "point": [
+          -99.2841,
+          0,
+          -302.8549
+        ],
+        "original": "10ffb5bf-a11c-4cf6-a44c-ffbec0a51579"
+      }
+    }
+  }
+}

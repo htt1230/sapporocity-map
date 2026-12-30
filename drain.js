@@ -14,18 +14,7 @@ export function openings(data, armIndex, side) {
     if (a < arm.start - 1e-8 || b > arm.end + 1e-8 || result.some((o) => a < o.b + 0.1 && b > o.a - 0.1))
       continue
     // The top slab may meet the cut or another slab at a custom spacing.
-    const right = d.offset + d.width
-    const margin = Math.max(0, Math.min(d.type === 6 ? 0.012 : 0.16, a - arm.start, arm.end - b))
-    result.push({
-      a,
-      b,
-      left: d.offset,
-      right,
-      min: Math.max(0, d.offset - (d.type === 6 ? 0.012 : 0.02)),
-      max: right + (d.type === 6 ? 0.012 : 0.14),
-      start: a - margin,
-      end: b + margin,
-    })
+    result.push(drainOpening(d,center,Math.min(a-arm.start,arm.end-b)))
   }
   result.sort((x, y) => x.a - y.a)
   for (let i = 1; i < result.length; i++) {
@@ -36,10 +25,17 @@ export function openings(data, armIndex, side) {
   return result
 }
 
+export function drainOpening(d,center,clearance) {
+  const a=center-d.length/2,b=center+d.length/2,right=d.offset+d.width
+  const margin=Math.max(0,Math.min(d.type===6?.012:.16,clearance))
+  return {a,b,left:d.offset,right,min:Math.max(0,d.offset-(d.type===6?.012:.02)),
+    max:right+(d.type===6?.012:.14),start:a-margin,end:b+margin}
+}
+
 export function drain(layers, d, opening, project) {
   const { a, b, left, right } = opening
   const { type, thickness: h } = d
-  const brown = d.finish === 1 || (!d.finish && type === 6)
+  const brown = d.finish !== 2
   const metal = brown ? 'iron' : 'zinc'
   const rim = 0.01
   function box(mat, x0, x1, z0, z1, y0, y1, tint = 1) {

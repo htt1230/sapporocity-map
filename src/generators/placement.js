@@ -69,7 +69,7 @@ export function legacyPoleIssue([x,z],ground,verge) {
 }
 
 export function planFacilities(area,ground) {
-  const issues=[], items=[], byId=new Map()
+  const issues=[], items=[], byId=new Map((area.nativePoles??[]).map(p=>[p.id,p]))
   for(const item of area.items){
     let placed=item
     if(item.kind==='wire') continue
@@ -83,9 +83,24 @@ export function planFacilities(area,ground) {
       const radius=(item.modelId==='steel'?.137:.183)*(item.scale||1)+.018
       const yaw=((item.rotation??0)-6.3)*Math.PI/180
       const toward=[Math.cos(yaw),Math.sin(yaw)]
-      const verge=item.verge && !locked && !intersectsDisk(ground.road,x,z,radius)
+      const verge=item.verge && !intersectsDisk(ground.road,x,z,radius)
         && !intersectsDisk(ground.paint,x,z,radius) && !intersectsDisk(ground.walk,x,z,radius)
-      const point=verge?p:placePole(p,radius,ground,{toward,locked})
+      let point=verge?p:placePole(p,radius,ground,{toward,locked})
+      if(!point&&item.verge&&!locked&&item.source==='道路断面から推定'){
+        // No raised walk at this station. Search the same roadside using
+        // the final pavement footprint, excluding recorded building lots.
+        const blocked=area.siteChecks?.get(item.scope)
+        for(const d of [.15,.3,.45,.6,.75,1]){
+          for(const s of [-1,1]){
+            const a=x+toward[0]*d*s,b=z+toward[1]*d*s
+            if(!blocked?.(a,b)&&!intersectsDisk(ground.road,a,b,radius)&&
+               !intersectsDisk(ground.walk,a,b,radius)&&!intersectsDisk(ground.paint,a,b,radius)){
+              point=[a,b];break
+            }
+          }
+          if(point)break
+        }
+      }
       if(!point){
         issue(hasRoad?'pole-on-road':'pole-outside-walk')
         if(!locked) continue
@@ -107,19 +122,26 @@ export function planFacilities(area,ground) {
         const [lon,lat]=geo(point)
         placed={...item,lon,lat,lampYaw:lampDirection?.yaw,groundY:ground.walk.at(...point)}
       }
+    } else if(item.kind==='busStop'){
+      // Manual bus stops retain their surveyed/edited position; flag an
+      // intersecting square base using its conservative circumscribed circle.
+      const radius=.248*Math.SQRT2*(item.scale||1)
+      if(intersectsDisk(ground.road,x,z,radius)||intersectsDisk(ground.paint,x,z,radius))issue('bus-stop-on-road')
+      else if(!clear(p,radius,ground))issue('bus-stop-outside-walk')
+      const groundY=ground.walk.at(x,z)
+      if(groundY!=null)placed={...item,groundY}
     } else if(['signal','pedestrian','sign','grass'].includes(item.kind)&&hasRoad &&
-              !(item.legacyUnchanged&&['signal','pedestrian'].includes(item.kind))){
+              !((item.legacyUnchanged||item.useLegacyPost)&&['signal','pedestrian'].includes(item.kind))){
       // Legacy signal records can refer to the head over a lane instead of
       // its mast. Only edited or standalone fixtures have a base here.
-      issue(item.kind+'-on-road')
-      if(item.kind==='grass'&&!locked) continue
-      if(item.kind==='sign'&&!locked){
-        const point=placePole(p,.15,ground)
-        if(!point) continue
+      if(!locked&&['grass','sign'].includes(item.kind)){
+        const radius=item.kind==='grass'?.04:.15
+        const point=placePole(p,radius,ground,{toward:[1,0]})??placePole(p,radius,ground,{toward:[0,1]})
+        if(!point){issue(item.kind+'-on-road'); continue}
         const [lon,lat]=geo(point)
-        placed={...item,lon,lat,groundY:ground.walk.at(...point)}
-      }
-    } else if(['cover','drain'].includes(item.kind)&&!hasRoad&&ground.walk.at(x,z)==null){
+        placed={...item,lon,lat,groundY:ground.walk.at(...point),placementAdjustment:'surveyed-verge'}
+      }else issue(item.kind+'-on-road')
+    } else if(item.kind==='cover'&&!hasRoad&&ground.walk.at(x,z)==null){
       issue(item.kind+'-outside-surface')
       if(!locked) continue
     }

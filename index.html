@@ -43,17 +43,61 @@
           <strong>拓北・茨戸福移通を読み込み中</strong>
           <div class="loading-row">
             <span id="loading-stage" role="status">描画プログラムを読み込んでいます…</span>
-            <span id="loading-percent">0%</span>
+            <span id="loading-percent">0 / 12 工程</span>
           </div>
           <progress id="loading-progress" max="100" value="0" aria-label="読み込み進捗"></progress>
+          <progress id="loading-part" aria-label="現在の工程"></progress>
+          <div id="loading-tasks"></div>
           <div class="loading-row loading-meta">
-            <span id="loading-note">進捗は完了した工程の目安です</span>
+            <span id="loading-note">容量を計測中</span>
             <span id="loading-elapsed">0秒</span>
           </div>
           <button id="loading-retry" hidden>再読み込み</button>
         </div>
       </div>
     </main>
+    <button id="report-open" type="button" title="現在の視点で問題を記録" aria-keyshortcuts="R" hidden>問題報告 <kbd>R</kbd></button>
+    <div id="report-toast" role="status" hidden></div>
+    <dialog id="issue" aria-labelledby="issue-title">
+      <div class="issue-row">
+        <strong id="issue-title">問題を記録</strong>
+        <button type="button" id="issue-toggle">記録一覧</button>
+        <button type="button" id="issue-close" aria-label="閉じる">✕</button>
+      </div>
+      <form id="issue-form">
+        <div id="issue-preview">
+          <img id="issue-image" alt="報告時の視点。クリックで問題箇所を選択" draggable="false">
+          <i id="issue-pin"></i>
+        </div>
+        <div class="issue-row">
+          <span id="issue-place"></span>
+          <button type="button" id="issue-here">足元を指定</button>
+        </div>
+        <small>画像をクリックすると印を移動できます。初期位置は画面中央です。</small>
+        <label>分類
+          <select id="issue-category">
+            <option>歩道・縁石</option><option>車道・交差点</option><option>路面標示</option>
+            <option>排水設備</option><option>信号・標識</option><option>電柱・電線・街灯</option>
+            <option>鉄道・駅・踏切</option><option>建物・地面</option><option>移動・衝突</option><option>描画・FPS</option><option>その他</option>
+          </select>
+        </label>
+        <textarea aria-label="問題の内容" id="issue-reason" maxlength="2000" rows="3" required placeholder="どこが、どのようにおかしいですか？" autofocus></textarea>
+        <div class="issue-row">
+          <button type="button" id="issue-folder" hidden>保存先を選択</button>
+          <small id="issue-storage">ブラウザ内に保存</small>
+          <button type="submit" id="issue-save">記録する</button>
+        </div>
+      </form>
+      <section id="issue-history" hidden>
+        <div class="issue-row"><span id="issue-count"></span><button id="issue-archive">全件 JSON＋画像 ZIP ↓</button><button id="issue-all">全件 JSON ↓</button></div>
+        <div id="issue-list"></div>
+      </section>
+      <div id="issue-message" role="status"></div>
+    </dialog>
+    <div id="fps" hidden>
+      <strong>— FPS</strong><span>計測中</span>
+      <button type="button" title="直近600区間の負荷ログをCSVで保存" aria-label="FPSログをCSVで保存">ログ ↓</button>
+    </div>
     <canvas id="axis" width="224" height="224" aria-label="座標軸"></canvas>
     <div id="conditions">
       <select id="preset" aria-label="天候">
@@ -66,7 +110,7 @@
     </div>
     <aside hidden>
       <div class="row">
-        <strong>モデル設定</strong><button id="close" data-icon="close" aria-label="閉じる"></button>
+        <strong>モデル設定</strong><a class="edit-link" href="snow.html">雪景色を試す ↗</a><button id="close" data-icon="close" aria-label="閉じる"></button>
       </div>
       <div id="fields"></div>
       <div class="row settings-actions">
@@ -75,7 +119,7 @@
       </div>
       <div id="settings-status" role="status"></div>
     </aside>
-    <a href="docs/district/housing-pilot.html" id="housing-progress" hidden
+    <a href="samples/housing/index.html" id="housing-progress" hidden
        style="position:fixed;left:14px;top:calc(var(--bar) + 60px);z-index:2;background:#19232ee8;color:white;padding:6px 12px;border-radius:7px;font-size:13px">
       住宅調査　灰色は暫定 ↗</a>
     <nav aria-label="観察位置">
@@ -95,6 +139,7 @@
       <button data-icon="box" title="拓北7条2丁目と周辺道路">拓北7-2</button>
       <button data-icon="top" title="拓北7条2丁目を真上から見る">街区俯瞰</button>
       <button data-icon="box" title="拓北7条2丁目の試験5棟。灰色の建物は未確認。歩行でこの通りから出発">住宅街</button>
+      <button data-districts data-icon="top" title="拓北7条と8条の全街区を俯瞰">拓北7・8条</button>
     </nav>
     <footer>
       <div id="help">
@@ -103,25 +148,19 @@
         ><span>ホイール <b>ズーム</b></span
         ><span>ダブルクリック <b>注視</b></span>
       </div>
-      <div id="keys">WASD　移動　 Shift　ダッシュ　 F　<span id="speed-mode">超速 OFF</span>　 Space　ジャンプ　 ホイール　ズーム　 Esc　観察に戻る</div>
+      <div id="keys">WASD　移動　 Shift　ダッシュ　 F　<span id="speed-mode">超速 OFF</span>　 Space　ジャンプ　 ホイール　ズーム　 R　問題報告　 Esc　観察に戻る</div>
       <a href="docs/DISTRICT.md" target="_blank" rel="noopener">国土地理院・PLATEAU・Geoshape・JARTIC・© OSM contributors ↗</a>
     </footer>
     <script type="module">
       const loading = document.getElementById('loading')
-      const start = performance.now()
+      let status
       const retry = document.getElementById('loading-retry')
       retry.onclick = () => location.reload()
-      const timer = setInterval(() => {
-        const seconds = Math.floor((performance.now() - start) / 1000)
-        document.getElementById('loading-elapsed').textContent = seconds + '秒'
-        if (seconds >= 20) {
-          document.getElementById('loading-note').textContent = '読み込みに時間がかかっています'
-          retry.hidden = false
-        }
-      }, 1000)
       try {
+        status=await import('./src/loading.js')
         await import('./main.js')
       } catch (error) {
+        status?.finish(error)
         console.error(error)
         loading.querySelector('strong').textContent = '読み込みに失敗しました'
         const stage = document.getElementById('loading-stage')
@@ -130,8 +169,6 @@
           error.message || error.target?.src || 'ファイルの取得または描画に失敗しました。'
         loading.classList.add('loading-error')
         retry.hidden = false
-      } finally {
-        clearInterval(timer)
       }
     </script>
   </body>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#15293b">
+<link rel="icon" href="data:," />
+<title>拓北の雪景色｜札幌市 3D マップ</title>
+<link rel="stylesheet" href="src/bus.css">
+<link rel="stylesheet" href="src/snow/winter.css">
+</head>
+<body>
+<main id="world" aria-label="拓北全域の冬の3Dモデル"></main>
+<header class="glass">
+  <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="twig" d="M16 16V2m-4 4 4 4 4-4"/><use href="#twig" transform="rotate(60 16 16)"/><use href="#twig" transform="rotate(120 16 16)"/><use href="#twig" transform="rotate(180 16 16)"/><use href="#twig" transform="rotate(240 16 16)"/><use href="#twig" transform="rotate(300 16 16)"/></svg>
+  <div><h1>拓北の雪景色</h1><small>札幌市北区 · 拓北</small></div>
+  <button id="toggle" title="設定の開閉" aria-controls="settings" aria-expanded="true">−</button>
+</header>
+<section class="glass" id="settings">
+  <div class="labels"><strong>雪の状態</strong><button id="reset" title="初期設定に戻す">↺ 初期化</button></div>
+  <div class="states" id="modes">
+    <button data-mode="0">新雪</button><button data-mode="1">圧雪</button>
+    <button data-mode="2" aria-pressed="true">除雪後</button><button data-mode="3">排雪後</button>
+    <button data-mode="5">ロータリー排雪</button>
+    <button data-mode="4">排雪後・再凍結</button>
+  </div>
+  <p id="note" aria-live="polite">道路の両側に雪を寄せ、車の通り道を確保。</p>
+  <label for="depth">積雪の目安 <output id="depthOut">45 cm</output></label>
+  <input id="depth" type="range" min="0" max="100" value="45">
+  <label for="rate">降り方 <output id="rateOut"></output></label>
+  <input id="rate" type="range" min="0" max="100" value="38">
+  <label for="wind">横風 <output id="windOut"></output></label>
+  <input id="wind" type="range" min="-5" max="5" step=".5" value="1">
+  <div class="labels accumulate"><label for="grow">降った雪を積もらせる</label><input id="grow" type="checkbox" role="switch"></div>
+  <div class="labels sub"><span>時間を短縮して表示</span><output id="extra">＋0 cm</output></div>
+  <div class="rule"></div>
+  <label for="weather">冬の光
+    <select id="weather"><option value="day">昼の晴れ間</option><option value="gray">雪雲</option><option value="sunset">夕暮れ</option></select>
+  </label>
+  <a href="snow.html?bus=1">雪道でバスを運転 ↗</a>
+  <a href="index.html">通常版のマップへ ↗</a>
+</section>
+<nav class="glass" aria-label="カメラ位置">
+  <button data-view="street" aria-pressed="true">通り</button>
+  <button data-view="junction">拓北交差点</button>
+  <button data-view="side">横の通り</button>
+  <button data-view="home">家屋109</button>
+  <button data-view="surface">路面</button>
+  <button data-view="bank">雪山</button>
+  <button data-view="sky">俯瞰</button>
+</nav>
+<footer class="glass"><span id="guide">ドラッグで視点移動　/　WASD で歩行　/　ホイールで拡大</span><button id="hide">非表示 (H)</button></footer>
+<button id="show" class="glass" hidden>設定を表示</button>
+<div id="load" role="status">雪景色を準備中…</div>
+<script type="module" src="src/snow/winter.js"></script>
+</body>
+</html>

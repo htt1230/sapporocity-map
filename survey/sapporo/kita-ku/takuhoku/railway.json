@@ -1,0 +1,256 @@
+{
+  "id": "sassho-takuhoku",
+  "name": "札沼線・拓北",
+  "meshes": [
+    "644152",
+    "644153"
+  ],
+  "railType": "普通鉄道",
+  "route": "40201000081",
+  "tiles": [
+    "railcl_16_58504_24042",
+    "railcl_16_58505_24042",
+    "railcl_16_58506_24042"
+  ],
+  "clip": [
+    -553,
+    50,
+    595,
+    398
+  ],
+  "count": 2,
+  "gauge": 1.067,
+  "heightProfile": [
+    [
+      -553,
+      5.9
+    ],
+    [
+      -494,
+      5.9
+    ],
+    [
+      -232,
+      0.52
+    ],
+    [
+      -62,
+      0.36
+    ],
+    [
+      -10,
+      0.014
+    ],
+    [
+      8,
+      0.014
+    ],
+    [
+      24,
+      0.34
+    ],
+    [
+      180,
+      0.34
+    ],
+    [
+      423,
+      1.08
+    ],
+    [
+      452,
+      1.08
+    ],
+    [
+      595,
+      0.64
+    ]
+  ],
+  "replaces": [
+    "20260625-50895-15534-s-28318",
+    "20260625-50895-15534-s-28322",
+    "20260625-50895-15534-s-28744",
+    "20260625-50895-15534-s-28743",
+    "20260625-50895-15534-s-28330"
+  ],
+  "sources": {
+    "track": "国土地理院 基盤地図情報 RailCL 644152 / 644153 20260701 普通鉄道、ベクトルタイルは複線以上の路線照合のみ",
+    "gauge": "https://japanrailatlas.com/ja/lines/sassho-line",
+    "station": "https://blog.hamatokotan.com/station/takuhoku/",
+    "platform": "https://ekimeguri.blog.jp/takuhoku.html",
+    "kato": "https://hbc.blog.jp/SasshoLine_12k091.html",
+    "kosan": "https://hbc.blog.jp/SasshoLine_12k530.html",
+    "bridge": "https://www.google.com/maps/@43.15424,141.37358,173m/data=!3m1!1e3",
+    "aerial": "https://www.google.com/maps/@43.15548,141.3813,232m/data=!3m1!1e3"
+  },
+  "unknown": [
+    "支持点の実測位置・設備寸法・軌道高・道床・架線高は推定",
+    "西端は跨道橋。標高・桁断面は推定",
+    "踏切の現況と信号現示、分岐器、継目、ATS、張力調整装置は未確認",
+    "駅の輪郭はBldA参照、窓・乗降場端・南口・屋根・跨線橋は暫定"
+  ],
+  "supports": [
+    -542,
+    -502,
+    -460,
+    -421,
+    -380,
+    -335,
+    -290,
+    -243,
+    -195,
+    -145,
+    -99,
+    -55,
+    -16,
+    15,
+    53,
+    96,
+    139,
+    177,
+    218,
+    264,
+    307,
+    351,
+    396,
+    425,
+    462,
+    504,
+    545,
+    588
+  ],
+  "features": [
+    {
+      "id": "kato",
+      "kind": "crossing",
+      "name": "加藤作場踏切",
+      "type": "gated",
+      "section": [
+        -1.2
+      ],
+      "width": 14.76,
+      "status": "estimated",
+      "source": "kato",
+      "observed": "門型高さ制限4.5m、警報機、遮断棒、非常ボタン、踏板・歩道"
+    },
+    {
+      "id": "kosan",
+      "kind": "crossing",
+      "name": "興産社踏切",
+      "type": "pedestrian",
+      "section": [
+        435.6
+      ],
+      "width": 3.1,
+      "status": "estimated",
+      "source": "kosan",
+      "observed": "第3種、警報機、別置き警標、階段と傾斜通路。遮断棒・非常ボタンなし"
+    },
+    {
+      "id": "west",
+      "kind": "bridge",
+      "section": [
+        -553,
+        -494
+      ],
+      "status": "estimated",
+      "source": "bridge"
+    },
+    {
+      "id": "north",
+      "kind": "station",
+      "name": "拓北駅 北口",
+      "type": "north",
+      "points": [
+        [
+          64.45,
+          131.2
+        ]
+      ],
+      "height": 4.4,
+      "width": 19.4,
+      "rotation": 4.7,
+      "status": "estimated",
+      "source": "station",
+      "observed": "茶系外壁、軒と片側ガラス入口、北側公道に面する",
+      "stationName": "拓北駅"
+    },
+    {
+      "id": "south",
+      "kind": "station",
+      "name": "拓北駅 南口",
+      "type": "south",
+      "section": [
+        89
+      ],
+      "height": 3.8,
+      "width": 12,
+      "status": "estimated",
+      "source": "platform",
+      "stationName": "拓北駅"
+    },
+    {
+      "id": "link",
+      "kind": "passage",
+      "section": [
+        79.8
+      ],
+      "height": 8.6,
+      "status": "estimated",
+      "source": "aerial"
+    },
+    {
+      "id": "platform-0",
+      "kind": "platform",
+      "name": "2番線",
+      "side": -1,
+      "section": [
+        21,
+        162
+      ],
+      "width": 3.8,
+      "height": 1.1,
+      "status": "estimated",
+      "source": "platform",
+      "observed": "相対式2面、上屋はBldAの細長い外形を参照",
+      "roof": [
+        26,
+        161
+      ],
+      "stationName": "拓 北"
+    },
+    {
+      "id": "platform-1",
+      "kind": "platform",
+      "name": "1番線",
+      "side": 1,
+      "section": [
+        23,
+        164
+      ],
+      "width": 3.8,
+      "height": 1.1,
+      "status": "estimated",
+      "source": "platform",
+      "observed": "相対式2面、上屋はBldAの細長い外形を参照",
+      "roof": [
+        27,
+        141
+      ],
+      "stationName": "拓 北"
+    },
+    {
+      "id": "signal-west",
+      "kind": "railSignal",
+      "section": [
+        421
+      ],
+      "side": -1,
+      "status": "estimated",
+      "source": "kosan",
+      "height": 5.6,
+      "observed": "興産社踏切から駅方に鉄道信号、正確な距離と現示は未確認"
+    }
+  ],
+  "district": "takuhoku-6"
+}

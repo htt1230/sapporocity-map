@@ -1,0 +1,598 @@
+{
+  "route": "sassho-takuhoku",
+  "reviewed": "2026-12-27",
+  "method": "Playwrightで対象駅と公開データ上の踏切2か所を再確認。航空図と公開写真を照合。Google ストリートビューは指定地点の画像を表示できず、現況の確認には使っていない。写真の撮影年に注意。実測は行っていない。",
+  "sources": {
+    "track": "国土地理院 基盤地図情報 RailCL 644152 / 644153 20260701 普通鉄道、ベクトルタイルは複線以上の路線照合のみ",
+    "gauge": "https://japanrailatlas.com/ja/lines/sassho-line",
+    "station": "https://blog.hamatokotan.com/station/takuhoku/",
+    "platform": "https://ekimeguri.blog.jp/takuhoku.html",
+    "kato": "https://hbc.blog.jp/SasshoLine_12k091.html",
+    "kosan": "https://hbc.blog.jp/SasshoLine_12k530.html",
+    "bridge": "https://www.google.com/maps/@43.15424,141.37358,173m/data=!3m1!1e3",
+    "aerial": "https://www.google.com/maps/@43.15548,141.3813,232m/data=!3m1!1e3",
+    "stationOther": "https://kaisatsugazo.net/takuhoku.html",
+    "northPhoto": "https://commons.wikimedia.org/wiki/File:Takuhoku_Station,_North.jpg",
+    "platformPhoto": "https://commons.wikimedia.org/wiki/File:JR_Sassho-Line_Takuhoku_Station_Platform.jpg",
+    "rail": "https://www.kotsu-city-kagoshima.jp/wp/wp-content/uploads/2022/06/9b015ba542c482b0bc747111cd6f8136.pdf#page=41",
+    "ties": "https://www.tki.co.jp/product/?id=1613983594-854951",
+    "ballast": "https://toseki.com/product_technology/railway",
+    "material": "https://polyhaven.com/a/gravel_stones",
+    "bracket": "https://www.dengyo.co.jp/product-line/product-category/hinged-cantilever/",
+    "wire": "https://www.dengyo.co.jp/products/",
+    "jr": "https://www.jrhokkaido.co.jp/corporate/fumikiri/06_02.html",
+    "alarms": "https://www.signal.co.jp/products/railway/faq/faq02/",
+    "panels": "https://kiyota-re.co.jp/technology/detail_02.html",
+    "ekisya26": "https://ekisya.net/A-GENEKI/245-SASSHO/245-TAKUHOKU.html",
+    "south26": "https://photock.jp/photo/takuhoku-station-south",
+    "hokkaidoStation": "https://www.hokkaido-station.com/g09-takuhoku.html",
+    "retro": "https://www.retro-station.jp/31_zuiroku_jr/takuhoku.html",
+    "southNote": "https://note.com/yoshitani0725/n/n3196c41bacec",
+    "platformAmeba": "https://ameblo.jp/kebuemon2020/entry-12568682723.html",
+    "gate26": "https://photock.jp/photo/takuhoku-crossing-gate",
+    "train26": "https://photock.jp/photo/takuhoku-crossing-train",
+    "east26": "https://photock.jp/photo/takuhoku-ainosato-crossing",
+    "eastClose26": "https://photock.jp/photo/takuhoku-ainosato-crossing-2"
+  },
+  "sites": [
+    {
+      "id": "sassho-takuhoku-north",
+      "lat": 43.1556214,
+      "lng": 141.3810452,
+      "aerial": "https://www.google.com/maps/@43.1556214,141.3810452,139m/data=!3m1!1e3",
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=43.1556214,141.3810452"
+    },
+    {
+      "id": "sassho-takuhoku-kato",
+      "lat": 43.15551588,
+      "lng": 141.3802241,
+      "aerial": "https://www.google.com/maps/@43.15551588,141.3802241,139m/data=!3m1!1e3",
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=43.15551588,141.3802241"
+    },
+    {
+      "id": "sassho-takuhoku-kosan",
+      "lat": 43.1553887,
+      "lng": 141.385618,
+      "aerial": "https://www.google.com/maps/@43.1553887,141.385618,139m/data=!3m1!1e3",
+      "streetView": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=43.1553887,141.385618"
+    }
+  ],
+  "photos": [
+    {
+      "file": "docs/railway/north-ref.jpg",
+      "source": "northPhoto",
+      "by": "Him56",
+      "date": "2012-10-13",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "file": "docs/railway/platform-ref.jpg",
+      "source": "platformPhoto",
+      "by": "Mister0124",
+      "date": "2017-05-29",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ],
+  "common": {
+    "coordinates": "地物の座標・寸法は現行版の fgd.json.railway.features を参照。公開データの推定値を observations.js で補足し、エディタでの補正を最後に適用。",
+    "linkedImages": "出典の閲覧に限定した写真は再配布しない。添付の木まくらぎ・砕石は質感参考。現地での木まくらぎ使用の根拠にはしない。",
+    "status": "visual-review-only",
+    "unverified": [
+      "支持点の実測位置・設備寸法・軌道高・道床・架線高は推定",
+      "西端は跨道橋。標高・桁断面は推定",
+      "踏切の現況と信号現示、分岐器、継目、ATS、張力調整装置は未確認",
+      "駅の輪郭はBldA参照、窓・乗降場端・南口・屋根・跨線橋は暫定",
+      "2026年5月現況での上屋東端、警報灯・案内板の裏面、門脚と踏切内舗装の寸法。"
+    ],
+    "cameraMatch": "地図ローカル座標m。視点・方位と垂直画角は写真から近似。指定写真の測量標定や実寸照合は未実施。"
+  },
+  "records": {
+    "sassho-takuhoku-track-0": {
+      "source": [
+        "track",
+        "kato",
+        "kosan",
+        "platformPhoto"
+      ],
+      "reference": [
+        "rail",
+        "ties",
+        "ballast",
+        "gauge",
+        "material"
+      ],
+      "observed": "個別線形2本、複線、砕石道床。",
+      "modeled": "軌間1.067m。50N参考断面、台形PCまくらぎ、板ばね、座金、パッド、灰褐色砕石。",
+      "unknown": "レール種別、継目、枕木の種別・間隔・区間切替、砕石粒度。型式は仮定。",
+      "cameras": [
+        "rock",
+        "ballast",
+        "line",
+        "westDeck"
+      ]
+    },
+    "sassho-takuhoku-north": {
+      "source": [
+        "station",
+        "stationOther",
+        "northPhoto",
+        "aerial",
+        "ekisya26",
+        "hokkaidoStation",
+        "retro"
+      ],
+      "reference": [],
+      "observed": "茶タイルの通し目地、右の壁面後退、低い小窓と十字桟、入口の風除板・掲示、JR緑と駅名赤、郵便ポスト、電話ボックス、左側通用口と室外機。",
+      "modeled": "茶の目地入り外壁、白いアルミ調サッシ、軒下灯、グレーの鼻隠し、側窓、配管、誘導舗装。",
+      "unknown": "側面の開口数と窓割り、後退量、掲示物、裏面、ガラスに映る景色。 右の壁の後退は0.78mと仮定。",
+      "attachments": [
+        3
+      ],
+      "cameras": [
+        "facade",
+        "side",
+        "forecourt",
+        "northPhoto"
+      ]
+    },
+    "sassho-takuhoku-south": {
+      "source": [
+        "station",
+        "stationOther",
+        "aerial",
+        "ekisya26",
+        "south26",
+        "southNote"
+      ],
+      "reference": [],
+      "observed": "低い青灰の縦波板の南面と東向きの戸、白紺の日英表示、緑の柵。",
+      "modeled": "妻側に扉・照明、別部材の縦桟、窓、案内板、舗装と柵を配置。",
+      "unknown": "入口内側の形状、南面開口の正確な数、壁と張出部の寸法、階段との接続奥行。",
+      "attachments": [
+        4,
+        5
+      ],
+      "cameras": [
+        "southEntrance",
+        "southPhoto",
+        "entranceEast",
+        "southBoard",
+        "doorEast"
+      ]
+    },
+    "sassho-takuhoku-link": {
+      "source": [
+        "station",
+        "northPhoto",
+        "platformPhoto",
+        "south26",
+        "ekisya26",
+        "southNote"
+      ],
+      "reference": [],
+      "observed": "階段に沿う3窓、明るい銀色の外装、上階青文字と緑のJR、東側の淡い桃色の張出室と筋交い。",
+      "modeled": "鉄骨・手すり・側壁、壁の縦継ぎ目、踊り場下の鉄骨と独立した窓。",
+      "unknown": "勾配、踊り場と階段の正確な折れ、室内と屋根裏、支点、外装材。",
+      "attachments": [
+        4
+      ],
+      "cameras": [
+        "stairs",
+        "southPhoto",
+        "entranceEast"
+      ]
+    },
+    "sassho-takuhoku-platform-0": {
+      "source": [
+        "platformPhoto",
+        "station",
+        "platform",
+        "ekisya26",
+        "platformAmeba"
+      ],
+      "reference": [],
+      "observed": "対向式2面、淡色の波形上屋、褐色鋼材、青地の番線・方面案内、緑の個別座席、側壁と照明、出口の誘導線。",
+      "modeled": "波板の裏リブ、梁と母屋、金具、点状・線状突起、T字の誘導、扉、駅名標、成形座席。 2017年ホーム写真に合わせ2番線東端は白柵と開放部を設け、推定の壁終点に番線表示を移設。BldA由来の上屋範囲は保持。",
+      "unknown": "新旧写真に差がある。屋根長、現行案内文、表示の位置、什器数、待合室内装・掲示・スピーカーの正確な形状と位置。",
+      "attachments": [],
+      "cameras": [
+        "platformOne",
+        "platformTwo",
+        "platforms",
+        "platformEast"
+      ]
+    },
+    "sassho-takuhoku-kato": {
+      "source": [
+        "kato",
+        "aerial",
+        "gate26"
+      ],
+      "reference": [
+        "jr",
+        "panels"
+      ],
+      "observed": "制限高4.5M、踏切・高電圧電線注意の分割文字板、左右逆の斜線、補強、門上の灯器と警標、緑の踏切注意。西向きで左に暗色板、右に淡色板とレール際の黒帯。",
+      "modeled": "開断面の柱、接合板、ボルト、黄黒の梁、交互点滅、鉛直警戒表示、ゴム・コンクリートに見立てた分割踏板。 加藤作場の軌間内は一枚幅と仮定。横目地と内軌側溝を残し、余計な中央の面取りを廃止。",
+      "unknown": "施工材、歩行帯の範囲、現行の補修箇所、南北の装備差、文字書体と門の実測値。全面緑は確認できず。",
+      "attachments": [
+        1,
+        2
+      ],
+      "cameras": [
+        "north",
+        "south",
+        "gateApproach",
+        "gantry",
+        "westDeck",
+        "paving"
+      ]
+    },
+    "sassho-takuhoku-kato-lamp--1": {
+      "source": [
+        "kato",
+        "gate26"
+      ],
+      "reference": [
+        "jr",
+        "alarms"
+      ],
+      "observed": "黄黒柱と警標、腕先上下の警報灯、非常ボタンの赤い案内。",
+      "modeled": "暗色レンズ、フード、配線、方向表示器、非常ボタン、箱と支持金具。",
+      "unknown": "型式、寸法、裏側、機器の厳密な立ち位置。",
+      "attachments": [
+        1
+      ],
+      "cameras": [
+        "armDetail",
+        "gateApproach"
+      ]
+    },
+    "sassho-takuhoku-kato-arm--1": {
+      "source": [
+        "kato",
+        "gate26"
+      ],
+      "reference": [
+        "jr",
+        "alarms"
+      ],
+      "observed": "橙色の地上駆動箱と中折れ遮断桿、反射材。",
+      "modeled": "回転支点、先端水平の連動、塗装と金具、基礎。",
+      "unknown": "動作途中のリンク機構、桿長、設置数、正確な取付位置。",
+      "attachments": [
+        1,
+        2
+      ],
+      "cameras": [
+        "armDetail",
+        "gateApproach"
+      ]
+    },
+    "sassho-takuhoku-kosan": {
+      "source": [
+        "kosan",
+        "aerial",
+        "eastClose26"
+      ],
+      "reference": [],
+      "observed": "第3種。中央に段、両側は傾斜路、黄黒防護柵、三角注意板と橙の制限高、奥に高床の機器箱。",
+      "modeled": "木調の踏板、階段と左右スロープ、注意板、白い柵と高床箱。新しい写真の手前側には別置き警標が写っていないため、その旧資料の仕様は未適用。",
+      "unknown": "南北の個別差と旧資料の別置き警標の現存、階段段数、文字の細部、機器箱位置、材質。",
+      "attachments": [
+        6
+      ],
+      "cameras": [
+        "walkFront",
+        "caution",
+        "kosanReverse",
+        "walkDeck"
+      ]
+    },
+    "sassho-takuhoku-kosan-lamp--1": {
+      "source": [
+        "kosan",
+        "eastClose26"
+      ],
+      "reference": [
+        "alarms"
+      ],
+      "observed": "黒黄の柱、左右に下げた角形の警報灯、茶系の箱、二段の方向表示器。",
+      "modeled": "エルボ腕、粒のある発光面、ルーバー、方向切替。遮断機なし。",
+      "unknown": "灯器・箱の型式、点滅周期、裏側、支柱間隔。",
+      "attachments": [
+        6
+      ],
+      "cameras": [
+        "caution",
+        "eastAlert"
+      ]
+    },
+    "sassho-takuhoku-signal-west": {
+      "source": [
+        "kosan"
+      ],
+      "reference": [],
+      "observed": "駅方向に鉄道信号機。",
+      "modeled": "鉄道用の遮光フードと背板を用いる。現示は再現対象外。",
+      "unknown": "灯数、現示、寸法、距離。"
+    },
+    "sassho-takuhoku-support-0": {
+      "source": [
+        "kato",
+        "kosan",
+        "platformPhoto"
+      ],
+      "reference": [
+        "bracket",
+        "wire"
+      ],
+      "observed": "線区に門型支持。個別柱との対応は未確定。",
+      "modeled": "門型の推定支持。",
+      "unknown": "個別の柱位置、型式、架線高、張力調整装置・支線。"
+    },
+    "sassho-takuhoku-support-12": {
+      "source": [
+        "kato",
+        "kosan",
+        "platformPhoto"
+      ],
+      "reference": [
+        "bracket",
+        "wire"
+      ],
+      "observed": "加藤作場の西側は独立した腕。",
+      "modeled": "左右独立ブラケット。",
+      "unknown": "個別の柱位置、型式、架線高、張力調整装置・支線。 西側の個別支持3径間の割当は推定。"
+    },
+    "sassho-takuhoku-support-13": {
+      "source": [
+        "kato",
+        "kosan",
+        "platformPhoto"
+      ],
+      "reference": [
+        "bracket",
+        "wire"
+      ],
+      "observed": "駅側に門型ビーム。",
+      "modeled": "門型の推定支持。",
+      "unknown": "個別の柱位置、型式、架線高、張力調整装置・支線。"
+    },
+    "sassho-takuhoku-support-14": {
+      "source": [
+        "kato",
+        "kosan",
+        "platformPhoto"
+      ],
+      "reference": [
+        "bracket",
+        "wire"
+      ],
+      "observed": "線区に門型支持。個別柱との対応は未確定。",
+      "modeled": "ホームを跨ぐように門の脚間を推定。",
+      "unknown": "個別の柱位置、型式、架線高、張力調整装置・支線。"
+    },
+    "sassho-takuhoku-west": {
+      "source": [
+        "bridge",
+        "aerial"
+      ],
+      "reference": [],
+      "observed": "道路と立体交差。",
+      "modeled": "既存の立体交差を維持。",
+      "unknown": "標高・桁断面。"
+    },
+    "sassho-takuhoku-support-15": {
+      "source": [
+        "kato",
+        "kosan",
+        "platformPhoto"
+      ],
+      "reference": [
+        "bracket",
+        "wire"
+      ],
+      "observed": "線区に門型支持。個別柱との対応は未確定。",
+      "modeled": "推定支持点を原線方向へ7.5m移し、南側の張出室を避ける。",
+      "unknown": "個別の柱位置、型式、架線高、張力調整装置・支線。"
+    },
+    "sassho-takuhoku-route-0-0": {
+      "source": [
+        "track"
+      ],
+      "feature": "50892-15534-i-1269",
+      "observed": "地理院Vectorの路線分類「複線以上」。",
+      "modeled": "路線照合とエディタの鉄道中心線表示専用。レールの生成には上下別のRailCLを使用。",
+      "unknown": "この路線データ単独では個別軌道の位置・軌間・信号設備を判断できない。",
+      "reference": []
+    },
+    "sassho-takuhoku-route-1-0": {
+      "source": [
+        "track"
+      ],
+      "feature": "50895-15534-i-2265",
+      "observed": "地理院Vectorの路線分類「複線以上」。",
+      "modeled": "路線照合とエディタの鉄道中心線表示専用。レールの生成には上下別のRailCLを使用。",
+      "unknown": "この路線データ単独では個別軌道の位置・軌間・信号設備を判断できない。",
+      "reference": []
+    },
+    "sassho-takuhoku-route-2-0": {
+      "source": [
+        "track"
+      ],
+      "feature": "50895-15534-i-2265",
+      "observed": "地理院Vectorの路線分類「複線以上」。",
+      "modeled": "路線照合とエディタの鉄道中心線表示専用。レールの生成には上下別のRailCLを使用。",
+      "unknown": "この路線データ単独では個別軌道の位置・軌間・信号設備を判断できない。",
+      "reference": []
+    },
+    "sassho-takuhoku-route-3-0": {
+      "source": [
+        "track"
+      ],
+      "feature": "50895-15534-i-2266",
+      "observed": "地理院Vectorの路線分類「駅部分」。",
+      "modeled": "路線照合とエディタの鉄道中心線表示専用。レールの生成には上下別のRailCLを使用。",
+      "unknown": "この路線データ単独では個別軌道の位置・軌間・信号設備を判断できない。",
+      "reference": []
+    },
+    "sassho-takuhoku-route-4-0": {
+      "source": [
+        "track"
+      ],
+      "feature": "50895-15534-i-2267",
+      "observed": "地理院Vectorの路線分類「複線以上」。",
+      "modeled": "路線照合とエディタの鉄道中心線表示専用。レールの生成には上下別のRailCLを使用。",
+      "unknown": "この路線データ単独では個別軌道の位置・軌間・信号設備を判断できない。",
+      "reference": []
+    }
+  },
+  "sameEvidenceAs": {
+    "sassho-takuhoku-track-1": "sassho-takuhoku-track-0",
+    "sassho-takuhoku-platform-1": "sassho-takuhoku-platform-0",
+    "sassho-takuhoku-kato-lamp-1": "sassho-takuhoku-kato-lamp--1",
+    "sassho-takuhoku-kato-arm-1": "sassho-takuhoku-kato-arm--1",
+    "sassho-takuhoku-kosan-lamp-1": "sassho-takuhoku-kosan-lamp--1",
+    "sassho-takuhoku-support-1": "sassho-takuhoku-support-0",
+    "sassho-takuhoku-support-2": "sassho-takuhoku-support-0",
+    "sassho-takuhoku-support-3": "sassho-takuhoku-support-0",
+    "sassho-takuhoku-support-4": "sassho-takuhoku-support-0",
+    "sassho-takuhoku-support-5": "sassho-takuhoku-support-0",
+    "sassho-takuhoku-support-6": "sassho-takuhoku-support-0",
+    "sassho-takuhoku-support-7": "sassho-takuhoku-support-0",
+    "sassho-takuhoku-support-8": "sassho-takuhoku-support-0",
+    "sassho-takuhoku-support-9": "sassho-takuhoku-support-0",
+    "sassho-takuhoku-support-10": "sassho-takuhoku-support-12",
+    "sassho-takuhoku-support-11": "sassho-takuhoku-support-12",
+    "sassho-takuhoku-support-16": "sassho-takuhoku-support-14",
+    "sassho-takuhoku-support-17": "sassho-takuhoku-support-0",
+    "sassho-takuhoku-support-18": "sassho-takuhoku-support-0",
+    "sassho-takuhoku-support-19": "sassho-takuhoku-support-0",
+    "sassho-takuhoku-support-20": "sassho-takuhoku-support-0",
+    "sassho-takuhoku-support-21": "sassho-takuhoku-support-0",
+    "sassho-takuhoku-support-22": "sassho-takuhoku-support-0",
+    "sassho-takuhoku-support-23": "sassho-takuhoku-support-0",
+    "sassho-takuhoku-support-24": "sassho-takuhoku-support-0",
+    "sassho-takuhoku-support-25": "sassho-takuhoku-support-0",
+    "sassho-takuhoku-support-26": "sassho-takuhoku-support-0",
+    "sassho-takuhoku-support-27": "sassho-takuhoku-support-0"
+  },
+  "visualSources": [
+    {
+      "source": "ekisya26",
+      "shotMonth": "2026-05",
+      "checked": "2026-12-27",
+      "direction": "北口・南口から駅へ、ホーム長手",
+      "evidence": "公開写真を目視",
+      "rights": "参照URLと観察のみ。第三者写真の再配布なし。"
+    },
+    {
+      "source": "south26",
+      "shotMonth": "2026-05",
+      "checked": "2026-12-27",
+      "direction": "南東側から階段室方向",
+      "evidence": "添付の同景写真を目視。配信元の写真本文はアクセス制限あり。",
+      "rights": "参照URLと観察のみ。第三者写真の再配布なし。"
+    },
+    {
+      "source": "hokkaidoStation",
+      "shotMonth": null,
+      "checked": "2026-12-27",
+      "direction": "駅舎・ホーム",
+      "evidence": "公開写真を目視",
+      "rights": "参照URLと観察のみ。第三者写真の再配布なし。"
+    },
+    {
+      "source": "station",
+      "shotMonth": null,
+      "checked": "2026-12-27",
+      "direction": "北口と南口",
+      "evidence": "既存の調査と添付の該当写真を参照",
+      "rights": "参照URLと観察のみ。第三者写真の再配布なし。"
+    },
+    {
+      "source": "retro",
+      "shotMonth": null,
+      "checked": "2026-12-27",
+      "direction": "北西から北口",
+      "evidence": "公開写真を目視",
+      "rights": "参照URLと観察のみ。第三者写真の再配布なし。"
+    },
+    {
+      "source": "southNote",
+      "shotMonth": null,
+      "checked": "2026-12-27",
+      "direction": "南口・跨線橋",
+      "evidence": "公開写真を目視",
+      "rights": "参照URLと観察のみ。第三者写真の再配布なし。"
+    },
+    {
+      "source": "platformAmeba",
+      "shotMonth": null,
+      "checked": "2026-12-27",
+      "direction": "ホーム長手",
+      "evidence": "公開写真を目視",
+      "rights": "参照URLと観察のみ。第三者写真の再配布なし。"
+    },
+    {
+      "source": "kato",
+      "shotMonth": null,
+      "checked": "2026-12-27",
+      "direction": "踏板から西向き、道路方向",
+      "evidence": "既存の調査と添付の該当写真を参照",
+      "rights": "参照URLと観察のみ。第三者写真の再配布なし。"
+    },
+    {
+      "source": "gate26",
+      "shotMonth": "2026-05",
+      "checked": "2026-12-27",
+      "direction": "道路から斜めに門を見上げる",
+      "evidence": "添付の同景写真を目視。配信元の写真本文はアクセス制限あり。",
+      "rights": "参照URLと観察のみ。第三者写真の再配布なし。"
+    },
+    {
+      "source": "train26",
+      "shotMonth": "2026-05",
+      "checked": "2026-12-27",
+      "direction": "線路側面",
+      "evidence": "取得制限により原版の目視未完了。形状の根拠から除外。",
+      "rights": "参照URLと観察のみ。第三者写真の再配布なし。"
+    },
+    {
+      "source": "kosan",
+      "shotMonth": null,
+      "checked": "2026-12-27",
+      "direction": "踏板・歩行者通路の両側",
+      "evidence": "既存の調査と添付の該当写真を参照",
+      "rights": "参照URLと観察のみ。第三者写真の再配布なし。"
+    },
+    {
+      "source": "east26",
+      "shotMonth": "2026-05",
+      "checked": "2026-12-27",
+      "direction": "踏切側方",
+      "evidence": "取得制限により原版の目視未完了。形状の根拠から除外。",
+      "rights": "参照URLと観察のみ。第三者写真の再配布なし。"
+    },
+    {
+      "source": "eastClose26",
+      "shotMonth": "2026-05",
+      "checked": "2026-12-27",
+      "direction": "歩行者通路の正面",
+      "evidence": "添付の同景写真を目視。配信元の写真本文はアクセス制限あり。",
+      "rights": "参照URLと観察のみ。第三者写真の再配布なし。"
+    }
+  ],
+  "cameraIndex": "docs/railway/rail-cameras.json",
+  "iterations": [
+    "着手時の地図を固定視点で撮影。南口の正面扉、踏板の明暗の左右、警報機と門上の誤表記を特定。",
+    "1回目。足元、金属外装、上屋、文字と灯器を修正。踏切進入部の障害物と扉・柵の干渉が残った。",
+    "2回目。入口前の柵・警戒板と機器箱の配置、折れ桿とタイル目地を修正。興産社正面の道路柱をID照合。",
+    "3回目。推定の道路柱1本を通行帯外へ移動。柱脚と扉を修正。法面の砕石が縦伸びし消灯中も補助灯が赤く見えた。",
+    "4回目。法面UV、消灯制御、東側の推定架線柱を修正。加藤作場で旧灯器が新しい灯器と残り、興産社の下段矢印が写真と逆だった。",
+    "5回目。加藤作場の警報柱は縦に一対の灯器とし、門上灯とは別に制御。興産社下段の左矢印と通路の見通しを再撮影。",
+    "6回目。実写並列表示で認めた切妻の小ささと対向ホーム端の連続壁を調整。踏板と走行面の実メッシュを追加検査。",
+    "走行面と踏板の実測検査で、加藤作場の軌間中央に想定面から約6mmの不要な凹み。縦目地を取り除いて再撮影し、同じ許容差2mmで両踏切の147点を再検査。"
+  ]
+}

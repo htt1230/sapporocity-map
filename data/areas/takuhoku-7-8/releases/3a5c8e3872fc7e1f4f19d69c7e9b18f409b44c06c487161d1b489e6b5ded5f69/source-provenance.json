@@ -1,0 +1,11 @@
+{
+  "area": "takuhoku-7-8",
+  "previous": "ac375dc76385959f20cc22d7417f577b8ed9f822ec90064bc356e471a2459639",
+  "source": "scraping/fgd_boundaries.geojson",
+  "evidence": null,
+  "verified": {
+    "fgd.json": "1c2689d80ac54c700ea44651d40e3382ca9d80fccbda266d2d174cff00a578fa",
+    "roads.json": "273dd1d67cdfe1240e8e456a0e9fe88dccbc7ec307c6fa36d7d4db3f1e1e29a7",
+    "traffic.json": "999595d310ce9c3f90998c9d2e25d1f802b9b81ca87fe81b9608ebe2f899a38d"
+  }
+}

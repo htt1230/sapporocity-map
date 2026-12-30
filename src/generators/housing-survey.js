@@ -5,7 +5,7 @@ export const states = ['未調査','資料取得済み','外観解析済み','�
 // Match directed endpoints, never an old FGD array index or an unverified neighbouring house.
 const same=(a,b)=>a && b && Math.hypot(a[0]-b[0],a[1]-b[1])<.002
 export function outline(fgd, profile) {
-  const ring = fgd.buildings[profile.index]?.[0]?.slice(0, -1)
+  const ring = (profile.supplement??fgd.buildings[profile.index])?.[0]?.slice(0, -1)
   if (!ring || !same(ring[0],profile.anchor)) return null
   const area = ring.reduce((sum,[x,z],i) => {
     const [u,v] = ring[(i+1)%ring.length]

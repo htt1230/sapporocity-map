@@ -1,3 +1,4 @@
+import {dashIntervals} from './src/vendor/road-marking-engine/geometry.js'
 // Local metres, X/Z. Station s always increases away from the start node.
 export const mix2 = (a,b,t) => a.map((v,i)=>v+(b[i]-v)*t)
 export const dist = (a,b) => Math.hypot(a[0]-b[0],a[1]-b[1])
@@ -129,9 +130,9 @@ export function profile(initial,transitions=[]) {
 
 export function* stripes(from,to,dash,gap,phase=0,holes=[]) {
   if(!(dash>0 && gap>=0)) throw Error('Invalid stripe period')
-  const period=dash+gap
-  for(let s=phase+Math.floor((from-phase)/period)*period;s<to;s+=period) {
-    let a=Math.max(s,from), b=Math.min(s+dash,to)
+  if(to<=from)return
+  const intervals=gap===0?[[from,to]]:dashIntervals(from,to,{dash,gap,phase})
+  for(let [a,b] of intervals) {
     for(const [lo,hi] of holes) {
       if(hi<=a || lo>=b) continue
       if(lo>a) yield [a,lo]

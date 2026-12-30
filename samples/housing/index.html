@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>住宅ライブラリ ｜ 札幌市 3Dマップ</title><link rel="stylesheet" href="library.css"></head>
+<body><main id="library">
+  <section class="intro"><div><div class="eyebrow" id="place"></div><h1>住宅モデル一覧</h1></div>
+    <dl id="counts"></dl></section>
+  <form id="filters" autocomplete="off" role="search">
+    <label class="search"><input type="search" name="q" placeholder="家屋番号・建物IDで検索" aria-label="検索"></label>
+    <select name="roof" aria-label="屋根形状"></select>
+    <select name="floors" aria-label="階数"></select>
+    <select name="finish" aria-label="外壁材"></select>
+    <select name="paint" aria-label="外壁色"></select>
+    <select name="status" aria-label="確認状態"></select>
+    <button type="reset">リセット</button>
+  </form>
+  <div class="result"><strong id="result" aria-live="polite"></strong>
+    <span>灰色のモデルは外観未確認の簡易形状です</span>
+    <select id="order" aria-label="並び順"><option value="asc">番号の小さい順</option><option value="desc">番号の大きい順</option><option value="height">高さ順</option></select>
+  </div>
+  <section id="cards" aria-label="住宅一覧">台帳を読み込み中…</section>
+  <footer>建物外形　国土地理院 基盤地図情報　／　建物属性　国土交通省 PLATEAU 札幌市 2020年度</footer>
+</main><script type="module" src="list.js"></script></body></html>

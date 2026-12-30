@@ -1,5 +1,29 @@
 import * as T from '../../three.module.min.js'
 
+// Artwork is exported from aokan-generator's drawing-sapporo-address-locality.
+// Keep its text (including any Latin subtitle), margins and outlines intact.
+export function localityAsset({label,svg}={}){
+  if(!label)return null
+  if(svg&&/^[a-z0-9_-]+\.svg$/i.test(svg))return svg
+  const address=/^拓北 (\d+-\d+)$/.exec(label)
+  return address?'takuhoku-'+address[1]+'.svg':null
+}
+const plateMaps=new Map()
+export async function localityTexture(plate,loader){
+  const filename=localityAsset(plate)
+  if(!filename)return null
+  // Previews rotate on demand. Share the same artwork for all their redraws.
+  if(!loader){
+    if(!plateMaps.has(filename))plateMaps.set(filename,
+      localityTexture(plate,new T.TextureLoader()).catch(error=>{plateMaps.delete(filename);throw error}))
+    return plateMaps.get(filename)
+  }
+  const map=await loader.loadAsync(new URL('../../assets/'+filename,import.meta.url).href)
+  map.colorSpace=T.SRGBColorSpace
+  map.anisotropy=8
+  return map
+}
+
 export function signalSupportBuilder({ add, box, rod, metal, steel, band }) {
   const vec = coordinates => new T.Vector3(...coordinates)
   const clampArc = new T.TorusGeometry(0.058, 0.006, 8, 24, Math.PI).rotateZ(-Math.PI / 2)
@@ -32,7 +56,7 @@ export function signalSupportBuilder({ add, box, rod, metal, steel, band }) {
     for (const y of [6.04, 6.31]) rod(arm, steel, [tie, y, -0.05], [tie, y, 0.05], 0.013)
 
     if (!texture) return
-    const sign = metal(0xffffff, 0.6, 0.05)
+    const sign = metal(0xffffff, 0.6, 0.05).clone()
     sign.map = texture
     // BoxGeometry orders the outward-facing sign faces +Z then -Z.
     box(arm, [steel, steel, steel, steel, sign, sign], 1.68, 6.29, 0.062, 1.2, 0.3, 0.008)
